@@ -1,5 +1,6 @@
 # Turing Hook Engine (`turing-hook-engine`)
 
+[![CI](https://github.com/AldairBL/turing-hook-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/AldairBL/turing-hook-engine/actions/workflows/ci.yml)
 [![npm version](https://img.shields.io/npm/v/turing-hook-engine?color=cb3837&logo=npm)](https://www.npmjs.com/package/turing-hook-engine)
 [![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20.0.0-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![TypeScript ESM](https://img.shields.io/badge/TypeScript-ESM-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
