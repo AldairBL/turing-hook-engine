@@ -1,0 +1,31 @@
+<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline' file:; script-src 'unsafe-inline'; img-src data: file:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Turing Hook Engine: Objetivo del Proyecto · Turing Hook Engine</title><link rel="stylesheet" href="../lectura.css"></head><body id="arriba"><a class="skip" href="#principal">Ir al contenido</a><div class="shell"><header class="top"><a class="brand" href="../index.html"><svg width="31" height="27" viewBox="0 0 33 29" aria-hidden="true"><path d="M4 23V7H17V22H29" fill="none" stroke="#142f39" stroke-width="2.4" stroke-linejoin="round"/><circle cx="4" cy="23" r="4" fill="#ad4b2d"/><circle cx="17" cy="7" r="4" fill="#006b59"/><circle cx="29" cy="22" r="4" fill="#006b59"/></svg> Turing Hook Engine</a><nav aria-label="Documentos"><a href="../contrato/Dictamen.html">Contrato</a><a href="../Estudio.html">Estudio</a><a href="../fuentes/Referencias.html">Fuentes</a><a href="../metodo/Reproducir.html">Replicar</a><a href="../output/pdf/Turing-Hook-Engine.pdf">Informe PDF</a></nav></header><main class="content" id="principal"><aside><span class="stamp">En esta página</span><nav aria-label="Secciones"><a href="#s1">Descripción General</a><a href="#s2">Objetivo Principal</a><a href="#s3">¿Qué problemas concretos resuelve?</a></nav><div class="help"><a href="objetivo-original.md">Leer en Markdown</a><br><a href="../index.html">Abrir el panel</a></div></aside><article><h1>Turing Hook Engine: Objetivo del Proyecto</h1>
+<h2 id="s1">Descripción General</h2>
+<p><strong>Descripción:</strong> Un motor de hooks determinista basado en Máquinas de Turing para agentes de IA de terminal y código.<br />
+<strong>Propósito:</strong> Reemplazar reglas frágiles en prompts largos por transiciones de estado estrictas, memoria de cinta persistente y detección automática de bucles antes de que cada herramienta se ejecute.</p>
+<hr />
+<h2 id="s2">Objetivo Principal</h2>
+<p>Construir un <strong>Hook Engine determinista basado en Máquinas de Turing</strong> (empaquetado como CLI en npm) que se integre en los ciclos de ejecución de agentes externos (como Claude Code, Codex, Antigravity u OpenCode) para <strong>sustituir el control probabilístico basado en prompts por un control de estado estricto y auditable</strong>.</p>
+<p>En lugar de escribir instrucciones cada vez más largas en un <code>AGENTS.md</code> o en el <em>system prompt</em> pidiéndole al LLM que <em>&quot;no olvide correr pruebas antes de hacer commit&quot;</em> o <em>&quot;no entre en bucles&quot;</em>, este motor intercepta cada acción del agente y valida matemáticamente si está permitida según su estado actual y su memoria de trabajo (cinta).</p>
+<hr />
+<h2 id="s3">¿Qué problemas concretos resuelve?</h2>
+<h3>1. La degradación y costo de los prompts largos (<em>Prompt Bloat</em>)</h3>
+<ul>
+<li><strong>El problema:</strong> Conforme agregas reglas de seguridad y flujo de trabajo a un prompt, el LLM pierde atención sobre ellas (<em>lost in the middle</em>), aumenta el consumo de tokens por turno y, aun así, puede ignorarlas.</li>
+<li><strong>La solución:</strong> Las reglas de flujo dejan de vivir en lenguaje natural y pasan a ser una <strong>función de transición ($\delta$)</strong>. El prompt vuelve a ser corto y enfocado en <em>cómo</em> resolver el problema, mientras el Hook Engine se encarga de <em>qué orden</em> está permitido.</li>
+</ul>
+<h3>2. Ejecución de acciones fuera de secuencia</h3>
+<ul>
+<li><strong>El problema:</strong> Un agente puede intentar editar código sin haber leído el contexto, hacer un <code>git push</code> sin ejecutar pruebas, o aplicar migraciones sin verificar el estado de la base de datos.</li>
+<li><strong>La solución:</strong> Cada fase es un estado ($q \in Q$). Si el agente intenta disparar una herramienta (<code>tool_use</code>) que no tiene una transición válida desde el estado actual, el hook bloquea la ejecución y devuelve al agente un error determinista indicando <strong>únicamente las acciones válidas</strong> para avanzar.</li>
+</ul>
+<h3>3. Bucles infinitos y consumo descontrolado de tokens</h3>
+<ul>
+<li><strong>El problema:</strong> Cuando un test o comando falla repetidamente, los agentes suelen entrar en ciclos de error-reintento idénticos, quemando tiempo y cuota.</li>
+<li><strong>La solución:</strong> El motor persiste una cinta local (ej. <code>.turing/state.json</code>) con el historial de configuraciones $(q, \text{acción}, \text{argumentos/resultado})$. Si detecta una configuración repetida o alcanza el límite de pasos (<code>maxSteps</code>), fuerza una transición a un estado de parada ($q_{reject}$) y frena al agente.</li>
+</ul>
+<h3>4. Falta de portabilidad entre distintos agentes</h3>
+<ul>
+<li><strong>El problema:</strong> Cada CLI o IDE de IA maneja sus propias instrucciones y comportamientos.</li>
+<li><strong>La solución:</strong> Al operar como un binario ligero con comandos estándar (<code>init</code>, <code>step</code>, <code>status</code>, <code>reset</code>) conectado mediante hooks (<code>pre-tool-use</code> / <code>post-tool-use</code>), la misma máquina de estados puede proteger flujos de trabajo en cualquier agente que soporte ejecución de scripts previos o posteriores a una herramienta.</li>
+</ul>
+</article></main><footer class="footer"><span>Estudio local · 28 dic 2026 · Para discusión técnica</span><a href="../metodo/Siguiente.html">Siguiente ensayo</a><a href="#arriba">Subir al inicio</a></footer></div></body></html>

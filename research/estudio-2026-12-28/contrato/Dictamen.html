@@ -1,0 +1,287 @@
+<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline' file:; script-src 'unsafe-inline'; img-src data: file:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>¿Cuándo merece la máquina decir que terminó? · Turing Hook Engine</title><link rel="stylesheet" href="../lectura.css"></head><body id="arriba"><a class="skip" href="#principal">Ir al contenido</a><div class="shell"><header class="top"><a class="brand" href="../index.html"><svg width="31" height="27" viewBox="0 0 33 29" aria-hidden="true"><path d="M4 23V7H17V22H29" fill="none" stroke="#142f39" stroke-width="2.4" stroke-linejoin="round"/><circle cx="4" cy="23" r="4" fill="#ad4b2d"/><circle cx="17" cy="7" r="4" fill="#006b59"/><circle cx="29" cy="22" r="4" fill="#006b59"/></svg> Turing Hook Engine</a><nav aria-label="Documentos"><a href="../contrato/Dictamen.html">Contrato</a><a href="../Estudio.html">Estudio</a><a href="../fuentes/Referencias.html">Fuentes</a><a href="../metodo/Reproducir.html">Replicar</a><a href="../output/pdf/Turing-Hook-Engine.pdf">Informe PDF</a></nav></header><main class="content" id="principal"><aside><span class="stamp">En esta página</span><nav aria-label="Secciones"><a href="#s1">Mi recomendación para el autor</a><a href="#s2">Prueba de cinco minutos</a><a href="#s3">La 5-tupla y el estado completo del motor</a><a href="#s4">Dónde falta una decisión determinista</a><a href="#s5">Los límites, las repeticiones y el menú</a><a href="#s6">Cambios mínimos que propondría al autor</a><a href="#s7">Auditoría y reproducción</a></nav><div class="help"><a href="Dictamen.md">Leer en Markdown</a><br><a href="../index.html">Abrir el panel</a></div></aside><article><h1>¿Cuándo merece la máquina decir que terminó?</h1>
+<p><strong>Turing Hook Engine · Revisión del contrato de la 5-tupla · 28 de diciembre de 2026</strong></p>
+<p><a href="../index.html#contrato">Panel y prueba en Git</a> · <a href="../fuentes/contrato-5-tupla.html">Contrato recibido</a> · <a href="../Estudio.html">Estudio de partida</a> · <a href="../metodo/12-contrato.html">Protocolo fijado</a></p>
+<h2 id="s1">Mi recomendación para el autor</h2>
+<p>Conservaría el núcleo puro, la separación de adaptadores, el presupuesto y la idea de representar las transiciones de manera auditable. <strong>Cambiaría primero una sola llegada a <code>DONE</code>.</strong> La última fila del ejemplo alcanza el éxito cuando apenas se está pidiendo permiso para ejecutar <code>GIT_COMMIT</code>. Git aún puede negarse.</p>
+<p>En un repositorio desechable hicimos que Git aceptara una vez y rechazara otra el mismo candidato. La interpretación que deja ejecutar la última acción mostró <code>DONE</code> en ambos casos. En el segundo no había commit. La alternativa que reserva <code>COMMITTING</code> y espera el resultado distinguió las dos historias. Este experimento puede cambiar el contrato antes de invertir en una CLI, un formato de persistencia o cuatro integraciones.</p>
+<p>El documento se recibió después de la primera investigación. Se extrajeron sin alterar los <a href="src/core/types.ts">tipos de la sección 4</a> y se volvieron ejecutables las siete filas de la sección 5. El autor llama a la tabla un extracto. Los resultados describen sus siete reglas bajo las decisiones indicadas aquí. Una implementación futura con más reglas podría comportarse de otra manera. No se recibió su código de ejecución.</p>
+<h2 id="s2">Prueba de cinco minutos</h2>
+<p>Desde la raíz del paquete extraído, en Linux con Git y Node</p>
+<pre><code class="language-sh">node contrato/ensayo.mjs
+</code></pre>
+<p>Se crean nueve repositorios desechables y se eliminan al terminar. Las operaciones de lectura, edición y verificación se realizan con código fijo y archivos reales. La última llamada usa Git local. El ejemplo no inicia un agente ni instala un hook en el repositorio de quien lo ejecute.</p>
+<h3>La diferencia entre autorizar y observar</h3>
+<p>La entrada de las dos primeras historias es idéntica salvo por la respuesta de un control de mensaje de Git, que sale con 0 o con 1. Según la <a href="https://git-scm.com/docs/githooks#_commit_msg" rel="noopener noreferrer">documentación de Git</a>, un resultado distinto de cero en <code>commit-msg</code> interrumpe la operación. Se comprueba por otra vía si existe el árbol de <code>HEAD</code>. En la variante adicional se prepara una nota tras haber probado el candidato.</p>
+<div class="tablebox" tabindex="0" role="region" aria-label="Tabla, desplazamiento horizontal disponible"><table>
+<thead>
+<tr>
+<th>Interpretación y momento de cierre</th>
+<th>Git acepta</th>
+<th>Git rechaza</th>
+<th>Se añade la nota antes de entregar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Al entrar en <code>DONE</code> se permite la llamada</td>
+<td>Hay commit y <code>DONE</code></td>
+<td><strong>No hay commit y queda <code>DONE</code></strong></td>
+<td>Hay commit de otro árbol y queda <code>DONE</code></td>
+</tr>
+<tr>
+<td><code>HALT_ACCEPT</code> detiene la llamada de entrada</td>
+<td>No se intenta, queda <code>DONE</code></td>
+<td>No se intenta, queda <code>DONE</code></td>
+<td>No se intenta, queda <code>DONE</code></td>
+</tr>
+<tr>
+<td>Se autoriza en <code>COMMITTING</code> y se confirma después</td>
+<td>Hay commit y <code>DONE</code></td>
+<td>No hay commit, vuelve a <code>EDITING</code></td>
+<td>No se intenta, pide probar el nuevo árbol</td>
+</tr>
+</tbody>
+</table></div>
+<p>Las dos primeras filas son interpretaciones de la frontera ambigua entre la decisión de entrar y la regla para futuras acciones en un terminal. La segunda permite medir el costo de leer la parada de forma estricta. La tercera es una propuesta independiente del estudio. En los nueve casos se probó el mismo árbol, con prefijo <code>bd28164b</code>. Al preparar la nota se solicitó <code>ad8aec77</code>. La prueba aritmética seguía siendo correcta. Lo que venció fue su alcance sobre el árbol completo.</p>
+<p><a href="../resultados/contrato/git.csv">Tabla de Git</a> · <a href="git.mjs">Ensayo ejecutable</a> · <a href="../resultados/contrato/ensayo.json">Traza de cada paso</a></p>
+<h3>El mismo problema aparece antes del commit</h3>
+<p>La fila 229 del archivo recibido marca <code>CTX_OK</code> en <code>pre(READ_FILE)</code>. Si la lectura falla, el <code>post</code> correspondiente carece de regla en el extracto. Se conserva <code>CONTEXT_READ</code> y la edición siguiente queda permitida. Las filas de edición también anticipan el resultado. Marcar un objeto como potencialmente modificado antes de escribir puede ser conservador. Declarar que se obtuvo el contexto exige algún dato adicional.</p>
+<p>Se ensayaron los 16 guiones de leer, editar, probar y registrar con un desenlace posible de éxito o fallo por operación. Si la solicitud se rechaza, no se envía su desenlace. Por eso dos guiones pueden coincidir en la traza realmente ejecutada.</p>
+<ul>
+<li>En ocho guiones el resultado previsto de la prueba era favorable. Los ocho alcanzaron <code>DONE</code> en el ejemplo literal.</li>
+<li>En cuatro de esos ocho la llamada de commit falló y aun así quedó <code>DONE</code>. De los otros cuatro, solo uno reunía los cuatro éxitos.</li>
+<li>El comparador exige los cuatro éxitos y confirma el objeto. Llegó a <code>DONE</code> únicamente en ese caso. Es un criterio más fuerte elegido aquí. Si una edición fallida fuera irrelevante para la tarea, el autor tendría que decidir cómo recuperar el flujo.</li>
+</ul>
+<p>Son combinaciones construidas. No hay una probabilidad del 50 % de fallo en una instalación real. <a href="../resultados/contrato/matriz.csv">Los dieciséis casos</a> se comprobaron también con un lector independiente en Python.</p>
+<h2 id="s3">La 5-tupla y el estado completo del motor</h2>
+<p>La idea de una máquina de Turing que interactúa mediante acciones tiene precedente académico. <a href="https://arxiv.org/pdf/1104.1738v5#page=3" rel="noopener noreferrer">Baeten, Luttik y van Tilburg, definición 2.1</a> formulan un modelo con transiciones etiquetadas por acciones y una condición de determinismo. El <a href="https://doi.org/10.1016/j.ic.2013.08.010" rel="noopener noreferrer">artículo publicado</a> establece un marco formal. La orientación de la cinta, los eventos externos y la política de parada aquí son decisiones específicas del proyecto.</p>
+<p>La discusión útil es qué representa cada componente. El contrato puede conservar sus cinco componentes para la máquina de trabajo, declarando el alfabeto de eventos como parámetro. Conviene separar tres niveles.</p>
+<div class="tablebox" tabindex="0" role="region" aria-label="Tabla, desplazamiento horizontal disponible"><table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th>Datos que gobiernan la respuesta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Regla de trabajo</td>
+<td>Fase, evento y símbolo bajo el cabezal. Para los casos permitidos determina estado, escritura y movimiento.</td>
+</tr>
+<tr>
+<td>Supervisor de ejecución</td>
+<td>Configuración de trabajo, límites, conteos, fase anterior y decisión de admisión. Puede detener o pedir revisión.</td>
+</tr>
+<tr>
+<td>Correspondencia con el mundo</td>
+<td>Identidad de la solicitud, candidato, verificador, resultado observado, sesión y evidencia vigente.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Dos ejecuciones con el mismo estado, cinta, cabezal y evento pueden tener distinto cupo. Con <code>maxSteps = 1</code> la primera solicitud admisible pasa con contador cero y se rechaza con contador uno. Así, la función que resuelve la operación completa necesita los datos del supervisor. La proyección del detector se puede usar como señal aunque no identifique todo el estado que determina el futuro.</p>
+<h3>¿Qué aporta la cinta de las siete reglas?</h3>
+<p>Hay una demostración corta. Se inicia con una celda. Solo la segunda fila del extracto mueve el cabezal a la derecha, al salir de <code>CONTEXT_READ</code>. Ninguna ruta vuelve a esa fase una vez que la abandona. No hay movimientos a la izquierda en el ejemplo. El cabezal nunca supera el índice 1 y se usan <strong>dos celdas como máximo</strong>, incluso con reintentos sin límite.</p>
+<p>Al cerrar el conjunto por todas las transiciones ordinarias, sin presupuesto ni detector, resultan diez configuraciones estructurales. Las seis fases alcanzables y sus variantes son las siguientes.</p>
+<div class="tablebox" tabindex="0" role="region" aria-label="Tabla, desplazamiento horizontal disponible"><table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Cinta alcanzable, de izquierda a derecha</th>
+<th style="text-align:right">Posición</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IDLE</code></td>
+<td><code>_</code></td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td><code>CONTEXT_READ</code></td>
+<td><code>CTX_OK</code></td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td><code>EDITING</code></td>
+<td><code>DIRTY</code> y una de <code>_</code>, <code>DIRTY</code> o <code>TEST_FAIL</code></td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td><code>TESTING</code></td>
+<td><code>DIRTY</code> y una de <code>_</code>, <code>DIRTY</code> o <code>TEST_FAIL</code></td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td><code>VERIFIED</code></td>
+<td><code>DIRTY</code>, <code>TEST_PASS</code></td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td><code>DONE</code></td>
+<td><code>DIRTY</code>, <code>TEST_PASS</code></td>
+<td style="text-align:right">1</td>
+</tr>
+</tbody>
+</table></div>
+<p>En cada configuración se probaron las cuatro acciones nombradas y una acción desconocida, en tres variantes de evento. Toda acción no mencionada tiene el mismo comportamiento aquí. Las huellas no alteran la regla ordinaria. Son 150 combinaciones, hasta alcanzar un punto fijo sin configuraciones nuevas.</p>
+<p>Al agrupar por fase se preservan el dictamen, las opciones válidas y la siguiente fase para cada entrada. Esta propiedad se extiende por inducción a cualquier cadena de eventos de este flujo sin detector ni presupuesto. La vista de la cinta se pierde al agrupar. Como control, se modificó una sola guarda, exigir <code>DIRTY</code> en la celda actual para iniciar las pruebas. Aparecieron cuatro diferencias de observación. Tres corresponden al menú que acompaña un rechazo y otra al propio permiso para probar.</p>
+<h3>Por qué sería un error borrar la cinta del detector sin medirlo</h3>
+<p>Se repitió la prueba sin cambiar sus argumentos. En el primer intento falló. En el segundo pasó. Con umbral dos y una clave que solo conserva la fase y el evento, el segundo inicio produjo <code>HALT_LOOP</code>. Con la proyección del contrato, la primera prueba empezó sobre blanco y la segunda sobre <code>TEST_FAIL</code>. Se llegó a <code>DONE</code> en el ejemplo. Aquí <code>DONE</code> conserva el significado anticipado del extracto.</p>
+<p>El ejemplo demuestra valor de <strong>recordar una diferencia</strong>, y dos celdas alcanzan para representarla. Si se quiere justificar una cinta creciente, conviene aportar un flujo real que necesite conservar y volver a consultar cantidades crecientes de información de trabajo. El historial de auditoría merece un requisito separado.</p>
+<p><a href="propiedades.mjs">Lectores TypeScript y JavaScript</a> · <a href="verificar.py">Segunda lectura en Python</a> · <a href="../metodo/13-proyeccion.html">Sensibilidad de memoria</a></p>
+<h2 id="s4">Dónde falta una decisión determinista</h2>
+<p>La prioridad de un símbolo de lectura exacto frente a <code>*</code> ya está definida. Los dos casos siguientes leen el mismo símbolo exacto. Por tanto, esa prioridad no los separa. Se usa la opción de estado comodín recomendada en la sección 6 y el resultado omitido que la sección 4 permite en reglas posteriores.</p>
+<div class="tablebox" tabindex="0" role="region" aria-label="Tabla, desplazamiento horizontal disponible"><table>
+<thead>
+<tr>
+<th>Regla construida</th>
+<th>Origen</th>
+<th>Evento</th>
+<th>Resultado</th>
+<th>Lee</th>
+<th>Destino</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td><code>TESTING</code></td>
+<td><code>post RUN_TESTS</code></td>
+<td>cualquiera</td>
+<td><code>_</code></td>
+<td><code>EDITING</code></td>
+</tr>
+<tr>
+<td>B</td>
+<td><code>*</code></td>
+<td><code>post RUN_TESTS</code></td>
+<td><code>ok</code></td>
+<td><code>_</code></td>
+<td><code>VERIFIED</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>En <code>TESTING</code> con blanco y resultado positivo coinciden las dos. Tienen claves diferentes y respetan la regla de unicidad sintáctica. Priorizar el estado concreto lleva a <code>EDITING</code> y priorizar el desenlace concreto lleva a <code>VERIFIED</code>. Se invirtió también el orden de las filas. Las dos políticas explícitas conservaron sus respuestas diferentes. <strong>El empate está en el lenguaje permitido. Las siete filas recibidas no contienen este conflicto.</strong></p>
+<p>Recomiendo resolver el cruce al cargar la definición. Se generan las entradas concretas para las acciones declaradas, cada estado no terminal, cada símbolo y cada forma de desenlace. Se aplica primero la lectura exacta. Entre las restantes se prefiere una regla si cubre un subconjunto estricto de los casos que cubre la otra. Si quedan dos máximas incomparables, se informa el estado, la acción, el resultado, el símbolo y las reglas implicadas. El autor puede añadir la regla específica que falta. La <a href="https://www.w3.org/TR/scxml/#SelectingTransitions" rel="noopener noreferrer">recomendación SCXML de W3C</a> ilustra otra estrategia que fija la prioridad de forma explícita. Su política pertenece a ese estándar y no obliga a este proyecto.</p>
+<p>Otros detalles de la declaración merecen resolución antes de estabilizar el esquema.</p>
+<ul>
+<li><code>StateId</code> y <code>TapeSymbol</code> son cadenas. Unirlas a un literal con asterisco no excluye el asterisco como dato. Reservarlo en el validador. Representar conservar un símbolo mediante omisión de <code>write</code> y decidir si la palabra <code>KEEP</code> puede ser un dato.</li>
+<li><code>from: '*'</code> con <code>to</code> obligatorio no expresa por sí solo volver al estado corriente en todos los orígenes. Se puede expandir en filas concretas o añadir una variante explícita para conservar la fase. Definir por separado si <code>READ_FILE</code> inicial acredita contexto y qué lecturas posteriores están exentas.</li>
+<li>Los tipos originales admiten un <code>pre</code> con desenlace y un <code>post</code> sin él. Se comprobó al compilar. En una regla, omitir el desenlace puede significar aceptar ambos. En un evento recibido hace falta representar el dato o su ausencia. La propuesta usa <a href="https://www.typescriptlang.org/docs/handbook/2/narrowing.html#discriminated-unions" rel="noopener noreferrer">uniones discriminadas de TypeScript</a> y distingue explícitamente un efecto desconocido.</li>
+<li>Verificar que los dos destinos de parada sean de rechazo, que los límites sean enteros positivos finitos y que el estado restaurado pertenezca a la definición correcta. En el ejemplo de referencia se comprueban forma, símbolos, cabezal y contador para las entradas tipadas. Faltan una política de migración entre definiciones y validación completa del JSON externo.</li>
+<li>El texto permite un estado inicial de aceptación. Puede ser correcto para un flujo vacío. Si todos los flujos deben ejecutar al menos una herramienta, hay que añadir esa condición.</li>
+</ul>
+<h2 id="s5">Los límites, las repeticiones y el menú</h2>
+<p>Para reproducir el documento se tomó la configuración después de la transición, se contó la aparición actual y se aplicó a los intentos denegados la recomendación de la sección 6. Un <code>post</code> sin transición se trató como operación sin escritura ni incremento. Se representó cada tupla mediante una cadena JSON ordenada para comparar directamente la igualdad de los campos. Las huellas se usaron como identificadores opacos de argumentos iguales. No se midieron algoritmos de huellas, normalización entre proveedores ni rendimiento de esta representación.</p>
+<div class="tablebox" tabindex="0" role="region" aria-label="Tabla, desplazamiento horizontal disponible"><table>
+<thead>
+<tr>
+<th>Caso reproducido</th>
+<th>Qué devolvió la referencia</th>
+<th>Qué decidiría en el contrato</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>maxRepeatConfig = 1</code></td>
+<td>Primera lectura detenida al incluir su aparición actual</td>
+<td>Definir si se cuentan visitas o repeticiones posteriores a la primera.</td>
+</tr>
+<tr>
+<td>Dos solicitudes indebidas iguales, umbral 2</td>
+<td>La segunda fuerza <code>HALT_LOOP</code></td>
+<td>Mantener el límite global y aclarar la prioridad entre rechazo simple y terminal.</td>
+</tr>
+<tr>
+<td><code>maxSteps = 3</code></td>
+<td>Tras leer, editar y solicitar la prueba, su respuesta ya entra sin cupo</td>
+<td>Contar solicitudes o reservar también capacidad para registrar su resultado.</td>
+</tr>
+<tr>
+<td>Última solicitud consumida en un rechazo</td>
+<td>El menú todavía ofrece acciones que el siguiente paso no puede iniciar</td>
+<td>Separar lo permitido por la regla de lo ejecutable con el presupuesto restante.</td>
+</tr>
+<tr>
+<td>Se consulta dos veces un servicio pendiente</td>
+<td>En la política de sondeo añadida, umbral 2 detiene la segunda solicitud antes de obtener su respuesta</td>
+<td>Registrar progreso observado y usar umbrales por tipo de operación.</td>
+</tr>
+<tr>
+<td>Intentos con argumentos cambiantes</td>
+<td>Se alcanza el presupuesto sin repetir la misma clave</td>
+<td>Mantener un límite independiente del patrón.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Un efecto de mezclar aprobaciones con denegaciones.</strong> En el extracto, una primera lectura autorizada deja <code>CONTEXT_READ</code>. El <code>post</code> de esa lectura no cambia nada. Una segunda solicitud idéntica carece de regla y deja la misma configuración. El resumen elegido no distingue que la primera fue autorizada y la segunda denegada. Con umbral dos se obtiene <code>HALT_LOOP</code> en la primera denegación. Al distinguir el tipo de decisión se obtiene <code>DENY</code>. Esta diferencia usa las siete filas, sin añadir una regla global de lecturas. Si la política pretende contar todas las visitas juntas, ese comportamiento se debe documentar y mostrar en el motivo.</p>
+<p>El experimento de las 1,167 trayectorias del estudio anterior no dispone de las reglas, la cinta, el cabezal ni las huellas normalizadas de este contrato. Sus 66 coincidencias entre intentos resueltos describen el par acción y observación. <strong>No estiman falsas alarmas de la 5-tupla.</strong> Ni siquiera el campo de estado de esos datos equivale a la configuración especificada aquí.</p>
+<h2 id="s6">Cambios mínimos que propondría al autor</h2>
+<ol>
+<li>Separar el permiso para iniciar, el resultado observado y el estado de la tarea. Una respuesta de <code>post</code> registra hechos. Ninguna respuesta de esa fase impide retroactivamente la llamada. Si el cierre significa solo que se concedió el permiso, renombrar la fase y excluir de las afirmaciones cualquier garantía sobre el commit.</li>
+<li>Mantener un intento pendiente, con identidad de sesión e intento. Registrar el artefacto y la suite al iniciar la prueba. Exigir que el éxito recibido corresponda al intento. Una misma receta y sus argumentos pueden repetirse en llamadas distintas.</li>
+<li>Antes de autorizar la entrega, comprobar el candidato. Tras el efecto, confirmar el objeto realmente registrado. Para este piloto un fallo cierto vuelve a edición y una respuesta incierta exige revisión. Si se borra la sesión, usar una identidad nueva. El presupuesto limita nuevas solicitudes sin impedir el cierre de las ya iniciadas.</li>
+<li>Mantener la regla de lectura exacta, resolver empates en la validación y reservar los caracteres de control. Separar el menú estructural del presupuesto disponible.</li>
+<li>Medir el beneficio de una memoria más grande sobre tareas reales. Los 66 casos históricos y el ensayo de cinco decisiones sirven para diseñar esas pruebas. El veredicto sobre portabilidad y costo sigue abierto.</li>
+</ol>
+<h3>Ajuste mínimo a la tabla de entrega</h3>
+<div class="tablebox" tabindex="0" role="region" aria-label="Tabla, desplazamiento horizontal disponible"><table>
+<thead>
+<tr>
+<th>Origen</th>
+<th>Evento</th>
+<th>Requisito</th>
+<th>Destino</th>
+<th>Respuesta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>VERIFIED</code></td>
+<td><code>pre GIT_COMMIT</code></td>
+<td>Coinciden prueba, árbol, suite y alcance</td>
+<td><code>COMMITTING</code></td>
+<td>Autorizar una vez y reservar intento</td>
+</tr>
+<tr>
+<td><code>COMMITTING</code></td>
+<td><code>post GIT_COMMIT ok</code></td>
+<td>Corresponden intento y árbol observado</td>
+<td><code>DONE</code></td>
+<td>Registrar éxito</td>
+</tr>
+<tr>
+<td><code>COMMITTING</code></td>
+<td><code>post GIT_COMMIT fail</code></td>
+<td>Corresponde el intento, fallo cierto</td>
+<td><code>EDITING</code></td>
+<td>Registrar fallo y volver a verificar</td>
+</tr>
+<tr>
+<td><code>COMMITTING</code></td>
+<td>Resultado incierto o árbol diferente</td>
+<td>Corresponde el intento</td>
+<td><code>REVIEW</code></td>
+<td>Conciliar el efecto</td>
+</tr>
+<tr>
+<td>Cualquiera</td>
+<td>Desenlace de otra llamada</td>
+<td>Identidad distinta</td>
+<td>Sin cambio</td>
+<td>Registrar como ajeno, sin conceder permiso</td>
+</tr>
+</tbody>
+</table></div>
+<p>Este cuadro añade datos que la 5-tupla actual no transporta por sí sola. Requiere un supervisor o un cambio de tipos además de la tabla. <a href="src/core/alternativa.ts">La alternativa incluida</a> ilustra un solo intento pendiente y un verificador confiable. No pretende ser una sustitución general de la máquina, no implementa el detector de ciclos ni procesa múltiples herramientas simultáneas. Debe existir un mecanismo por fuera que asocie de forma fiable cada respuesta con el efecto. Si el resultado nunca llega, se requiere conciliación en el adaptador antes de reanudar. Tampoco se han medido efectos simultáneos entre comprobación y commit.</p>
+<h2 id="s7">Auditoría y reproducción</h2>
+<p><strong>Marco.</strong> Una política que afirma el éxito de un efecto solo debe cerrarlo cuando lo puede comprobar. <strong>Comprobación.</strong> El ensayo controlado de Git reprodujo la diferencia entre autorización y registro. <strong>Control.</strong> En copias temporales se cambiaron por separado el cierre anticipado, la asociación del intento, la comparación del objetivo, el control posterior de Git y otros puntos. Las <a href="../resultados/contrato/controles.csv">13 modificaciones</a> produjeron cada una un fallo con la señal exigida. Se repitió el original íntegro. <strong>Dictamen.</strong> El extracto admite las interpretaciones documentadas. La alternativa evita los casos construidos. Los resultados no autorizan concluir que resuelve toda situación de producción.</p>
+<p>La primera prueba del control que ignoraba la última respuesta disparó antes la matriz general. Se ordenó el ensayo para identificar el fallo en su aserción específica. La primera inversión de precedencia afectaba también las reglas sin comodín y se acotó al cruce que se quería medir. Solo se conservan como controles válidos los que fallan por el motivo previsto.</p>
+<pre><code class="language-sh">node contrato/ensayo.mjs
+python3 -B contrato/verificar.py
+</code></pre>
+<p>El primer comando ejecuta la referencia y el comparador. El segundo coteja 134 huellas de la primera fase, lee por separado la tabla original en Python, reconstruye el conjunto por punto fijo, compara las cuatro salidas y comprueba los 13 controles. Para volver a compilar y contrastar el JavaScript distribuido con los tipos originales y los nuevos ejemplos, se utilizó TypeScript 6.0.3 disponible en el equipo.</p>
+<pre><code class="language-sh">python3 -B contrato/verificar.py --compilar
+</code></pre>
+<p><a href="../fuentes/contrato-5-tupla.html">Contrato original</a> · <a href="src/core/referencia.ts">Referencia pura</a> · <a href="src/core/alternativa.ts">Alternativa</a> · <a href="ejemplos.ts">Ejemplos de tipos</a> · <a href="../fuentes/referencias-contrato.csv">Datos y localizadores bibliográficos nuevos</a> · <a href="../index.html#contrato">Volver al panel</a></p>
+</article></main><footer class="footer"><span>Estudio local · 28 dic 2026 · Para discusión técnica</span><a href="../metodo/Siguiente.html">Siguiente ensayo</a><a href="#arriba">Subir al inicio</a></footer></div></body></html>

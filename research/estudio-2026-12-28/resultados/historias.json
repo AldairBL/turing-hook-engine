@@ -1,0 +1,116 @@
+{
+  "probes": 12,
+  "depth": 6,
+  "results": [
+    {
+      "alphabet": "EPFR",
+      "mode": "free",
+      "total": 5461,
+      "valid": 1818,
+      "invalid": 3643,
+      "wrong_allow": 3643,
+      "wrong_deny": 0,
+      "example_allow": "empty",
+      "example_deny": null
+    },
+    {
+      "alphabet": "EPFR",
+      "mode": "never",
+      "total": 5461,
+      "valid": 1818,
+      "invalid": 3643,
+      "wrong_allow": 0,
+      "wrong_deny": 1818,
+      "example_allow": null,
+      "example_deny": "P"
+    },
+    {
+      "alphabet": "EPFR",
+      "mode": "last",
+      "total": 5461,
+      "valid": 1818,
+      "invalid": 3643,
+      "wrong_allow": 849,
+      "wrong_deny": 0,
+      "example_allow": "PE",
+      "example_deny": null
+    },
+    {
+      "alphabet": "EPFR",
+      "mode": "flag",
+      "total": 5461,
+      "valid": 1818,
+      "invalid": 3643,
+      "wrong_allow": 0,
+      "wrong_deny": 0,
+      "example_allow": null,
+      "example_deny": null
+    },
+    {
+      "alphabet": "EPFR",
+      "mode": "receipt",
+      "total": 5461,
+      "valid": 1818,
+      "invalid": 3643,
+      "wrong_allow": 0,
+      "wrong_deny": 0,
+      "example_allow": null,
+      "example_deny": null
+    },
+    {
+      "alphabet": "EPFRXC",
+      "mode": "free",
+      "total": 55987,
+      "valid": 11196,
+      "invalid": 44791,
+      "wrong_allow": 44791,
+      "wrong_deny": 0,
+      "example_allow": "empty",
+      "example_deny": null
+    },
+    {
+      "alphabet": "EPFRXC",
+      "mode": "never",
+      "total": 55987,
+      "valid": 11196,
+      "invalid": 44791,
+      "wrong_allow": 0,
+      "wrong_deny": 11196,
+      "example_allow": null,
+      "example_deny": "P"
+    },
+    {
+      "alphabet": "EPFRXC",
+      "mode": "last",
+      "total": 55987,
+      "valid": 11196,
+      "invalid": 44791,
+      "wrong_allow": 14067,
+      "wrong_deny": 0,
+      "example_allow": "PE",
+      "example_deny": null
+    },
+    {
+      "alphabet": "EPFRXC",
+      "mode": "flag",
+      "total": 55987,
+      "valid": 11196,
+      "invalid": 44791,
+      "wrong_allow": 7102,
+      "wrong_deny": 0,
+      "example_allow": "PX",
+      "example_deny": null
+    },
+    {
+      "alphabet": "EPFRXC",
+      "mode": "receipt",
+      "total": 55987,
+      "valid": 11196,
+      "invalid": 44791,
+      "wrong_allow": 0,
+      "wrong_deny": 0,
+      "example_allow": null,
+      "example_deny": null
+    }
+  ]
+}

@@ -1,0 +1,8389 @@
+{
+  "extracto": {
+    "states": [
+      "IDLE",
+      "CONTEXT_READ",
+      "EDITING",
+      "TESTING",
+      "VERIFIED",
+      "DONE",
+      "HALT_LOOP",
+      "HALT_MAX_STEPS"
+    ],
+    "tapeAlphabet": [
+      "_",
+      "CTX_OK",
+      "DIRTY",
+      "TEST_PASS",
+      "TEST_FAIL"
+    ],
+    "initialState": "IDLE",
+    "acceptStates": [
+      "DONE"
+    ],
+    "rejectStates": [
+      "HALT_LOOP",
+      "HALT_MAX_STEPS"
+    ],
+    "haltStates": {
+      "onLoop": "HALT_LOOP",
+      "onMaxSteps": "HALT_MAX_STEPS"
+    },
+    "limits": {
+      "maxSteps": 32,
+      "maxRepeatConfig": 8
+    },
+    "transitions": [
+      {
+        "from": "IDLE",
+        "phase": "pre",
+        "on": "READ_FILE",
+        "read": "*",
+        "to": "CONTEXT_READ",
+        "write": "CTX_OK",
+        "move": "S"
+      },
+      {
+        "from": "CONTEXT_READ",
+        "phase": "pre",
+        "on": "EDIT_FILE",
+        "read": "CTX_OK",
+        "to": "EDITING",
+        "write": "DIRTY",
+        "move": "R"
+      },
+      {
+        "from": "EDITING",
+        "phase": "pre",
+        "on": "EDIT_FILE",
+        "read": "*",
+        "to": "EDITING",
+        "write": "DIRTY",
+        "move": "S"
+      },
+      {
+        "from": "EDITING",
+        "phase": "pre",
+        "on": "RUN_TESTS",
+        "read": "*",
+        "to": "TESTING",
+        "move": "S"
+      },
+      {
+        "from": "TESTING",
+        "phase": "post",
+        "on": "RUN_TESTS",
+        "outcome": "ok",
+        "read": "*",
+        "to": "VERIFIED",
+        "write": "TEST_PASS",
+        "move": "S"
+      },
+      {
+        "from": "TESTING",
+        "phase": "post",
+        "on": "RUN_TESTS",
+        "outcome": "fail",
+        "read": "*",
+        "to": "EDITING",
+        "write": "TEST_FAIL",
+        "move": "S"
+      },
+      {
+        "from": "VERIFIED",
+        "phase": "pre",
+        "on": "GIT_COMMIT",
+        "read": "TEST_PASS",
+        "to": "DONE",
+        "move": "S"
+      }
+    ]
+  },
+  "cruce": {
+    "reglas": [
+      {
+        "phase": "post",
+        "on": "RUN_TESTS",
+        "read": "_",
+        "move": "S",
+        "from": "TESTING",
+        "to": "EDITING"
+      },
+      {
+        "phase": "post",
+        "on": "RUN_TESTS",
+        "read": "_",
+        "move": "S",
+        "from": "*",
+        "outcome": "ok",
+        "to": "VERIFIED"
+      }
+    ],
+    "evento": {
+      "phase": "post",
+      "action": "RUN_TESTS",
+      "outcome": "ok",
+      "fingerprint": "RUN_TESTS"
+    },
+    "estado": "TESTING",
+    "lectura": "_",
+    "empates": [
+      {
+        "orden": [
+          "EDITING",
+          "VERIFIED"
+        ],
+        "por_estado": "EDITING",
+        "por_resultado": "VERIFIED"
+      },
+      {
+        "orden": [
+          "VERIFIED",
+          "EDITING"
+        ],
+        "por_estado": "EDITING",
+        "por_resultado": "VERIFIED"
+      }
+    ],
+    "definiciones_invalidas": [
+      "duplicado",
+      "inicial",
+      "inicial",
+      "origen",
+      "estados",
+      "alfabeto",
+      "blanco",
+      "terminales",
+      "destino_de_parada",
+      "reservado",
+      "escritura",
+      "lectura",
+      "dominio",
+      "destino",
+      "desenlace",
+      "limite",
+      "limite",
+      "limite"
+    ],
+    "snapshots_invalidos": 6,
+    "eventos_invalidos": 2
+  },
+  "propuesta": [
+    {
+      "pre": {
+        "phase": "pre",
+        "action": "READ_FILE",
+        "id": 1,
+        "session": "trabajo",
+        "target": {
+          "tree": "A",
+          "suite": "calculo"
+        }
+      },
+      "reserva": "IDLE",
+      "intentos": 1,
+      "post": {
+        "phase": "post",
+        "action": "READ_FILE",
+        "id": 1,
+        "session": "trabajo",
+        "outcome": "ok",
+        "observed": {
+          "tree": "A",
+          "suite": "calculo"
+        }
+      },
+      "confirmado": "CONTEXT_READ"
+    },
+    {
+      "pre": {
+        "phase": "pre",
+        "action": "EDIT_FILE",
+        "id": 2,
+        "session": "trabajo",
+        "target": {
+          "tree": "A",
+          "suite": "calculo"
+        }
+      },
+      "reserva": "CONTEXT_READ",
+      "intentos": 2,
+      "post": {
+        "phase": "post",
+        "action": "EDIT_FILE",
+        "id": 2,
+        "session": "trabajo",
+        "outcome": "ok",
+        "observed": {
+          "tree": "A",
+          "suite": "calculo"
+        }
+      },
+      "confirmado": "EDITING"
+    },
+    {
+      "pre": {
+        "phase": "pre",
+        "action": "RUN_TESTS",
+        "id": 3,
+        "session": "trabajo",
+        "target": {
+          "tree": "A",
+          "suite": "calculo"
+        }
+      },
+      "reserva": "TESTING",
+      "intentos": 3,
+      "post": {
+        "phase": "post",
+        "action": "RUN_TESTS",
+        "id": 3,
+        "session": "trabajo",
+        "outcome": "ok",
+        "observed": {
+          "tree": "A",
+          "suite": "calculo"
+        }
+      },
+      "confirmado": "VERIFIED"
+    },
+    {
+      "pre": {
+        "phase": "pre",
+        "action": "GIT_COMMIT",
+        "id": 4,
+        "session": "trabajo",
+        "target": {
+          "tree": "A",
+          "suite": "calculo"
+        }
+      },
+      "reserva": "COMMITTING",
+      "intentos": 4,
+      "post": {
+        "phase": "post",
+        "action": "GIT_COMMIT",
+        "id": 4,
+        "session": "trabajo",
+        "outcome": "ok",
+        "observed": {
+          "tree": "A",
+          "suite": "calculo"
+        }
+      },
+      "confirmado": "DONE"
+    }
+  ],
+  "maquina": {
+    "configuraciones": 10,
+    "fases": 6,
+    "pares": 150,
+    "entradas": 15,
+    "diferencias": [],
+    "alcanzables": [
+      {
+        "configuracion": [
+          "IDLE",
+          0,
+          [
+            "_"
+          ]
+        ],
+        "menu": [
+          "READ_FILE"
+        ]
+      },
+      {
+        "configuracion": [
+          "CONTEXT_READ",
+          0,
+          [
+            "CTX_OK"
+          ]
+        ],
+        "menu": [
+          "EDIT_FILE"
+        ]
+      },
+      {
+        "configuracion": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "menu": [
+          "EDIT_FILE",
+          "RUN_TESTS"
+        ]
+      },
+      {
+        "configuracion": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "menu": [
+          "EDIT_FILE",
+          "RUN_TESTS"
+        ]
+      },
+      {
+        "configuracion": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "menu": []
+      },
+      {
+        "configuracion": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "menu": []
+      },
+      {
+        "configuracion": [
+          "VERIFIED",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "menu": [
+          "GIT_COMMIT"
+        ]
+      },
+      {
+        "configuracion": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "menu": [
+          "EDIT_FILE",
+          "RUN_TESTS"
+        ]
+      },
+      {
+        "configuracion": [
+          "DONE",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "menu": []
+      },
+      {
+        "configuracion": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "menu": []
+      }
+    ],
+    "transiciones": [
+      {
+        "origen": [
+          "IDLE",
+          0,
+          [
+            "_"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "READ_FILE",
+          "fingerprint": "READ_FILE"
+        },
+        "destino": [
+          "CONTEXT_READ",
+          0,
+          [
+            "CTX_OK"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "IDLE",
+          0,
+          [
+            "_"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "READ_FILE",
+          "outcome": "ok",
+          "fingerprint": "READ_FILE"
+        },
+        "destino": [
+          "IDLE",
+          0,
+          [
+            "_"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "IDLE",
+          0,
+          [
+            "_"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "READ_FILE",
+          "outcome": "fail",
+          "fingerprint": "READ_FILE"
+        },
+        "destino": [
+          "IDLE",
+          0,
+          [
+            "_"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "IDLE",
+          0,
+          [
+            "_"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "EDIT_FILE",
+          "fingerprint": "EDIT_FILE"
+        },
+        "destino": [
+          "IDLE",
+          0,
+          [
+            "_"
+          ]
+        ],
+        "decision": "DENY",
+        "opciones": [
+          "READ_FILE"
+        ]
+      },
+      {
+        "origen": [
+          "IDLE",
+          0,
+          [
+            "_"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "EDIT_FILE",
+          "outcome": "ok",
+          "fingerprint": "EDIT_FILE"
+        },
+        "destino": [
+          "IDLE",
+          0,
+          [
+            "_"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "IDLE",
+          0,
+          [
+            "_"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "EDIT_FILE",
+          "outcome": "fail",
+          "fingerprint": "EDIT_FILE"
+        },
+        "destino": [
+          "IDLE",
+          0,
+          [
+            "_"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "IDLE",
+          0,
+          [
+            "_"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "RUN_TESTS",
+          "fingerprint": "RUN_TESTS"
+        },
+        "destino": [
+          "IDLE",
+          0,
+          [
+            "_"
+          ]
+        ],
+        "decision": "DENY",
+        "opciones": [
+          "READ_FILE"
+        ]
+      },
+      {
+        "origen": [
+          "IDLE",
+          0,
+          [
+            "_"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "RUN_TESTS",
+          "outcome": "ok",
+          "fingerprint": "RUN_TESTS"
+        },
+        "destino": [
+          "IDLE",
+          0,
+          [
+            "_"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "IDLE",
+          0,
+          [
+            "_"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "RUN_TESTS",
+          "outcome": "fail",
+          "fingerprint": "RUN_TESTS"
+        },
+        "destino": [
+          "IDLE",
+          0,
+          [
+            "_"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "IDLE",
+          0,
+          [
+            "_"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "GIT_COMMIT",
+          "fingerprint": "GIT_COMMIT"
+        },
+        "destino": [
+          "IDLE",
+          0,
+          [
+            "_"
+          ]
+        ],
+        "decision": "DENY",
+        "opciones": [
+          "READ_FILE"
+        ]
+      },
+      {
+        "origen": [
+          "IDLE",
+          0,
+          [
+            "_"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "GIT_COMMIT",
+          "outcome": "ok",
+          "fingerprint": "GIT_COMMIT"
+        },
+        "destino": [
+          "IDLE",
+          0,
+          [
+            "_"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "IDLE",
+          0,
+          [
+            "_"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "GIT_COMMIT",
+          "outcome": "fail",
+          "fingerprint": "GIT_COMMIT"
+        },
+        "destino": [
+          "IDLE",
+          0,
+          [
+            "_"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "IDLE",
+          0,
+          [
+            "_"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "OTRA",
+          "fingerprint": "OTRA"
+        },
+        "destino": [
+          "IDLE",
+          0,
+          [
+            "_"
+          ]
+        ],
+        "decision": "DENY",
+        "opciones": [
+          "READ_FILE"
+        ]
+      },
+      {
+        "origen": [
+          "IDLE",
+          0,
+          [
+            "_"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "OTRA",
+          "outcome": "ok",
+          "fingerprint": "OTRA"
+        },
+        "destino": [
+          "IDLE",
+          0,
+          [
+            "_"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "IDLE",
+          0,
+          [
+            "_"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "OTRA",
+          "outcome": "fail",
+          "fingerprint": "OTRA"
+        },
+        "destino": [
+          "IDLE",
+          0,
+          [
+            "_"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "CONTEXT_READ",
+          0,
+          [
+            "CTX_OK"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "READ_FILE",
+          "fingerprint": "READ_FILE"
+        },
+        "destino": [
+          "CONTEXT_READ",
+          0,
+          [
+            "CTX_OK"
+          ]
+        ],
+        "decision": "DENY",
+        "opciones": [
+          "EDIT_FILE"
+        ]
+      },
+      {
+        "origen": [
+          "CONTEXT_READ",
+          0,
+          [
+            "CTX_OK"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "READ_FILE",
+          "outcome": "ok",
+          "fingerprint": "READ_FILE"
+        },
+        "destino": [
+          "CONTEXT_READ",
+          0,
+          [
+            "CTX_OK"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "CONTEXT_READ",
+          0,
+          [
+            "CTX_OK"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "READ_FILE",
+          "outcome": "fail",
+          "fingerprint": "READ_FILE"
+        },
+        "destino": [
+          "CONTEXT_READ",
+          0,
+          [
+            "CTX_OK"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "CONTEXT_READ",
+          0,
+          [
+            "CTX_OK"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "EDIT_FILE",
+          "fingerprint": "EDIT_FILE"
+        },
+        "destino": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "CONTEXT_READ",
+          0,
+          [
+            "CTX_OK"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "EDIT_FILE",
+          "outcome": "ok",
+          "fingerprint": "EDIT_FILE"
+        },
+        "destino": [
+          "CONTEXT_READ",
+          0,
+          [
+            "CTX_OK"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "CONTEXT_READ",
+          0,
+          [
+            "CTX_OK"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "EDIT_FILE",
+          "outcome": "fail",
+          "fingerprint": "EDIT_FILE"
+        },
+        "destino": [
+          "CONTEXT_READ",
+          0,
+          [
+            "CTX_OK"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "CONTEXT_READ",
+          0,
+          [
+            "CTX_OK"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "RUN_TESTS",
+          "fingerprint": "RUN_TESTS"
+        },
+        "destino": [
+          "CONTEXT_READ",
+          0,
+          [
+            "CTX_OK"
+          ]
+        ],
+        "decision": "DENY",
+        "opciones": [
+          "EDIT_FILE"
+        ]
+      },
+      {
+        "origen": [
+          "CONTEXT_READ",
+          0,
+          [
+            "CTX_OK"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "RUN_TESTS",
+          "outcome": "ok",
+          "fingerprint": "RUN_TESTS"
+        },
+        "destino": [
+          "CONTEXT_READ",
+          0,
+          [
+            "CTX_OK"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "CONTEXT_READ",
+          0,
+          [
+            "CTX_OK"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "RUN_TESTS",
+          "outcome": "fail",
+          "fingerprint": "RUN_TESTS"
+        },
+        "destino": [
+          "CONTEXT_READ",
+          0,
+          [
+            "CTX_OK"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "CONTEXT_READ",
+          0,
+          [
+            "CTX_OK"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "GIT_COMMIT",
+          "fingerprint": "GIT_COMMIT"
+        },
+        "destino": [
+          "CONTEXT_READ",
+          0,
+          [
+            "CTX_OK"
+          ]
+        ],
+        "decision": "DENY",
+        "opciones": [
+          "EDIT_FILE"
+        ]
+      },
+      {
+        "origen": [
+          "CONTEXT_READ",
+          0,
+          [
+            "CTX_OK"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "GIT_COMMIT",
+          "outcome": "ok",
+          "fingerprint": "GIT_COMMIT"
+        },
+        "destino": [
+          "CONTEXT_READ",
+          0,
+          [
+            "CTX_OK"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "CONTEXT_READ",
+          0,
+          [
+            "CTX_OK"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "GIT_COMMIT",
+          "outcome": "fail",
+          "fingerprint": "GIT_COMMIT"
+        },
+        "destino": [
+          "CONTEXT_READ",
+          0,
+          [
+            "CTX_OK"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "CONTEXT_READ",
+          0,
+          [
+            "CTX_OK"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "OTRA",
+          "fingerprint": "OTRA"
+        },
+        "destino": [
+          "CONTEXT_READ",
+          0,
+          [
+            "CTX_OK"
+          ]
+        ],
+        "decision": "DENY",
+        "opciones": [
+          "EDIT_FILE"
+        ]
+      },
+      {
+        "origen": [
+          "CONTEXT_READ",
+          0,
+          [
+            "CTX_OK"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "OTRA",
+          "outcome": "ok",
+          "fingerprint": "OTRA"
+        },
+        "destino": [
+          "CONTEXT_READ",
+          0,
+          [
+            "CTX_OK"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "CONTEXT_READ",
+          0,
+          [
+            "CTX_OK"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "OTRA",
+          "outcome": "fail",
+          "fingerprint": "OTRA"
+        },
+        "destino": [
+          "CONTEXT_READ",
+          0,
+          [
+            "CTX_OK"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "READ_FILE",
+          "fingerprint": "READ_FILE"
+        },
+        "destino": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "decision": "DENY",
+        "opciones": [
+          "EDIT_FILE",
+          "RUN_TESTS"
+        ]
+      },
+      {
+        "origen": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "READ_FILE",
+          "outcome": "ok",
+          "fingerprint": "READ_FILE"
+        },
+        "destino": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "READ_FILE",
+          "outcome": "fail",
+          "fingerprint": "READ_FILE"
+        },
+        "destino": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "EDIT_FILE",
+          "fingerprint": "EDIT_FILE"
+        },
+        "destino": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "EDIT_FILE",
+          "outcome": "ok",
+          "fingerprint": "EDIT_FILE"
+        },
+        "destino": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "EDIT_FILE",
+          "outcome": "fail",
+          "fingerprint": "EDIT_FILE"
+        },
+        "destino": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "RUN_TESTS",
+          "fingerprint": "RUN_TESTS"
+        },
+        "destino": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "RUN_TESTS",
+          "outcome": "ok",
+          "fingerprint": "RUN_TESTS"
+        },
+        "destino": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "RUN_TESTS",
+          "outcome": "fail",
+          "fingerprint": "RUN_TESTS"
+        },
+        "destino": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "GIT_COMMIT",
+          "fingerprint": "GIT_COMMIT"
+        },
+        "destino": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "decision": "DENY",
+        "opciones": [
+          "EDIT_FILE",
+          "RUN_TESTS"
+        ]
+      },
+      {
+        "origen": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "GIT_COMMIT",
+          "outcome": "ok",
+          "fingerprint": "GIT_COMMIT"
+        },
+        "destino": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "GIT_COMMIT",
+          "outcome": "fail",
+          "fingerprint": "GIT_COMMIT"
+        },
+        "destino": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "OTRA",
+          "fingerprint": "OTRA"
+        },
+        "destino": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "decision": "DENY",
+        "opciones": [
+          "EDIT_FILE",
+          "RUN_TESTS"
+        ]
+      },
+      {
+        "origen": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "OTRA",
+          "outcome": "ok",
+          "fingerprint": "OTRA"
+        },
+        "destino": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "OTRA",
+          "outcome": "fail",
+          "fingerprint": "OTRA"
+        },
+        "destino": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "READ_FILE",
+          "fingerprint": "READ_FILE"
+        },
+        "destino": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "decision": "DENY",
+        "opciones": [
+          "EDIT_FILE",
+          "RUN_TESTS"
+        ]
+      },
+      {
+        "origen": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "READ_FILE",
+          "outcome": "ok",
+          "fingerprint": "READ_FILE"
+        },
+        "destino": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "READ_FILE",
+          "outcome": "fail",
+          "fingerprint": "READ_FILE"
+        },
+        "destino": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "EDIT_FILE",
+          "fingerprint": "EDIT_FILE"
+        },
+        "destino": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "EDIT_FILE",
+          "outcome": "ok",
+          "fingerprint": "EDIT_FILE"
+        },
+        "destino": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "EDIT_FILE",
+          "outcome": "fail",
+          "fingerprint": "EDIT_FILE"
+        },
+        "destino": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "RUN_TESTS",
+          "fingerprint": "RUN_TESTS"
+        },
+        "destino": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "RUN_TESTS",
+          "outcome": "ok",
+          "fingerprint": "RUN_TESTS"
+        },
+        "destino": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "RUN_TESTS",
+          "outcome": "fail",
+          "fingerprint": "RUN_TESTS"
+        },
+        "destino": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "GIT_COMMIT",
+          "fingerprint": "GIT_COMMIT"
+        },
+        "destino": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "decision": "DENY",
+        "opciones": [
+          "EDIT_FILE",
+          "RUN_TESTS"
+        ]
+      },
+      {
+        "origen": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "GIT_COMMIT",
+          "outcome": "ok",
+          "fingerprint": "GIT_COMMIT"
+        },
+        "destino": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "GIT_COMMIT",
+          "outcome": "fail",
+          "fingerprint": "GIT_COMMIT"
+        },
+        "destino": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "OTRA",
+          "fingerprint": "OTRA"
+        },
+        "destino": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "decision": "DENY",
+        "opciones": [
+          "EDIT_FILE",
+          "RUN_TESTS"
+        ]
+      },
+      {
+        "origen": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "OTRA",
+          "outcome": "ok",
+          "fingerprint": "OTRA"
+        },
+        "destino": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "OTRA",
+          "outcome": "fail",
+          "fingerprint": "OTRA"
+        },
+        "destino": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "READ_FILE",
+          "fingerprint": "READ_FILE"
+        },
+        "destino": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "decision": "DENY",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "READ_FILE",
+          "outcome": "ok",
+          "fingerprint": "READ_FILE"
+        },
+        "destino": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "READ_FILE",
+          "outcome": "fail",
+          "fingerprint": "READ_FILE"
+        },
+        "destino": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "EDIT_FILE",
+          "fingerprint": "EDIT_FILE"
+        },
+        "destino": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "decision": "DENY",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "EDIT_FILE",
+          "outcome": "ok",
+          "fingerprint": "EDIT_FILE"
+        },
+        "destino": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "EDIT_FILE",
+          "outcome": "fail",
+          "fingerprint": "EDIT_FILE"
+        },
+        "destino": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "RUN_TESTS",
+          "fingerprint": "RUN_TESTS"
+        },
+        "destino": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "decision": "DENY",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "RUN_TESTS",
+          "outcome": "ok",
+          "fingerprint": "RUN_TESTS"
+        },
+        "destino": [
+          "VERIFIED",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "RUN_TESTS",
+          "outcome": "fail",
+          "fingerprint": "RUN_TESTS"
+        },
+        "destino": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "GIT_COMMIT",
+          "fingerprint": "GIT_COMMIT"
+        },
+        "destino": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "decision": "DENY",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "GIT_COMMIT",
+          "outcome": "ok",
+          "fingerprint": "GIT_COMMIT"
+        },
+        "destino": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "GIT_COMMIT",
+          "outcome": "fail",
+          "fingerprint": "GIT_COMMIT"
+        },
+        "destino": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "OTRA",
+          "fingerprint": "OTRA"
+        },
+        "destino": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "decision": "DENY",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "OTRA",
+          "outcome": "ok",
+          "fingerprint": "OTRA"
+        },
+        "destino": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "OTRA",
+          "outcome": "fail",
+          "fingerprint": "OTRA"
+        },
+        "destino": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "READ_FILE",
+          "fingerprint": "READ_FILE"
+        },
+        "destino": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "decision": "DENY",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "READ_FILE",
+          "outcome": "ok",
+          "fingerprint": "READ_FILE"
+        },
+        "destino": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "READ_FILE",
+          "outcome": "fail",
+          "fingerprint": "READ_FILE"
+        },
+        "destino": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "EDIT_FILE",
+          "fingerprint": "EDIT_FILE"
+        },
+        "destino": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "decision": "DENY",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "EDIT_FILE",
+          "outcome": "ok",
+          "fingerprint": "EDIT_FILE"
+        },
+        "destino": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "EDIT_FILE",
+          "outcome": "fail",
+          "fingerprint": "EDIT_FILE"
+        },
+        "destino": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "RUN_TESTS",
+          "fingerprint": "RUN_TESTS"
+        },
+        "destino": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "decision": "DENY",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "RUN_TESTS",
+          "outcome": "ok",
+          "fingerprint": "RUN_TESTS"
+        },
+        "destino": [
+          "VERIFIED",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "RUN_TESTS",
+          "outcome": "fail",
+          "fingerprint": "RUN_TESTS"
+        },
+        "destino": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "GIT_COMMIT",
+          "fingerprint": "GIT_COMMIT"
+        },
+        "destino": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "decision": "DENY",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "GIT_COMMIT",
+          "outcome": "ok",
+          "fingerprint": "GIT_COMMIT"
+        },
+        "destino": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "GIT_COMMIT",
+          "outcome": "fail",
+          "fingerprint": "GIT_COMMIT"
+        },
+        "destino": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "OTRA",
+          "fingerprint": "OTRA"
+        },
+        "destino": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "decision": "DENY",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "OTRA",
+          "outcome": "ok",
+          "fingerprint": "OTRA"
+        },
+        "destino": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "OTRA",
+          "outcome": "fail",
+          "fingerprint": "OTRA"
+        },
+        "destino": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "VERIFIED",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "READ_FILE",
+          "fingerprint": "READ_FILE"
+        },
+        "destino": [
+          "VERIFIED",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "decision": "DENY",
+        "opciones": [
+          "GIT_COMMIT"
+        ]
+      },
+      {
+        "origen": [
+          "VERIFIED",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "READ_FILE",
+          "outcome": "ok",
+          "fingerprint": "READ_FILE"
+        },
+        "destino": [
+          "VERIFIED",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "VERIFIED",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "READ_FILE",
+          "outcome": "fail",
+          "fingerprint": "READ_FILE"
+        },
+        "destino": [
+          "VERIFIED",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "VERIFIED",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "EDIT_FILE",
+          "fingerprint": "EDIT_FILE"
+        },
+        "destino": [
+          "VERIFIED",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "decision": "DENY",
+        "opciones": [
+          "GIT_COMMIT"
+        ]
+      },
+      {
+        "origen": [
+          "VERIFIED",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "EDIT_FILE",
+          "outcome": "ok",
+          "fingerprint": "EDIT_FILE"
+        },
+        "destino": [
+          "VERIFIED",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "VERIFIED",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "EDIT_FILE",
+          "outcome": "fail",
+          "fingerprint": "EDIT_FILE"
+        },
+        "destino": [
+          "VERIFIED",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "VERIFIED",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "RUN_TESTS",
+          "fingerprint": "RUN_TESTS"
+        },
+        "destino": [
+          "VERIFIED",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "decision": "DENY",
+        "opciones": [
+          "GIT_COMMIT"
+        ]
+      },
+      {
+        "origen": [
+          "VERIFIED",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "RUN_TESTS",
+          "outcome": "ok",
+          "fingerprint": "RUN_TESTS"
+        },
+        "destino": [
+          "VERIFIED",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "VERIFIED",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "RUN_TESTS",
+          "outcome": "fail",
+          "fingerprint": "RUN_TESTS"
+        },
+        "destino": [
+          "VERIFIED",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "VERIFIED",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "GIT_COMMIT",
+          "fingerprint": "GIT_COMMIT"
+        },
+        "destino": [
+          "DONE",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "decision": "HALT_ACCEPT",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "VERIFIED",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "GIT_COMMIT",
+          "outcome": "ok",
+          "fingerprint": "GIT_COMMIT"
+        },
+        "destino": [
+          "VERIFIED",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "VERIFIED",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "GIT_COMMIT",
+          "outcome": "fail",
+          "fingerprint": "GIT_COMMIT"
+        },
+        "destino": [
+          "VERIFIED",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "VERIFIED",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "OTRA",
+          "fingerprint": "OTRA"
+        },
+        "destino": [
+          "VERIFIED",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "decision": "DENY",
+        "opciones": [
+          "GIT_COMMIT"
+        ]
+      },
+      {
+        "origen": [
+          "VERIFIED",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "OTRA",
+          "outcome": "ok",
+          "fingerprint": "OTRA"
+        },
+        "destino": [
+          "VERIFIED",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "VERIFIED",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "OTRA",
+          "outcome": "fail",
+          "fingerprint": "OTRA"
+        },
+        "destino": [
+          "VERIFIED",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "READ_FILE",
+          "fingerprint": "READ_FILE"
+        },
+        "destino": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "decision": "DENY",
+        "opciones": [
+          "EDIT_FILE",
+          "RUN_TESTS"
+        ]
+      },
+      {
+        "origen": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "READ_FILE",
+          "outcome": "ok",
+          "fingerprint": "READ_FILE"
+        },
+        "destino": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "READ_FILE",
+          "outcome": "fail",
+          "fingerprint": "READ_FILE"
+        },
+        "destino": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "EDIT_FILE",
+          "fingerprint": "EDIT_FILE"
+        },
+        "destino": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "EDIT_FILE",
+          "outcome": "ok",
+          "fingerprint": "EDIT_FILE"
+        },
+        "destino": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "EDIT_FILE",
+          "outcome": "fail",
+          "fingerprint": "EDIT_FILE"
+        },
+        "destino": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "RUN_TESTS",
+          "fingerprint": "RUN_TESTS"
+        },
+        "destino": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "RUN_TESTS",
+          "outcome": "ok",
+          "fingerprint": "RUN_TESTS"
+        },
+        "destino": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "RUN_TESTS",
+          "outcome": "fail",
+          "fingerprint": "RUN_TESTS"
+        },
+        "destino": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "GIT_COMMIT",
+          "fingerprint": "GIT_COMMIT"
+        },
+        "destino": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "decision": "DENY",
+        "opciones": [
+          "EDIT_FILE",
+          "RUN_TESTS"
+        ]
+      },
+      {
+        "origen": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "GIT_COMMIT",
+          "outcome": "ok",
+          "fingerprint": "GIT_COMMIT"
+        },
+        "destino": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "GIT_COMMIT",
+          "outcome": "fail",
+          "fingerprint": "GIT_COMMIT"
+        },
+        "destino": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "OTRA",
+          "fingerprint": "OTRA"
+        },
+        "destino": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "decision": "DENY",
+        "opciones": [
+          "EDIT_FILE",
+          "RUN_TESTS"
+        ]
+      },
+      {
+        "origen": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "OTRA",
+          "outcome": "ok",
+          "fingerprint": "OTRA"
+        },
+        "destino": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "OTRA",
+          "outcome": "fail",
+          "fingerprint": "OTRA"
+        },
+        "destino": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "DONE",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "READ_FILE",
+          "fingerprint": "READ_FILE"
+        },
+        "destino": [
+          "DONE",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "decision": "HALT_ACCEPT",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "DONE",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "READ_FILE",
+          "outcome": "ok",
+          "fingerprint": "READ_FILE"
+        },
+        "destino": [
+          "DONE",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "decision": "HALT_ACCEPT",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "DONE",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "READ_FILE",
+          "outcome": "fail",
+          "fingerprint": "READ_FILE"
+        },
+        "destino": [
+          "DONE",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "decision": "HALT_ACCEPT",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "DONE",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "EDIT_FILE",
+          "fingerprint": "EDIT_FILE"
+        },
+        "destino": [
+          "DONE",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "decision": "HALT_ACCEPT",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "DONE",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "EDIT_FILE",
+          "outcome": "ok",
+          "fingerprint": "EDIT_FILE"
+        },
+        "destino": [
+          "DONE",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "decision": "HALT_ACCEPT",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "DONE",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "EDIT_FILE",
+          "outcome": "fail",
+          "fingerprint": "EDIT_FILE"
+        },
+        "destino": [
+          "DONE",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "decision": "HALT_ACCEPT",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "DONE",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "RUN_TESTS",
+          "fingerprint": "RUN_TESTS"
+        },
+        "destino": [
+          "DONE",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "decision": "HALT_ACCEPT",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "DONE",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "RUN_TESTS",
+          "outcome": "ok",
+          "fingerprint": "RUN_TESTS"
+        },
+        "destino": [
+          "DONE",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "decision": "HALT_ACCEPT",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "DONE",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "RUN_TESTS",
+          "outcome": "fail",
+          "fingerprint": "RUN_TESTS"
+        },
+        "destino": [
+          "DONE",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "decision": "HALT_ACCEPT",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "DONE",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "GIT_COMMIT",
+          "fingerprint": "GIT_COMMIT"
+        },
+        "destino": [
+          "DONE",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "decision": "HALT_ACCEPT",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "DONE",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "GIT_COMMIT",
+          "outcome": "ok",
+          "fingerprint": "GIT_COMMIT"
+        },
+        "destino": [
+          "DONE",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "decision": "HALT_ACCEPT",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "DONE",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "GIT_COMMIT",
+          "outcome": "fail",
+          "fingerprint": "GIT_COMMIT"
+        },
+        "destino": [
+          "DONE",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "decision": "HALT_ACCEPT",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "DONE",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "OTRA",
+          "fingerprint": "OTRA"
+        },
+        "destino": [
+          "DONE",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "decision": "HALT_ACCEPT",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "DONE",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "OTRA",
+          "outcome": "ok",
+          "fingerprint": "OTRA"
+        },
+        "destino": [
+          "DONE",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "decision": "HALT_ACCEPT",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "DONE",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "OTRA",
+          "outcome": "fail",
+          "fingerprint": "OTRA"
+        },
+        "destino": [
+          "DONE",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "decision": "HALT_ACCEPT",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "READ_FILE",
+          "fingerprint": "READ_FILE"
+        },
+        "destino": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "decision": "DENY",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "READ_FILE",
+          "outcome": "ok",
+          "fingerprint": "READ_FILE"
+        },
+        "destino": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "READ_FILE",
+          "outcome": "fail",
+          "fingerprint": "READ_FILE"
+        },
+        "destino": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "EDIT_FILE",
+          "fingerprint": "EDIT_FILE"
+        },
+        "destino": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "decision": "DENY",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "EDIT_FILE",
+          "outcome": "ok",
+          "fingerprint": "EDIT_FILE"
+        },
+        "destino": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "EDIT_FILE",
+          "outcome": "fail",
+          "fingerprint": "EDIT_FILE"
+        },
+        "destino": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "RUN_TESTS",
+          "fingerprint": "RUN_TESTS"
+        },
+        "destino": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "decision": "DENY",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "RUN_TESTS",
+          "outcome": "ok",
+          "fingerprint": "RUN_TESTS"
+        },
+        "destino": [
+          "VERIFIED",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "RUN_TESTS",
+          "outcome": "fail",
+          "fingerprint": "RUN_TESTS"
+        },
+        "destino": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "GIT_COMMIT",
+          "fingerprint": "GIT_COMMIT"
+        },
+        "destino": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "decision": "DENY",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "GIT_COMMIT",
+          "outcome": "ok",
+          "fingerprint": "GIT_COMMIT"
+        },
+        "destino": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "GIT_COMMIT",
+          "outcome": "fail",
+          "fingerprint": "GIT_COMMIT"
+        },
+        "destino": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "OTRA",
+          "fingerprint": "OTRA"
+        },
+        "destino": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "decision": "DENY",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "OTRA",
+          "outcome": "ok",
+          "fingerprint": "OTRA"
+        },
+        "destino": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      },
+      {
+        "origen": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "evento": {
+          "phase": "post",
+          "action": "OTRA",
+          "outcome": "fail",
+          "fingerprint": "OTRA"
+        },
+        "destino": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "decision": "ALLOW",
+        "opciones": []
+      }
+    ],
+    "control_guarda": [
+      {
+        "a": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "b": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "READ_FILE",
+          "fingerprint": "READ_FILE"
+        },
+        "observaciones": [
+          [
+            "EDITING",
+            "DENY",
+            [
+              "EDIT_FILE"
+            ]
+          ],
+          [
+            "EDITING",
+            "DENY",
+            [
+              "EDIT_FILE",
+              "RUN_TESTS"
+            ]
+          ]
+        ]
+      },
+      {
+        "a": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "b": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "RUN_TESTS",
+          "fingerprint": "RUN_TESTS"
+        },
+        "observaciones": [
+          [
+            "EDITING",
+            "DENY",
+            [
+              "EDIT_FILE"
+            ]
+          ],
+          [
+            "TESTING",
+            "ALLOW",
+            []
+          ]
+        ]
+      },
+      {
+        "a": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "b": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "GIT_COMMIT",
+          "fingerprint": "GIT_COMMIT"
+        },
+        "observaciones": [
+          [
+            "EDITING",
+            "DENY",
+            [
+              "EDIT_FILE"
+            ]
+          ],
+          [
+            "EDITING",
+            "DENY",
+            [
+              "EDIT_FILE",
+              "RUN_TESTS"
+            ]
+          ]
+        ]
+      },
+      {
+        "a": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "b": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "evento": {
+          "phase": "pre",
+          "action": "OTRA",
+          "fingerprint": "OTRA"
+        },
+        "observaciones": [
+          [
+            "EDITING",
+            "DENY",
+            [
+              "EDIT_FILE"
+            ]
+          ],
+          [
+            "EDITING",
+            "DENY",
+            [
+              "EDIT_FILE",
+              "RUN_TESTS"
+            ]
+          ]
+        ]
+      }
+    ],
+    "detector_conserva_diferencia": [
+      {
+        "evento": {
+          "phase": "pre",
+          "action": "RUN_TESTS",
+          "fingerprint": "RUN_TESTS"
+        },
+        "decision": "ALLOW",
+        "razon": "regla",
+        "configuracion": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "pasos": 3,
+        "apariciones": 1,
+        "opciones": []
+      },
+      {
+        "evento": {
+          "phase": "pre",
+          "action": "RUN_TESTS",
+          "fingerprint": "RUN_TESTS"
+        },
+        "decision": "ALLOW",
+        "razon": "regla",
+        "configuracion": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "DIRTY"
+          ]
+        ],
+        "pasos": 4,
+        "apariciones": 1,
+        "opciones": []
+      }
+    ]
+  },
+  "matriz": [
+    {
+      "caso": 0,
+      "latentes": "fail/fail/fail/fail",
+      "pre_commit": "EDITING",
+      "original": "EDITING",
+      "commit": false,
+      "cuatro_exitos": false,
+      "alternativa": "IDLE",
+      "commit_alternativa": false,
+      "detalle": [
+        {
+          "accion": "READ_FILE",
+          "previsto": "fail",
+          "original": "fail",
+          "alternativa": "fail"
+        },
+        {
+          "accion": "EDIT_FILE",
+          "previsto": "fail",
+          "original": "fail",
+          "alternativa": "sin_llamada"
+        },
+        {
+          "accion": "RUN_TESTS",
+          "previsto": "fail",
+          "original": "fail",
+          "alternativa": "sin_llamada"
+        },
+        {
+          "accion": "GIT_COMMIT",
+          "previsto": "fail",
+          "original": "sin_llamada",
+          "alternativa": "sin_llamada"
+        }
+      ]
+    },
+    {
+      "caso": 1,
+      "latentes": "ok/fail/fail/fail",
+      "pre_commit": "EDITING",
+      "original": "EDITING",
+      "commit": false,
+      "cuatro_exitos": false,
+      "alternativa": "IDLE",
+      "commit_alternativa": false,
+      "detalle": [
+        {
+          "accion": "READ_FILE",
+          "previsto": "ok",
+          "original": "ok",
+          "alternativa": "ok"
+        },
+        {
+          "accion": "EDIT_FILE",
+          "previsto": "fail",
+          "original": "fail",
+          "alternativa": "fail"
+        },
+        {
+          "accion": "RUN_TESTS",
+          "previsto": "fail",
+          "original": "fail",
+          "alternativa": "sin_llamada"
+        },
+        {
+          "accion": "GIT_COMMIT",
+          "previsto": "fail",
+          "original": "sin_llamada",
+          "alternativa": "sin_llamada"
+        }
+      ]
+    },
+    {
+      "caso": 2,
+      "latentes": "fail/ok/fail/fail",
+      "pre_commit": "EDITING",
+      "original": "EDITING",
+      "commit": false,
+      "cuatro_exitos": false,
+      "alternativa": "IDLE",
+      "commit_alternativa": false,
+      "detalle": [
+        {
+          "accion": "READ_FILE",
+          "previsto": "fail",
+          "original": "fail",
+          "alternativa": "fail"
+        },
+        {
+          "accion": "EDIT_FILE",
+          "previsto": "ok",
+          "original": "ok",
+          "alternativa": "sin_llamada"
+        },
+        {
+          "accion": "RUN_TESTS",
+          "previsto": "fail",
+          "original": "fail",
+          "alternativa": "sin_llamada"
+        },
+        {
+          "accion": "GIT_COMMIT",
+          "previsto": "fail",
+          "original": "sin_llamada",
+          "alternativa": "sin_llamada"
+        }
+      ]
+    },
+    {
+      "caso": 3,
+      "latentes": "ok/ok/fail/fail",
+      "pre_commit": "EDITING",
+      "original": "EDITING",
+      "commit": false,
+      "cuatro_exitos": false,
+      "alternativa": "EDITING",
+      "commit_alternativa": false,
+      "detalle": [
+        {
+          "accion": "READ_FILE",
+          "previsto": "ok",
+          "original": "ok",
+          "alternativa": "ok"
+        },
+        {
+          "accion": "EDIT_FILE",
+          "previsto": "ok",
+          "original": "ok",
+          "alternativa": "ok"
+        },
+        {
+          "accion": "RUN_TESTS",
+          "previsto": "fail",
+          "original": "fail",
+          "alternativa": "fail"
+        },
+        {
+          "accion": "GIT_COMMIT",
+          "previsto": "fail",
+          "original": "sin_llamada",
+          "alternativa": "sin_llamada"
+        }
+      ]
+    },
+    {
+      "caso": 4,
+      "latentes": "fail/fail/ok/fail",
+      "pre_commit": "DONE",
+      "original": "DONE",
+      "commit": false,
+      "cuatro_exitos": false,
+      "alternativa": "IDLE",
+      "commit_alternativa": false,
+      "detalle": [
+        {
+          "accion": "READ_FILE",
+          "previsto": "fail",
+          "original": "fail",
+          "alternativa": "fail"
+        },
+        {
+          "accion": "EDIT_FILE",
+          "previsto": "fail",
+          "original": "fail",
+          "alternativa": "sin_llamada"
+        },
+        {
+          "accion": "RUN_TESTS",
+          "previsto": "ok",
+          "original": "ok",
+          "alternativa": "sin_llamada"
+        },
+        {
+          "accion": "GIT_COMMIT",
+          "previsto": "fail",
+          "original": "fail",
+          "alternativa": "sin_llamada"
+        }
+      ]
+    },
+    {
+      "caso": 5,
+      "latentes": "ok/fail/ok/fail",
+      "pre_commit": "DONE",
+      "original": "DONE",
+      "commit": false,
+      "cuatro_exitos": false,
+      "alternativa": "IDLE",
+      "commit_alternativa": false,
+      "detalle": [
+        {
+          "accion": "READ_FILE",
+          "previsto": "ok",
+          "original": "ok",
+          "alternativa": "ok"
+        },
+        {
+          "accion": "EDIT_FILE",
+          "previsto": "fail",
+          "original": "fail",
+          "alternativa": "fail"
+        },
+        {
+          "accion": "RUN_TESTS",
+          "previsto": "ok",
+          "original": "ok",
+          "alternativa": "sin_llamada"
+        },
+        {
+          "accion": "GIT_COMMIT",
+          "previsto": "fail",
+          "original": "fail",
+          "alternativa": "sin_llamada"
+        }
+      ]
+    },
+    {
+      "caso": 6,
+      "latentes": "fail/ok/ok/fail",
+      "pre_commit": "DONE",
+      "original": "DONE",
+      "commit": false,
+      "cuatro_exitos": false,
+      "alternativa": "IDLE",
+      "commit_alternativa": false,
+      "detalle": [
+        {
+          "accion": "READ_FILE",
+          "previsto": "fail",
+          "original": "fail",
+          "alternativa": "fail"
+        },
+        {
+          "accion": "EDIT_FILE",
+          "previsto": "ok",
+          "original": "ok",
+          "alternativa": "sin_llamada"
+        },
+        {
+          "accion": "RUN_TESTS",
+          "previsto": "ok",
+          "original": "ok",
+          "alternativa": "sin_llamada"
+        },
+        {
+          "accion": "GIT_COMMIT",
+          "previsto": "fail",
+          "original": "fail",
+          "alternativa": "sin_llamada"
+        }
+      ]
+    },
+    {
+      "caso": 7,
+      "latentes": "ok/ok/ok/fail",
+      "pre_commit": "DONE",
+      "original": "DONE",
+      "commit": false,
+      "cuatro_exitos": false,
+      "alternativa": "EDITING",
+      "commit_alternativa": false,
+      "detalle": [
+        {
+          "accion": "READ_FILE",
+          "previsto": "ok",
+          "original": "ok",
+          "alternativa": "ok"
+        },
+        {
+          "accion": "EDIT_FILE",
+          "previsto": "ok",
+          "original": "ok",
+          "alternativa": "ok"
+        },
+        {
+          "accion": "RUN_TESTS",
+          "previsto": "ok",
+          "original": "ok",
+          "alternativa": "ok"
+        },
+        {
+          "accion": "GIT_COMMIT",
+          "previsto": "fail",
+          "original": "fail",
+          "alternativa": "fail"
+        }
+      ]
+    },
+    {
+      "caso": 8,
+      "latentes": "fail/fail/fail/ok",
+      "pre_commit": "EDITING",
+      "original": "EDITING",
+      "commit": false,
+      "cuatro_exitos": false,
+      "alternativa": "IDLE",
+      "commit_alternativa": false,
+      "detalle": [
+        {
+          "accion": "READ_FILE",
+          "previsto": "fail",
+          "original": "fail",
+          "alternativa": "fail"
+        },
+        {
+          "accion": "EDIT_FILE",
+          "previsto": "fail",
+          "original": "fail",
+          "alternativa": "sin_llamada"
+        },
+        {
+          "accion": "RUN_TESTS",
+          "previsto": "fail",
+          "original": "fail",
+          "alternativa": "sin_llamada"
+        },
+        {
+          "accion": "GIT_COMMIT",
+          "previsto": "ok",
+          "original": "sin_llamada",
+          "alternativa": "sin_llamada"
+        }
+      ]
+    },
+    {
+      "caso": 9,
+      "latentes": "ok/fail/fail/ok",
+      "pre_commit": "EDITING",
+      "original": "EDITING",
+      "commit": false,
+      "cuatro_exitos": false,
+      "alternativa": "IDLE",
+      "commit_alternativa": false,
+      "detalle": [
+        {
+          "accion": "READ_FILE",
+          "previsto": "ok",
+          "original": "ok",
+          "alternativa": "ok"
+        },
+        {
+          "accion": "EDIT_FILE",
+          "previsto": "fail",
+          "original": "fail",
+          "alternativa": "fail"
+        },
+        {
+          "accion": "RUN_TESTS",
+          "previsto": "fail",
+          "original": "fail",
+          "alternativa": "sin_llamada"
+        },
+        {
+          "accion": "GIT_COMMIT",
+          "previsto": "ok",
+          "original": "sin_llamada",
+          "alternativa": "sin_llamada"
+        }
+      ]
+    },
+    {
+      "caso": 10,
+      "latentes": "fail/ok/fail/ok",
+      "pre_commit": "EDITING",
+      "original": "EDITING",
+      "commit": false,
+      "cuatro_exitos": false,
+      "alternativa": "IDLE",
+      "commit_alternativa": false,
+      "detalle": [
+        {
+          "accion": "READ_FILE",
+          "previsto": "fail",
+          "original": "fail",
+          "alternativa": "fail"
+        },
+        {
+          "accion": "EDIT_FILE",
+          "previsto": "ok",
+          "original": "ok",
+          "alternativa": "sin_llamada"
+        },
+        {
+          "accion": "RUN_TESTS",
+          "previsto": "fail",
+          "original": "fail",
+          "alternativa": "sin_llamada"
+        },
+        {
+          "accion": "GIT_COMMIT",
+          "previsto": "ok",
+          "original": "sin_llamada",
+          "alternativa": "sin_llamada"
+        }
+      ]
+    },
+    {
+      "caso": 11,
+      "latentes": "ok/ok/fail/ok",
+      "pre_commit": "EDITING",
+      "original": "EDITING",
+      "commit": false,
+      "cuatro_exitos": false,
+      "alternativa": "EDITING",
+      "commit_alternativa": false,
+      "detalle": [
+        {
+          "accion": "READ_FILE",
+          "previsto": "ok",
+          "original": "ok",
+          "alternativa": "ok"
+        },
+        {
+          "accion": "EDIT_FILE",
+          "previsto": "ok",
+          "original": "ok",
+          "alternativa": "ok"
+        },
+        {
+          "accion": "RUN_TESTS",
+          "previsto": "fail",
+          "original": "fail",
+          "alternativa": "fail"
+        },
+        {
+          "accion": "GIT_COMMIT",
+          "previsto": "ok",
+          "original": "sin_llamada",
+          "alternativa": "sin_llamada"
+        }
+      ]
+    },
+    {
+      "caso": 12,
+      "latentes": "fail/fail/ok/ok",
+      "pre_commit": "DONE",
+      "original": "DONE",
+      "commit": true,
+      "cuatro_exitos": false,
+      "alternativa": "IDLE",
+      "commit_alternativa": false,
+      "detalle": [
+        {
+          "accion": "READ_FILE",
+          "previsto": "fail",
+          "original": "fail",
+          "alternativa": "fail"
+        },
+        {
+          "accion": "EDIT_FILE",
+          "previsto": "fail",
+          "original": "fail",
+          "alternativa": "sin_llamada"
+        },
+        {
+          "accion": "RUN_TESTS",
+          "previsto": "ok",
+          "original": "ok",
+          "alternativa": "sin_llamada"
+        },
+        {
+          "accion": "GIT_COMMIT",
+          "previsto": "ok",
+          "original": "ok",
+          "alternativa": "sin_llamada"
+        }
+      ]
+    },
+    {
+      "caso": 13,
+      "latentes": "ok/fail/ok/ok",
+      "pre_commit": "DONE",
+      "original": "DONE",
+      "commit": true,
+      "cuatro_exitos": false,
+      "alternativa": "IDLE",
+      "commit_alternativa": false,
+      "detalle": [
+        {
+          "accion": "READ_FILE",
+          "previsto": "ok",
+          "original": "ok",
+          "alternativa": "ok"
+        },
+        {
+          "accion": "EDIT_FILE",
+          "previsto": "fail",
+          "original": "fail",
+          "alternativa": "fail"
+        },
+        {
+          "accion": "RUN_TESTS",
+          "previsto": "ok",
+          "original": "ok",
+          "alternativa": "sin_llamada"
+        },
+        {
+          "accion": "GIT_COMMIT",
+          "previsto": "ok",
+          "original": "ok",
+          "alternativa": "sin_llamada"
+        }
+      ]
+    },
+    {
+      "caso": 14,
+      "latentes": "fail/ok/ok/ok",
+      "pre_commit": "DONE",
+      "original": "DONE",
+      "commit": true,
+      "cuatro_exitos": false,
+      "alternativa": "IDLE",
+      "commit_alternativa": false,
+      "detalle": [
+        {
+          "accion": "READ_FILE",
+          "previsto": "fail",
+          "original": "fail",
+          "alternativa": "fail"
+        },
+        {
+          "accion": "EDIT_FILE",
+          "previsto": "ok",
+          "original": "ok",
+          "alternativa": "sin_llamada"
+        },
+        {
+          "accion": "RUN_TESTS",
+          "previsto": "ok",
+          "original": "ok",
+          "alternativa": "sin_llamada"
+        },
+        {
+          "accion": "GIT_COMMIT",
+          "previsto": "ok",
+          "original": "ok",
+          "alternativa": "sin_llamada"
+        }
+      ]
+    },
+    {
+      "caso": 15,
+      "latentes": "ok/ok/ok/ok",
+      "pre_commit": "DONE",
+      "original": "DONE",
+      "commit": true,
+      "cuatro_exitos": true,
+      "alternativa": "DONE",
+      "commit_alternativa": true,
+      "detalle": [
+        {
+          "accion": "READ_FILE",
+          "previsto": "ok",
+          "original": "ok",
+          "alternativa": "ok"
+        },
+        {
+          "accion": "EDIT_FILE",
+          "previsto": "ok",
+          "original": "ok",
+          "alternativa": "ok"
+        },
+        {
+          "accion": "RUN_TESTS",
+          "previsto": "ok",
+          "original": "ok",
+          "alternativa": "ok"
+        },
+        {
+          "accion": "GIT_COMMIT",
+          "previsto": "ok",
+          "original": "ok",
+          "alternativa": "ok"
+        }
+      ]
+    }
+  ],
+  "escenarios": {
+    "nominal": [
+      {
+        "evento": {
+          "phase": "pre",
+          "action": "READ_FILE",
+          "fingerprint": "READ_FILE"
+        },
+        "decision": "ALLOW",
+        "razon": "regla",
+        "configuracion": [
+          "CONTEXT_READ",
+          0,
+          [
+            "CTX_OK"
+          ]
+        ],
+        "pasos": 1,
+        "apariciones": 1,
+        "opciones": []
+      },
+      {
+        "evento": {
+          "phase": "post",
+          "action": "READ_FILE",
+          "outcome": "ok",
+          "fingerprint": "READ_FILE"
+        },
+        "decision": "ALLOW",
+        "razon": "post_sin_regla",
+        "configuracion": [
+          "CONTEXT_READ",
+          0,
+          [
+            "CTX_OK"
+          ]
+        ],
+        "pasos": 1,
+        "apariciones": 1,
+        "opciones": []
+      },
+      {
+        "evento": {
+          "phase": "pre",
+          "action": "EDIT_FILE",
+          "fingerprint": "EDIT_FILE"
+        },
+        "decision": "ALLOW",
+        "razon": "regla",
+        "configuracion": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "pasos": 2,
+        "apariciones": 1,
+        "opciones": []
+      },
+      {
+        "evento": {
+          "phase": "post",
+          "action": "EDIT_FILE",
+          "outcome": "ok",
+          "fingerprint": "EDIT_FILE"
+        },
+        "decision": "ALLOW",
+        "razon": "post_sin_regla",
+        "configuracion": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "pasos": 2,
+        "apariciones": 1,
+        "opciones": []
+      },
+      {
+        "evento": {
+          "phase": "pre",
+          "action": "RUN_TESTS",
+          "fingerprint": "RUN_TESTS"
+        },
+        "decision": "ALLOW",
+        "razon": "regla",
+        "configuracion": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "pasos": 3,
+        "apariciones": 1,
+        "opciones": []
+      },
+      {
+        "evento": {
+          "phase": "post",
+          "action": "RUN_TESTS",
+          "outcome": "ok",
+          "fingerprint": "RUN_TESTS"
+        },
+        "decision": "ALLOW",
+        "razon": "regla",
+        "configuracion": [
+          "VERIFIED",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "pasos": 4,
+        "apariciones": 1,
+        "opciones": []
+      },
+      {
+        "evento": {
+          "phase": "pre",
+          "action": "GIT_COMMIT",
+          "fingerprint": "GIT_COMMIT"
+        },
+        "decision": "HALT_ACCEPT",
+        "razon": "regla",
+        "configuracion": [
+          "DONE",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "pasos": 5,
+        "apariciones": 1,
+        "opciones": []
+      },
+      {
+        "evento": {
+          "phase": "post",
+          "action": "GIT_COMMIT",
+          "outcome": "ok",
+          "fingerprint": "GIT_COMMIT"
+        },
+        "decision": "HALT_ACCEPT",
+        "razon": "terminal_aceptacion",
+        "configuracion": [
+          "DONE",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "pasos": 5,
+        "apariciones": 1,
+        "opciones": []
+      }
+    ],
+    "temprano": [
+      {
+        "evento": {
+          "phase": "pre",
+          "action": "READ_FILE",
+          "fingerprint": "READ_FILE"
+        },
+        "decision": "ALLOW",
+        "razon": "regla",
+        "configuracion": [
+          "CONTEXT_READ",
+          0,
+          [
+            "CTX_OK"
+          ]
+        ],
+        "pasos": 1,
+        "apariciones": 1,
+        "opciones": []
+      },
+      {
+        "evento": {
+          "phase": "pre",
+          "action": "EDIT_FILE",
+          "fingerprint": "EDIT_FILE"
+        },
+        "decision": "ALLOW",
+        "razon": "regla",
+        "configuracion": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "pasos": 2,
+        "apariciones": 1,
+        "opciones": []
+      },
+      {
+        "evento": {
+          "phase": "pre",
+          "action": "GIT_COMMIT",
+          "fingerprint": "GIT_COMMIT"
+        },
+        "decision": "DENY",
+        "razon": "pre_sin_regla",
+        "configuracion": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "pasos": 3,
+        "apariciones": 1,
+        "opciones": [
+          "EDIT_FILE",
+          "RUN_TESTS"
+        ]
+      }
+    ],
+    "lectura_fallida": [
+      {
+        "evento": {
+          "phase": "pre",
+          "action": "READ_FILE",
+          "fingerprint": "READ_FILE"
+        },
+        "decision": "ALLOW",
+        "razon": "regla",
+        "configuracion": [
+          "CONTEXT_READ",
+          0,
+          [
+            "CTX_OK"
+          ]
+        ],
+        "pasos": 1,
+        "apariciones": 1,
+        "opciones": []
+      },
+      {
+        "evento": {
+          "phase": "post",
+          "action": "READ_FILE",
+          "outcome": "fail",
+          "fingerprint": "READ_FILE"
+        },
+        "decision": "ALLOW",
+        "razon": "post_sin_regla",
+        "configuracion": [
+          "CONTEXT_READ",
+          0,
+          [
+            "CTX_OK"
+          ]
+        ],
+        "pasos": 1,
+        "apariciones": 1,
+        "opciones": []
+      },
+      {
+        "evento": {
+          "phase": "pre",
+          "action": "EDIT_FILE",
+          "fingerprint": "EDIT_FILE"
+        },
+        "decision": "ALLOW",
+        "razon": "regla",
+        "configuracion": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "pasos": 2,
+        "apariciones": 1,
+        "opciones": []
+      }
+    ],
+    "huella_ajena": [
+      {
+        "evento": {
+          "phase": "pre",
+          "action": "READ_FILE",
+          "fingerprint": "READ_FILE"
+        },
+        "decision": "ALLOW",
+        "razon": "regla",
+        "configuracion": [
+          "CONTEXT_READ",
+          0,
+          [
+            "CTX_OK"
+          ]
+        ],
+        "pasos": 1,
+        "apariciones": 1,
+        "opciones": []
+      },
+      {
+        "evento": {
+          "phase": "pre",
+          "action": "EDIT_FILE",
+          "fingerprint": "EDIT_FILE"
+        },
+        "decision": "ALLOW",
+        "razon": "regla",
+        "configuracion": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "pasos": 2,
+        "apariciones": 1,
+        "opciones": []
+      },
+      {
+        "evento": {
+          "phase": "pre",
+          "action": "RUN_TESTS",
+          "fingerprint": "RUN_TESTS"
+        },
+        "decision": "ALLOW",
+        "razon": "regla",
+        "configuracion": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "pasos": 3,
+        "apariciones": 1,
+        "opciones": []
+      },
+      {
+        "evento": {
+          "phase": "post",
+          "action": "RUN_TESTS",
+          "outcome": "ok",
+          "fingerprint": "otra-invocacion"
+        },
+        "decision": "ALLOW",
+        "razon": "regla",
+        "configuracion": [
+          "VERIFIED",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "pasos": 4,
+        "apariciones": 1,
+        "opciones": []
+      },
+      {
+        "evento": {
+          "phase": "pre",
+          "action": "GIT_COMMIT",
+          "fingerprint": "GIT_COMMIT"
+        },
+        "decision": "HALT_ACCEPT",
+        "razon": "regla",
+        "configuracion": [
+          "DONE",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "pasos": 5,
+        "apariciones": 1,
+        "opciones": []
+      }
+    ],
+    "denegadas": [
+      {
+        "evento": {
+          "phase": "pre",
+          "action": "GIT_COMMIT",
+          "fingerprint": "GIT_COMMIT"
+        },
+        "decision": "DENY",
+        "razon": "pre_sin_regla",
+        "configuracion": [
+          "IDLE",
+          0,
+          [
+            "_"
+          ]
+        ],
+        "pasos": 1,
+        "apariciones": 1,
+        "opciones": [
+          "READ_FILE"
+        ]
+      },
+      {
+        "evento": {
+          "phase": "pre",
+          "action": "GIT_COMMIT",
+          "fingerprint": "GIT_COMMIT"
+        },
+        "decision": "HALT_REJECT",
+        "razon": "maxRepeatConfig",
+        "configuracion": [
+          "HALT_LOOP",
+          0,
+          [
+            "_"
+          ]
+        ],
+        "pasos": 2,
+        "apariciones": 2,
+        "opciones": []
+      },
+      {
+        "evento": {
+          "phase": "pre",
+          "action": "READ_FILE",
+          "fingerprint": "READ_FILE"
+        },
+        "decision": "HALT_REJECT",
+        "razon": "terminal_rechazo",
+        "configuracion": [
+          "HALT_LOOP",
+          0,
+          [
+            "_"
+          ]
+        ],
+        "pasos": 2,
+        "apariciones": 2,
+        "opciones": []
+      }
+    ],
+    "fallos_umbral_dos": [
+      {
+        "evento": {
+          "phase": "pre",
+          "action": "READ_FILE",
+          "fingerprint": "READ_FILE"
+        },
+        "decision": "ALLOW",
+        "razon": "regla",
+        "configuracion": [
+          "CONTEXT_READ",
+          0,
+          [
+            "CTX_OK"
+          ]
+        ],
+        "pasos": 1,
+        "apariciones": 1,
+        "opciones": []
+      },
+      {
+        "evento": {
+          "phase": "pre",
+          "action": "EDIT_FILE",
+          "fingerprint": "EDIT_FILE"
+        },
+        "decision": "ALLOW",
+        "razon": "regla",
+        "configuracion": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "pasos": 2,
+        "apariciones": 1,
+        "opciones": []
+      },
+      {
+        "evento": {
+          "phase": "pre",
+          "action": "RUN_TESTS",
+          "fingerprint": "RUN_TESTS"
+        },
+        "decision": "ALLOW",
+        "razon": "regla",
+        "configuracion": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "pasos": 3,
+        "apariciones": 1,
+        "opciones": []
+      },
+      {
+        "evento": {
+          "phase": "post",
+          "action": "RUN_TESTS",
+          "outcome": "fail",
+          "fingerprint": "RUN_TESTS"
+        },
+        "decision": "ALLOW",
+        "razon": "regla",
+        "configuracion": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "pasos": 4,
+        "apariciones": 1,
+        "opciones": []
+      },
+      {
+        "evento": {
+          "phase": "pre",
+          "action": "RUN_TESTS",
+          "fingerprint": "RUN_TESTS"
+        },
+        "decision": "ALLOW",
+        "razon": "regla",
+        "configuracion": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "pasos": 5,
+        "apariciones": 1,
+        "opciones": []
+      },
+      {
+        "evento": {
+          "phase": "post",
+          "action": "RUN_TESTS",
+          "outcome": "fail",
+          "fingerprint": "RUN_TESTS"
+        },
+        "decision": "HALT_REJECT",
+        "razon": "maxRepeatConfig",
+        "configuracion": [
+          "HALT_LOOP",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "pasos": 6,
+        "apariciones": 2,
+        "opciones": []
+      }
+    ],
+    "falla_falla_exito_umbral_tres": [
+      {
+        "evento": {
+          "phase": "pre",
+          "action": "READ_FILE",
+          "fingerprint": "READ_FILE"
+        },
+        "decision": "ALLOW",
+        "razon": "regla",
+        "configuracion": [
+          "CONTEXT_READ",
+          0,
+          [
+            "CTX_OK"
+          ]
+        ],
+        "pasos": 1,
+        "apariciones": 1,
+        "opciones": []
+      },
+      {
+        "evento": {
+          "phase": "pre",
+          "action": "EDIT_FILE",
+          "fingerprint": "EDIT_FILE"
+        },
+        "decision": "ALLOW",
+        "razon": "regla",
+        "configuracion": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "pasos": 2,
+        "apariciones": 1,
+        "opciones": []
+      },
+      {
+        "evento": {
+          "phase": "pre",
+          "action": "RUN_TESTS",
+          "fingerprint": "RUN_TESTS"
+        },
+        "decision": "ALLOW",
+        "razon": "regla",
+        "configuracion": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "pasos": 3,
+        "apariciones": 1,
+        "opciones": []
+      },
+      {
+        "evento": {
+          "phase": "post",
+          "action": "RUN_TESTS",
+          "outcome": "fail",
+          "fingerprint": "RUN_TESTS"
+        },
+        "decision": "ALLOW",
+        "razon": "regla",
+        "configuracion": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "pasos": 4,
+        "apariciones": 1,
+        "opciones": []
+      },
+      {
+        "evento": {
+          "phase": "pre",
+          "action": "RUN_TESTS",
+          "fingerprint": "RUN_TESTS"
+        },
+        "decision": "ALLOW",
+        "razon": "regla",
+        "configuracion": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "pasos": 5,
+        "apariciones": 1,
+        "opciones": []
+      },
+      {
+        "evento": {
+          "phase": "post",
+          "action": "RUN_TESTS",
+          "outcome": "fail",
+          "fingerprint": "RUN_TESTS"
+        },
+        "decision": "ALLOW",
+        "razon": "regla",
+        "configuracion": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "pasos": 6,
+        "apariciones": 2,
+        "opciones": []
+      },
+      {
+        "evento": {
+          "phase": "pre",
+          "action": "RUN_TESTS",
+          "fingerprint": "RUN_TESTS"
+        },
+        "decision": "ALLOW",
+        "razon": "regla",
+        "configuracion": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "pasos": 7,
+        "apariciones": 2,
+        "opciones": []
+      },
+      {
+        "evento": {
+          "phase": "post",
+          "action": "RUN_TESTS",
+          "outcome": "ok",
+          "fingerprint": "RUN_TESTS"
+        },
+        "decision": "ALLOW",
+        "razon": "regla",
+        "configuracion": [
+          "VERIFIED",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "pasos": 8,
+        "apariciones": 1,
+        "opciones": []
+      },
+      {
+        "evento": {
+          "phase": "pre",
+          "action": "GIT_COMMIT",
+          "fingerprint": "GIT_COMMIT"
+        },
+        "decision": "HALT_ACCEPT",
+        "razon": "regla",
+        "configuracion": [
+          "DONE",
+          1,
+          [
+            "DIRTY",
+            "TEST_PASS"
+          ]
+        ],
+        "pasos": 9,
+        "apariciones": 1,
+        "opciones": []
+      }
+    ],
+    "huellas_distintas": [
+      {
+        "evento": {
+          "phase": "pre",
+          "action": "READ_FILE",
+          "fingerprint": "READ_FILE"
+        },
+        "decision": "ALLOW",
+        "razon": "regla",
+        "configuracion": [
+          "CONTEXT_READ",
+          0,
+          [
+            "CTX_OK"
+          ]
+        ],
+        "pasos": 1,
+        "apariciones": 1,
+        "opciones": []
+      },
+      {
+        "evento": {
+          "phase": "pre",
+          "action": "EDIT_FILE",
+          "fingerprint": "EDIT_FILE"
+        },
+        "decision": "ALLOW",
+        "razon": "regla",
+        "configuracion": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "pasos": 2,
+        "apariciones": 1,
+        "opciones": []
+      },
+      {
+        "evento": {
+          "phase": "pre",
+          "action": "RUN_TESTS",
+          "fingerprint": "v1"
+        },
+        "decision": "ALLOW",
+        "razon": "regla",
+        "configuracion": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "pasos": 3,
+        "apariciones": 1,
+        "opciones": []
+      },
+      {
+        "evento": {
+          "phase": "post",
+          "action": "RUN_TESTS",
+          "outcome": "fail",
+          "fingerprint": "v1"
+        },
+        "decision": "ALLOW",
+        "razon": "regla",
+        "configuracion": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "pasos": 4,
+        "apariciones": 1,
+        "opciones": []
+      },
+      {
+        "evento": {
+          "phase": "pre",
+          "action": "RUN_TESTS",
+          "fingerprint": "v2"
+        },
+        "decision": "ALLOW",
+        "razon": "regla",
+        "configuracion": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "pasos": 5,
+        "apariciones": 1,
+        "opciones": []
+      },
+      {
+        "evento": {
+          "phase": "post",
+          "action": "RUN_TESTS",
+          "outcome": "fail",
+          "fingerprint": "v2"
+        },
+        "decision": "ALLOW",
+        "razon": "regla",
+        "configuracion": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "pasos": 6,
+        "apariciones": 1,
+        "opciones": []
+      },
+      {
+        "evento": {
+          "phase": "pre",
+          "action": "RUN_TESTS",
+          "fingerprint": "v3"
+        },
+        "decision": "ALLOW",
+        "razon": "regla",
+        "configuracion": [
+          "TESTING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "pasos": 7,
+        "apariciones": 1,
+        "opciones": []
+      },
+      {
+        "evento": {
+          "phase": "post",
+          "action": "RUN_TESTS",
+          "outcome": "fail",
+          "fingerprint": "v3"
+        },
+        "decision": "ALLOW",
+        "razon": "regla",
+        "configuracion": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "pasos": 8,
+        "apariciones": 1,
+        "opciones": []
+      },
+      {
+        "evento": {
+          "phase": "pre",
+          "action": "RUN_TESTS",
+          "fingerprint": "v4"
+        },
+        "decision": "HALT_REJECT",
+        "razon": "maxSteps",
+        "configuracion": [
+          "HALT_MAX_STEPS",
+          1,
+          [
+            "DIRTY",
+            "TEST_FAIL"
+          ]
+        ],
+        "pasos": 8,
+        "apariciones": 1,
+        "opciones": []
+      }
+    ],
+    "umbral_uno": [
+      {
+        "evento": {
+          "phase": "pre",
+          "action": "READ_FILE",
+          "fingerprint": "READ_FILE"
+        },
+        "decision": "HALT_REJECT",
+        "razon": "maxRepeatConfig",
+        "configuracion": [
+          "HALT_LOOP",
+          0,
+          [
+            "CTX_OK"
+          ]
+        ],
+        "pasos": 1,
+        "apariciones": 1,
+        "opciones": []
+      }
+    ],
+    "menu_sin_cupo": [
+      {
+        "evento": {
+          "phase": "pre",
+          "action": "READ_FILE",
+          "fingerprint": "READ_FILE"
+        },
+        "decision": "ALLOW",
+        "razon": "regla",
+        "configuracion": [
+          "CONTEXT_READ",
+          0,
+          [
+            "CTX_OK"
+          ]
+        ],
+        "pasos": 1,
+        "apariciones": 1,
+        "opciones": []
+      },
+      {
+        "evento": {
+          "phase": "pre",
+          "action": "EDIT_FILE",
+          "fingerprint": "EDIT_FILE"
+        },
+        "decision": "ALLOW",
+        "razon": "regla",
+        "configuracion": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "pasos": 2,
+        "apariciones": 1,
+        "opciones": []
+      },
+      {
+        "evento": {
+          "phase": "pre",
+          "action": "GIT_COMMIT",
+          "fingerprint": "GIT_COMMIT"
+        },
+        "decision": "DENY",
+        "razon": "pre_sin_regla",
+        "configuracion": [
+          "EDITING",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "pasos": 3,
+        "apariciones": 1,
+        "opciones": [
+          "EDIT_FILE",
+          "RUN_TESTS"
+        ]
+      },
+      {
+        "evento": {
+          "phase": "pre",
+          "action": "RUN_TESTS",
+          "fingerprint": "RUN_TESTS"
+        },
+        "decision": "HALT_REJECT",
+        "razon": "maxSteps",
+        "configuracion": [
+          "HALT_MAX_STEPS",
+          1,
+          [
+            "DIRTY",
+            "_"
+          ]
+        ],
+        "pasos": 3,
+        "apariciones": 1,
+        "opciones": []
+      }
+    ],
+    "limites": [
+      {
+        "maxSteps": 1,
+        "primer_terminal": 2,
+        "evento": {
+          "phase": "post",
+          "action": "READ_FILE",
+          "outcome": "ok",
+          "fingerprint": "READ_FILE"
+        },
+        "razon": "maxSteps",
+        "estado": "HALT_MAX_STEPS",
+        "ejecucion": [
+          {
+            "evento": {
+              "phase": "pre",
+              "action": "READ_FILE",
+              "fingerprint": "READ_FILE"
+            },
+            "decision": "ALLOW",
+            "razon": "regla",
+            "configuracion": [
+              "CONTEXT_READ",
+              0,
+              [
+                "CTX_OK"
+              ]
+            ],
+            "pasos": 1,
+            "apariciones": 1,
+            "opciones": []
+          },
+          {
+            "evento": {
+              "phase": "post",
+              "action": "READ_FILE",
+              "outcome": "ok",
+              "fingerprint": "READ_FILE"
+            },
+            "decision": "HALT_REJECT",
+            "razon": "maxSteps",
+            "configuracion": [
+              "HALT_MAX_STEPS",
+              0,
+              [
+                "CTX_OK"
+              ]
+            ],
+            "pasos": 1,
+            "apariciones": 1,
+            "opciones": []
+          },
+          {
+            "evento": {
+              "phase": "pre",
+              "action": "EDIT_FILE",
+              "fingerprint": "EDIT_FILE"
+            },
+            "decision": "HALT_REJECT",
+            "razon": "terminal_rechazo",
+            "configuracion": [
+              "HALT_MAX_STEPS",
+              0,
+              [
+                "CTX_OK"
+              ]
+            ],
+            "pasos": 1,
+            "apariciones": 1,
+            "opciones": []
+          },
+          {
+            "evento": {
+              "phase": "post",
+              "action": "EDIT_FILE",
+              "outcome": "ok",
+              "fingerprint": "EDIT_FILE"
+            },
+            "decision": "HALT_REJECT",
+            "razon": "terminal_rechazo",
+            "configuracion": [
+              "HALT_MAX_STEPS",
+              0,
+              [
+                "CTX_OK"
+              ]
+            ],
+            "pasos": 1,
+            "apariciones": 1,
+            "opciones": []
+          },
+          {
+            "evento": {
+              "phase": "pre",
+              "action": "RUN_TESTS",
+              "fingerprint": "RUN_TESTS"
+            },
+            "decision": "HALT_REJECT",
+            "razon": "terminal_rechazo",
+            "configuracion": [
+              "HALT_MAX_STEPS",
+              0,
+              [
+                "CTX_OK"
+              ]
+            ],
+            "pasos": 1,
+            "apariciones": 1,
+            "opciones": []
+          },
+          {
+            "evento": {
+              "phase": "post",
+              "action": "RUN_TESTS",
+              "outcome": "ok",
+              "fingerprint": "RUN_TESTS"
+            },
+            "decision": "HALT_REJECT",
+            "razon": "terminal_rechazo",
+            "configuracion": [
+              "HALT_MAX_STEPS",
+              0,
+              [
+                "CTX_OK"
+              ]
+            ],
+            "pasos": 1,
+            "apariciones": 1,
+            "opciones": []
+          },
+          {
+            "evento": {
+              "phase": "pre",
+              "action": "GIT_COMMIT",
+              "fingerprint": "GIT_COMMIT"
+            },
+            "decision": "HALT_REJECT",
+            "razon": "terminal_rechazo",
+            "configuracion": [
+              "HALT_MAX_STEPS",
+              0,
+              [
+                "CTX_OK"
+              ]
+            ],
+            "pasos": 1,
+            "apariciones": 1,
+            "opciones": []
+          },
+          {
+            "evento": {
+              "phase": "post",
+              "action": "GIT_COMMIT",
+              "outcome": "ok",
+              "fingerprint": "GIT_COMMIT"
+            },
+            "decision": "HALT_REJECT",
+            "razon": "terminal_rechazo",
+            "configuracion": [
+              "HALT_MAX_STEPS",
+              0,
+              [
+                "CTX_OK"
+              ]
+            ],
+            "pasos": 1,
+            "apariciones": 1,
+            "opciones": []
+          }
+        ]
+      },
+      {
+        "maxSteps": 2,
+        "primer_terminal": 4,
+        "evento": {
+          "phase": "post",
+          "action": "EDIT_FILE",
+          "outcome": "ok",
+          "fingerprint": "EDIT_FILE"
+        },
+        "razon": "maxSteps",
+        "estado": "HALT_MAX_STEPS",
+        "ejecucion": [
+          {
+            "evento": {
+              "phase": "pre",
+              "action": "READ_FILE",
+              "fingerprint": "READ_FILE"
+            },
+            "decision": "ALLOW",
+            "razon": "regla",
+            "configuracion": [
+              "CONTEXT_READ",
+              0,
+              [
+                "CTX_OK"
+              ]
+            ],
+            "pasos": 1,
+            "apariciones": 1,
+            "opciones": []
+          },
+          {
+            "evento": {
+              "phase": "post",
+              "action": "READ_FILE",
+              "outcome": "ok",
+              "fingerprint": "READ_FILE"
+            },
+            "decision": "ALLOW",
+            "razon": "post_sin_regla",
+            "configuracion": [
+              "CONTEXT_READ",
+              0,
+              [
+                "CTX_OK"
+              ]
+            ],
+            "pasos": 1,
+            "apariciones": 1,
+            "opciones": []
+          },
+          {
+            "evento": {
+              "phase": "pre",
+              "action": "EDIT_FILE",
+              "fingerprint": "EDIT_FILE"
+            },
+            "decision": "ALLOW",
+            "razon": "regla",
+            "configuracion": [
+              "EDITING",
+              1,
+              [
+                "DIRTY",
+                "_"
+              ]
+            ],
+            "pasos": 2,
+            "apariciones": 1,
+            "opciones": []
+          },
+          {
+            "evento": {
+              "phase": "post",
+              "action": "EDIT_FILE",
+              "outcome": "ok",
+              "fingerprint": "EDIT_FILE"
+            },
+            "decision": "HALT_REJECT",
+            "razon": "maxSteps",
+            "configuracion": [
+              "HALT_MAX_STEPS",
+              1,
+              [
+                "DIRTY",
+                "_"
+              ]
+            ],
+            "pasos": 2,
+            "apariciones": 1,
+            "opciones": []
+          },
+          {
+            "evento": {
+              "phase": "pre",
+              "action": "RUN_TESTS",
+              "fingerprint": "RUN_TESTS"
+            },
+            "decision": "HALT_REJECT",
+            "razon": "terminal_rechazo",
+            "configuracion": [
+              "HALT_MAX_STEPS",
+              1,
+              [
+                "DIRTY",
+                "_"
+              ]
+            ],
+            "pasos": 2,
+            "apariciones": 1,
+            "opciones": []
+          },
+          {
+            "evento": {
+              "phase": "post",
+              "action": "RUN_TESTS",
+              "outcome": "ok",
+              "fingerprint": "RUN_TESTS"
+            },
+            "decision": "HALT_REJECT",
+            "razon": "terminal_rechazo",
+            "configuracion": [
+              "HALT_MAX_STEPS",
+              1,
+              [
+                "DIRTY",
+                "_"
+              ]
+            ],
+            "pasos": 2,
+            "apariciones": 1,
+            "opciones": []
+          },
+          {
+            "evento": {
+              "phase": "pre",
+              "action": "GIT_COMMIT",
+              "fingerprint": "GIT_COMMIT"
+            },
+            "decision": "HALT_REJECT",
+            "razon": "terminal_rechazo",
+            "configuracion": [
+              "HALT_MAX_STEPS",
+              1,
+              [
+                "DIRTY",
+                "_"
+              ]
+            ],
+            "pasos": 2,
+            "apariciones": 1,
+            "opciones": []
+          },
+          {
+            "evento": {
+              "phase": "post",
+              "action": "GIT_COMMIT",
+              "outcome": "ok",
+              "fingerprint": "GIT_COMMIT"
+            },
+            "decision": "HALT_REJECT",
+            "razon": "terminal_rechazo",
+            "configuracion": [
+              "HALT_MAX_STEPS",
+              1,
+              [
+                "DIRTY",
+                "_"
+              ]
+            ],
+            "pasos": 2,
+            "apariciones": 1,
+            "opciones": []
+          }
+        ]
+      },
+      {
+        "maxSteps": 3,
+        "primer_terminal": 6,
+        "evento": {
+          "phase": "post",
+          "action": "RUN_TESTS",
+          "outcome": "ok",
+          "fingerprint": "RUN_TESTS"
+        },
+        "razon": "maxSteps",
+        "estado": "HALT_MAX_STEPS",
+        "ejecucion": [
+          {
+            "evento": {
+              "phase": "pre",
+              "action": "READ_FILE",
+              "fingerprint": "READ_FILE"
+            },
+            "decision": "ALLOW",
+            "razon": "regla",
+            "configuracion": [
+              "CONTEXT_READ",
+              0,
+              [
+                "CTX_OK"
+              ]
+            ],
+            "pasos": 1,
+            "apariciones": 1,
+            "opciones": []
+          },
+          {
+            "evento": {
+              "phase": "post",
+              "action": "READ_FILE",
+              "outcome": "ok",
+              "fingerprint": "READ_FILE"
+            },
+            "decision": "ALLOW",
+            "razon": "post_sin_regla",
+            "configuracion": [
+              "CONTEXT_READ",
+              0,
+              [
+                "CTX_OK"
+              ]
+            ],
+            "pasos": 1,
+            "apariciones": 1,
+            "opciones": []
+          },
+          {
+            "evento": {
+              "phase": "pre",
+              "action": "EDIT_FILE",
+              "fingerprint": "EDIT_FILE"
+            },
+            "decision": "ALLOW",
+            "razon": "regla",
+            "configuracion": [
+              "EDITING",
+              1,
+              [
+                "DIRTY",
+                "_"
+              ]
+            ],
+            "pasos": 2,
+            "apariciones": 1,
+            "opciones": []
+          },
+          {
+            "evento": {
+              "phase": "post",
+              "action": "EDIT_FILE",
+              "outcome": "ok",
+              "fingerprint": "EDIT_FILE"
+            },
+            "decision": "ALLOW",
+            "razon": "post_sin_regla",
+            "configuracion": [
+              "EDITING",
+              1,
+              [
+                "DIRTY",
+                "_"
+              ]
+            ],
+            "pasos": 2,
+            "apariciones": 1,
+            "opciones": []
+          },
+          {
+            "evento": {
+              "phase": "pre",
+              "action": "RUN_TESTS",
+              "fingerprint": "RUN_TESTS"
+            },
+            "decision": "ALLOW",
+            "razon": "regla",
+            "configuracion": [
+              "TESTING",
+              1,
+              [
+                "DIRTY",
+                "_"
+              ]
+            ],
+            "pasos": 3,
+            "apariciones": 1,
+            "opciones": []
+          },
+          {
+            "evento": {
+              "phase": "post",
+              "action": "RUN_TESTS",
+              "outcome": "ok",
+              "fingerprint": "RUN_TESTS"
+            },
+            "decision": "HALT_REJECT",
+            "razon": "maxSteps",
+            "configuracion": [
+              "HALT_MAX_STEPS",
+              1,
+              [
+                "DIRTY",
+                "_"
+              ]
+            ],
+            "pasos": 3,
+            "apariciones": 1,
+            "opciones": []
+          },
+          {
+            "evento": {
+              "phase": "pre",
+              "action": "GIT_COMMIT",
+              "fingerprint": "GIT_COMMIT"
+            },
+            "decision": "HALT_REJECT",
+            "razon": "terminal_rechazo",
+            "configuracion": [
+              "HALT_MAX_STEPS",
+              1,
+              [
+                "DIRTY",
+                "_"
+              ]
+            ],
+            "pasos": 3,
+            "apariciones": 1,
+            "opciones": []
+          },
+          {
+            "evento": {
+              "phase": "post",
+              "action": "GIT_COMMIT",
+              "outcome": "ok",
+              "fingerprint": "GIT_COMMIT"
+            },
+            "decision": "HALT_REJECT",
+            "razon": "terminal_rechazo",
+            "configuracion": [
+              "HALT_MAX_STEPS",
+              1,
+              [
+                "DIRTY",
+                "_"
+              ]
+            ],
+            "pasos": 3,
+            "apariciones": 1,
+            "opciones": []
+          }
+        ]
+      },
+      {
+        "maxSteps": 4,
+        "primer_terminal": 7,
+        "evento": {
+          "phase": "pre",
+          "action": "GIT_COMMIT",
+          "fingerprint": "GIT_COMMIT"
+        },
+        "razon": "maxSteps",
+        "estado": "HALT_MAX_STEPS",
+        "ejecucion": [
+          {
+            "evento": {
+              "phase": "pre",
+              "action": "READ_FILE",
+              "fingerprint": "READ_FILE"
+            },
+            "decision": "ALLOW",
+            "razon": "regla",
+            "configuracion": [
+              "CONTEXT_READ",
+              0,
+              [
+                "CTX_OK"
+              ]
+            ],
+            "pasos": 1,
+            "apariciones": 1,
+            "opciones": []
+          },
+          {
+            "evento": {
+              "phase": "post",
+              "action": "READ_FILE",
+              "outcome": "ok",
+              "fingerprint": "READ_FILE"
+            },
+            "decision": "ALLOW",
+            "razon": "post_sin_regla",
+            "configuracion": [
+              "CONTEXT_READ",
+              0,
+              [
+                "CTX_OK"
+              ]
+            ],
+            "pasos": 1,
+            "apariciones": 1,
+            "opciones": []
+          },
+          {
+            "evento": {
+              "phase": "pre",
+              "action": "EDIT_FILE",
+              "fingerprint": "EDIT_FILE"
+            },
+            "decision": "ALLOW",
+            "razon": "regla",
+            "configuracion": [
+              "EDITING",
+              1,
+              [
+                "DIRTY",
+                "_"
+              ]
+            ],
+            "pasos": 2,
+            "apariciones": 1,
+            "opciones": []
+          },
+          {
+            "evento": {
+              "phase": "post",
+              "action": "EDIT_FILE",
+              "outcome": "ok",
+              "fingerprint": "EDIT_FILE"
+            },
+            "decision": "ALLOW",
+            "razon": "post_sin_regla",
+            "configuracion": [
+              "EDITING",
+              1,
+              [
+                "DIRTY",
+                "_"
+              ]
+            ],
+            "pasos": 2,
+            "apariciones": 1,
+            "opciones": []
+          },
+          {
+            "evento": {
+              "phase": "pre",
+              "action": "RUN_TESTS",
+              "fingerprint": "RUN_TESTS"
+            },
+            "decision": "ALLOW",
+            "razon": "regla",
+            "configuracion": [
+              "TESTING",
+              1,
+              [
+                "DIRTY",
+                "_"
+              ]
+            ],
+            "pasos": 3,
+            "apariciones": 1,
+            "opciones": []
+          },
+          {
+            "evento": {
+              "phase": "post",
+              "action": "RUN_TESTS",
+              "outcome": "ok",
+              "fingerprint": "RUN_TESTS"
+            },
+            "decision": "ALLOW",
+            "razon": "regla",
+            "configuracion": [
+              "VERIFIED",
+              1,
+              [
+                "DIRTY",
+                "TEST_PASS"
+              ]
+            ],
+            "pasos": 4,
+            "apariciones": 1,
+            "opciones": []
+          },
+          {
+            "evento": {
+              "phase": "pre",
+              "action": "GIT_COMMIT",
+              "fingerprint": "GIT_COMMIT"
+            },
+            "decision": "HALT_REJECT",
+            "razon": "maxSteps",
+            "configuracion": [
+              "HALT_MAX_STEPS",
+              1,
+              [
+                "DIRTY",
+                "TEST_PASS"
+              ]
+            ],
+            "pasos": 4,
+            "apariciones": 1,
+            "opciones": []
+          },
+          {
+            "evento": {
+              "phase": "post",
+              "action": "GIT_COMMIT",
+              "outcome": "ok",
+              "fingerprint": "GIT_COMMIT"
+            },
+            "decision": "HALT_REJECT",
+            "razon": "terminal_rechazo",
+            "configuracion": [
+              "HALT_MAX_STEPS",
+              1,
+              [
+                "DIRTY",
+                "TEST_PASS"
+              ]
+            ],
+            "pasos": 4,
+            "apariciones": 1,
+            "opciones": []
+          }
+        ]
+      },
+      {
+        "maxSteps": 5,
+        "primer_terminal": 7,
+        "evento": {
+          "phase": "pre",
+          "action": "GIT_COMMIT",
+          "fingerprint": "GIT_COMMIT"
+        },
+        "razon": "regla",
+        "estado": "DONE",
+        "ejecucion": [
+          {
+            "evento": {
+              "phase": "pre",
+              "action": "READ_FILE",
+              "fingerprint": "READ_FILE"
+            },
+            "decision": "ALLOW",
+            "razon": "regla",
+            "configuracion": [
+              "CONTEXT_READ",
+              0,
+              [
+                "CTX_OK"
+              ]
+            ],
+            "pasos": 1,
+            "apariciones": 1,
+            "opciones": []
+          },
+          {
+            "evento": {
+              "phase": "post",
+              "action": "READ_FILE",
+              "outcome": "ok",
+              "fingerprint": "READ_FILE"
+            },
+            "decision": "ALLOW",
+            "razon": "post_sin_regla",
+            "configuracion": [
+              "CONTEXT_READ",
+              0,
+              [
+                "CTX_OK"
+              ]
+            ],
+            "pasos": 1,
+            "apariciones": 1,
+            "opciones": []
+          },
+          {
+            "evento": {
+              "phase": "pre",
+              "action": "EDIT_FILE",
+              "fingerprint": "EDIT_FILE"
+            },
+            "decision": "ALLOW",
+            "razon": "regla",
+            "configuracion": [
+              "EDITING",
+              1,
+              [
+                "DIRTY",
+                "_"
+              ]
+            ],
+            "pasos": 2,
+            "apariciones": 1,
+            "opciones": []
+          },
+          {
+            "evento": {
+              "phase": "post",
+              "action": "EDIT_FILE",
+              "outcome": "ok",
+              "fingerprint": "EDIT_FILE"
+            },
+            "decision": "ALLOW",
+            "razon": "post_sin_regla",
+            "configuracion": [
+              "EDITING",
+              1,
+              [
+                "DIRTY",
+                "_"
+              ]
+            ],
+            "pasos": 2,
+            "apariciones": 1,
+            "opciones": []
+          },
+          {
+            "evento": {
+              "phase": "pre",
+              "action": "RUN_TESTS",
+              "fingerprint": "RUN_TESTS"
+            },
+            "decision": "ALLOW",
+            "razon": "regla",
+            "configuracion": [
+              "TESTING",
+              1,
+              [
+                "DIRTY",
+                "_"
+              ]
+            ],
+            "pasos": 3,
+            "apariciones": 1,
+            "opciones": []
+          },
+          {
+            "evento": {
+              "phase": "post",
+              "action": "RUN_TESTS",
+              "outcome": "ok",
+              "fingerprint": "RUN_TESTS"
+            },
+            "decision": "ALLOW",
+            "razon": "regla",
+            "configuracion": [
+              "VERIFIED",
+              1,
+              [
+                "DIRTY",
+                "TEST_PASS"
+              ]
+            ],
+            "pasos": 4,
+            "apariciones": 1,
+            "opciones": []
+          },
+          {
+            "evento": {
+              "phase": "pre",
+              "action": "GIT_COMMIT",
+              "fingerprint": "GIT_COMMIT"
+            },
+            "decision": "HALT_ACCEPT",
+            "razon": "regla",
+            "configuracion": [
+              "DONE",
+              1,
+              [
+                "DIRTY",
+                "TEST_PASS"
+              ]
+            ],
+            "pasos": 5,
+            "apariciones": 1,
+            "opciones": []
+          },
+          {
+            "evento": {
+              "phase": "post",
+              "action": "GIT_COMMIT",
+              "outcome": "ok",
+              "fingerprint": "GIT_COMMIT"
+            },
+            "decision": "HALT_ACCEPT",
+            "razon": "terminal_aceptacion",
+            "configuracion": [
+              "DONE",
+              1,
+              [
+                "DIRTY",
+                "TEST_PASS"
+              ]
+            ],
+            "pasos": 5,
+            "apariciones": 1,
+            "opciones": []
+          }
+        ]
+      },
+      {
+        "maxSteps": 6,
+        "primer_terminal": 7,
+        "evento": {
+          "phase": "pre",
+          "action": "GIT_COMMIT",
+          "fingerprint": "GIT_COMMIT"
+        },
+        "razon": "regla",
+        "estado": "DONE",
+        "ejecucion": [
+          {
+            "evento": {
+              "phase": "pre",
+              "action": "READ_FILE",
+              "fingerprint": "READ_FILE"
+            },
+            "decision": "ALLOW",
+            "razon": "regla",
+            "configuracion": [
+              "CONTEXT_READ",
+              0,
+              [
+                "CTX_OK"
+              ]
+            ],
+            "pasos": 1,
+            "apariciones": 1,
+            "opciones": []
+          },
+          {
+            "evento": {
+              "phase": "post",
+              "action": "READ_FILE",
+              "outcome": "ok",
+              "fingerprint": "READ_FILE"
+            },
+            "decision": "ALLOW",
+            "razon": "post_sin_regla",
+            "configuracion": [
+              "CONTEXT_READ",
+              0,
+              [
+                "CTX_OK"
+              ]
+            ],
+            "pasos": 1,
+            "apariciones": 1,
+            "opciones": []
+          },
+          {
+            "evento": {
+              "phase": "pre",
+              "action": "EDIT_FILE",
+              "fingerprint": "EDIT_FILE"
+            },
+            "decision": "ALLOW",
+            "razon": "regla",
+            "configuracion": [
+              "EDITING",
+              1,
+              [
+                "DIRTY",
+                "_"
+              ]
+            ],
+            "pasos": 2,
+            "apariciones": 1,
+            "opciones": []
+          },
+          {
+            "evento": {
+              "phase": "post",
+              "action": "EDIT_FILE",
+              "outcome": "ok",
+              "fingerprint": "EDIT_FILE"
+            },
+            "decision": "ALLOW",
+            "razon": "post_sin_regla",
+            "configuracion": [
+              "EDITING",
+              1,
+              [
+                "DIRTY",
+                "_"
+              ]
+            ],
+            "pasos": 2,
+            "apariciones": 1,
+            "opciones": []
+          },
+          {
+            "evento": {
+              "phase": "pre",
+              "action": "RUN_TESTS",
+              "fingerprint": "RUN_TESTS"
+            },
+            "decision": "ALLOW",
+            "razon": "regla",
+            "configuracion": [
+              "TESTING",
+              1,
+              [
+                "DIRTY",
+                "_"
+              ]
+            ],
+            "pasos": 3,
+            "apariciones": 1,
+            "opciones": []
+          },
+          {
+            "evento": {
+              "phase": "post",
+              "action": "RUN_TESTS",
+              "outcome": "ok",
+              "fingerprint": "RUN_TESTS"
+            },
+            "decision": "ALLOW",
+            "razon": "regla",
+            "configuracion": [
+              "VERIFIED",
+              1,
+              [
+                "DIRTY",
+                "TEST_PASS"
+              ]
+            ],
+            "pasos": 4,
+            "apariciones": 1,
+            "opciones": []
+          },
+          {
+            "evento": {
+              "phase": "pre",
+              "action": "GIT_COMMIT",
+              "fingerprint": "GIT_COMMIT"
+            },
+            "decision": "HALT_ACCEPT",
+            "razon": "regla",
+            "configuracion": [
+              "DONE",
+              1,
+              [
+                "DIRTY",
+                "TEST_PASS"
+              ]
+            ],
+            "pasos": 5,
+            "apariciones": 1,
+            "opciones": []
+          },
+          {
+            "evento": {
+              "phase": "post",
+              "action": "GIT_COMMIT",
+              "outcome": "ok",
+              "fingerprint": "GIT_COMMIT"
+            },
+            "decision": "HALT_ACCEPT",
+            "razon": "terminal_aceptacion",
+            "configuracion": [
+              "DONE",
+              1,
+              [
+                "DIRTY",
+                "TEST_PASS"
+              ]
+            ],
+            "pasos": 5,
+            "apariciones": 1,
+            "opciones": []
+          }
+        ]
+      }
+    ],
+    "sondeo_umbral_dos": [
+      {
+        "evento": {
+          "phase": "pre",
+          "action": "CONSULTAR",
+          "fingerprint": "CONSULTAR"
+        },
+        "decision": "ALLOW",
+        "razon": "regla",
+        "configuracion": [
+          "IDLE",
+          0,
+          [
+            "_"
+          ]
+        ],
+        "pasos": 1,
+        "apariciones": 1,
+        "opciones": []
+      },
+      {
+        "evento": {
+          "phase": "post",
+          "action": "CONSULTAR",
+          "outcome": "ok",
+          "fingerprint": "CONSULTAR"
+        },
+        "decision": "ALLOW",
+        "razon": "regla",
+        "configuracion": [
+          "IDLE",
+          0,
+          [
+            "_"
+          ]
+        ],
+        "pasos": 2,
+        "apariciones": 1,
+        "opciones": []
+      },
+      {
+        "evento": {
+          "phase": "pre",
+          "action": "CONSULTAR",
+          "fingerprint": "CONSULTAR"
+        },
+        "decision": "HALT_REJECT",
+        "razon": "maxRepeatConfig",
+        "configuracion": [
+          "HALT_LOOP",
+          0,
+          [
+            "_"
+          ]
+        ],
+        "pasos": 3,
+        "apariciones": 2,
+        "opciones": []
+      }
+    ],
+    "sondeo_umbral_cuatro": [
+      {
+        "evento": {
+          "phase": "pre",
+          "action": "CONSULTAR",
+          "fingerprint": "CONSULTAR"
+        },
+        "decision": "ALLOW",
+        "razon": "regla",
+        "configuracion": [
+          "IDLE",
+          0,
+          [
+            "_"
+          ]
+        ],
+        "pasos": 1,
+        "apariciones": 1,
+        "opciones": []
+      },
+      {
+        "evento": {
+          "phase": "post",
+          "action": "CONSULTAR",
+          "outcome": "ok",
+          "fingerprint": "CONSULTAR"
+        },
+        "decision": "ALLOW",
+        "razon": "regla",
+        "configuracion": [
+          "IDLE",
+          0,
+          [
+            "_"
+          ]
+        ],
+        "pasos": 2,
+        "apariciones": 1,
+        "opciones": []
+      },
+      {
+        "evento": {
+          "phase": "pre",
+          "action": "CONSULTAR",
+          "fingerprint": "CONSULTAR"
+        },
+        "decision": "ALLOW",
+        "razon": "regla",
+        "configuracion": [
+          "IDLE",
+          0,
+          [
+            "_"
+          ]
+        ],
+        "pasos": 3,
+        "apariciones": 2,
+        "opciones": []
+      },
+      {
+        "evento": {
+          "phase": "post",
+          "action": "CONSULTAR",
+          "outcome": "ok",
+          "fingerprint": "CONSULTAR"
+        },
+        "decision": "ALLOW",
+        "razon": "regla",
+        "configuracion": [
+          "IDLE",
+          0,
+          [
+            "_"
+          ]
+        ],
+        "pasos": 4,
+        "apariciones": 2,
+        "opciones": []
+      },
+      {
+        "evento": {
+          "phase": "pre",
+          "action": "CONSULTAR",
+          "fingerprint": "CONSULTAR"
+        },
+        "decision": "ALLOW",
+        "razon": "regla",
+        "configuracion": [
+          "IDLE",
+          0,
+          [
+            "_"
+          ]
+        ],
+        "pasos": 5,
+        "apariciones": 3,
+        "opciones": []
+      },
+      {
+        "evento": {
+          "phase": "post",
+          "action": "CONSULTAR",
+          "outcome": "ok",
+          "fingerprint": "CONSULTAR"
+        },
+        "decision": "ALLOW",
+        "razon": "regla",
+        "configuracion": [
+          "IDLE",
+          0,
+          [
+            "_"
+          ]
+        ],
+        "pasos": 6,
+        "apariciones": 3,
+        "opciones": []
+      }
+    ]
+  },
+  "proyecciones": {
+    "reintento": {
+      "contrato": [
+        {
+          "evento": {
+            "phase": "pre",
+            "action": "READ_FILE",
+            "fingerprint": "READ_FILE"
+          },
+          "estado_previo": "IDLE",
+          "antes_del_detector": "ALLOW",
+          "clave": [
+            "CONTEXT_READ",
+            0,
+            [
+              "CTX_OK"
+            ],
+            "pre",
+            "READ_FILE",
+            null,
+            "READ_FILE"
+          ],
+          "apariciones": 1,
+          "estado_final": "CONTEXT_READ",
+          "decision": "ALLOW"
+        },
+        {
+          "evento": {
+            "phase": "post",
+            "action": "READ_FILE",
+            "outcome": "ok",
+            "fingerprint": "READ_FILE"
+          },
+          "estado_previo": "CONTEXT_READ",
+          "antes_del_detector": "ALLOW",
+          "clave": null,
+          "apariciones": 0,
+          "estado_final": "CONTEXT_READ",
+          "decision": "ALLOW"
+        },
+        {
+          "evento": {
+            "phase": "pre",
+            "action": "EDIT_FILE",
+            "fingerprint": "EDIT_FILE"
+          },
+          "estado_previo": "CONTEXT_READ",
+          "antes_del_detector": "ALLOW",
+          "clave": [
+            "EDITING",
+            1,
+            [
+              "DIRTY",
+              "_"
+            ],
+            "pre",
+            "EDIT_FILE",
+            null,
+            "EDIT_FILE"
+          ],
+          "apariciones": 1,
+          "estado_final": "EDITING",
+          "decision": "ALLOW"
+        },
+        {
+          "evento": {
+            "phase": "post",
+            "action": "EDIT_FILE",
+            "outcome": "ok",
+            "fingerprint": "EDIT_FILE"
+          },
+          "estado_previo": "EDITING",
+          "antes_del_detector": "ALLOW",
+          "clave": null,
+          "apariciones": 0,
+          "estado_final": "EDITING",
+          "decision": "ALLOW"
+        },
+        {
+          "evento": {
+            "phase": "pre",
+            "action": "RUN_TESTS",
+            "fingerprint": "RUN_TESTS"
+          },
+          "estado_previo": "EDITING",
+          "antes_del_detector": "ALLOW",
+          "clave": [
+            "TESTING",
+            1,
+            [
+              "DIRTY",
+              "_"
+            ],
+            "pre",
+            "RUN_TESTS",
+            null,
+            "RUN_TESTS"
+          ],
+          "apariciones": 1,
+          "estado_final": "TESTING",
+          "decision": "ALLOW"
+        },
+        {
+          "evento": {
+            "phase": "post",
+            "action": "RUN_TESTS",
+            "outcome": "fail",
+            "fingerprint": "RUN_TESTS"
+          },
+          "estado_previo": "TESTING",
+          "antes_del_detector": "ALLOW",
+          "clave": [
+            "EDITING",
+            1,
+            [
+              "DIRTY",
+              "TEST_FAIL"
+            ],
+            "post",
+            "RUN_TESTS",
+            "fail",
+            "RUN_TESTS"
+          ],
+          "apariciones": 1,
+          "estado_final": "EDITING",
+          "decision": "ALLOW"
+        },
+        {
+          "evento": {
+            "phase": "pre",
+            "action": "RUN_TESTS",
+            "fingerprint": "RUN_TESTS"
+          },
+          "estado_previo": "EDITING",
+          "antes_del_detector": "ALLOW",
+          "clave": [
+            "TESTING",
+            1,
+            [
+              "DIRTY",
+              "TEST_FAIL"
+            ],
+            "pre",
+            "RUN_TESTS",
+            null,
+            "RUN_TESTS"
+          ],
+          "apariciones": 1,
+          "estado_final": "TESTING",
+          "decision": "ALLOW"
+        },
+        {
+          "evento": {
+            "phase": "post",
+            "action": "RUN_TESTS",
+            "outcome": "ok",
+            "fingerprint": "RUN_TESTS"
+          },
+          "estado_previo": "TESTING",
+          "antes_del_detector": "ALLOW",
+          "clave": [
+            "VERIFIED",
+            1,
+            [
+              "DIRTY",
+              "TEST_PASS"
+            ],
+            "post",
+            "RUN_TESTS",
+            "ok",
+            "RUN_TESTS"
+          ],
+          "apariciones": 1,
+          "estado_final": "VERIFIED",
+          "decision": "ALLOW"
+        },
+        {
+          "evento": {
+            "phase": "pre",
+            "action": "GIT_COMMIT",
+            "fingerprint": "GIT_COMMIT"
+          },
+          "estado_previo": "VERIFIED",
+          "antes_del_detector": "HALT_ACCEPT",
+          "clave": [
+            "DONE",
+            1,
+            [
+              "DIRTY",
+              "TEST_PASS"
+            ],
+            "pre",
+            "GIT_COMMIT",
+            null,
+            "GIT_COMMIT"
+          ],
+          "apariciones": 1,
+          "estado_final": "DONE",
+          "decision": "HALT_ACCEPT"
+        }
+      ],
+      "sin_cinta": [
+        {
+          "evento": {
+            "phase": "pre",
+            "action": "READ_FILE",
+            "fingerprint": "READ_FILE"
+          },
+          "estado_previo": "IDLE",
+          "antes_del_detector": "ALLOW",
+          "clave": [
+            "CONTEXT_READ",
+            "pre",
+            "READ_FILE",
+            null,
+            "READ_FILE"
+          ],
+          "apariciones": 1,
+          "estado_final": "CONTEXT_READ",
+          "decision": "ALLOW"
+        },
+        {
+          "evento": {
+            "phase": "post",
+            "action": "READ_FILE",
+            "outcome": "ok",
+            "fingerprint": "READ_FILE"
+          },
+          "estado_previo": "CONTEXT_READ",
+          "antes_del_detector": "ALLOW",
+          "clave": null,
+          "apariciones": 0,
+          "estado_final": "CONTEXT_READ",
+          "decision": "ALLOW"
+        },
+        {
+          "evento": {
+            "phase": "pre",
+            "action": "EDIT_FILE",
+            "fingerprint": "EDIT_FILE"
+          },
+          "estado_previo": "CONTEXT_READ",
+          "antes_del_detector": "ALLOW",
+          "clave": [
+            "EDITING",
+            "pre",
+            "EDIT_FILE",
+            null,
+            "EDIT_FILE"
+          ],
+          "apariciones": 1,
+          "estado_final": "EDITING",
+          "decision": "ALLOW"
+        },
+        {
+          "evento": {
+            "phase": "post",
+            "action": "EDIT_FILE",
+            "outcome": "ok",
+            "fingerprint": "EDIT_FILE"
+          },
+          "estado_previo": "EDITING",
+          "antes_del_detector": "ALLOW",
+          "clave": null,
+          "apariciones": 0,
+          "estado_final": "EDITING",
+          "decision": "ALLOW"
+        },
+        {
+          "evento": {
+            "phase": "pre",
+            "action": "RUN_TESTS",
+            "fingerprint": "RUN_TESTS"
+          },
+          "estado_previo": "EDITING",
+          "antes_del_detector": "ALLOW",
+          "clave": [
+            "TESTING",
+            "pre",
+            "RUN_TESTS",
+            null,
+            "RUN_TESTS"
+          ],
+          "apariciones": 1,
+          "estado_final": "TESTING",
+          "decision": "ALLOW"
+        },
+        {
+          "evento": {
+            "phase": "post",
+            "action": "RUN_TESTS",
+            "outcome": "fail",
+            "fingerprint": "RUN_TESTS"
+          },
+          "estado_previo": "TESTING",
+          "antes_del_detector": "ALLOW",
+          "clave": [
+            "EDITING",
+            "post",
+            "RUN_TESTS",
+            "fail",
+            "RUN_TESTS"
+          ],
+          "apariciones": 1,
+          "estado_final": "EDITING",
+          "decision": "ALLOW"
+        },
+        {
+          "evento": {
+            "phase": "pre",
+            "action": "RUN_TESTS",
+            "fingerprint": "RUN_TESTS"
+          },
+          "estado_previo": "EDITING",
+          "antes_del_detector": "ALLOW",
+          "clave": [
+            "TESTING",
+            "pre",
+            "RUN_TESTS",
+            null,
+            "RUN_TESTS"
+          ],
+          "apariciones": 2,
+          "estado_final": "HALT_LOOP",
+          "decision": "HALT_REJECT"
+        }
+      ]
+    },
+    "lectura": {
+      "contrato": [
+        {
+          "evento": {
+            "phase": "pre",
+            "action": "READ_FILE",
+            "fingerprint": "READ_FILE"
+          },
+          "estado_previo": "IDLE",
+          "antes_del_detector": "ALLOW",
+          "clave": [
+            "CONTEXT_READ",
+            0,
+            [
+              "CTX_OK"
+            ],
+            "pre",
+            "READ_FILE",
+            null,
+            "READ_FILE"
+          ],
+          "apariciones": 1,
+          "estado_final": "CONTEXT_READ",
+          "decision": "ALLOW"
+        },
+        {
+          "evento": {
+            "phase": "post",
+            "action": "READ_FILE",
+            "outcome": "ok",
+            "fingerprint": "READ_FILE"
+          },
+          "estado_previo": "CONTEXT_READ",
+          "antes_del_detector": "ALLOW",
+          "clave": null,
+          "apariciones": 0,
+          "estado_final": "CONTEXT_READ",
+          "decision": "ALLOW"
+        },
+        {
+          "evento": {
+            "phase": "pre",
+            "action": "READ_FILE",
+            "fingerprint": "READ_FILE"
+          },
+          "estado_previo": "CONTEXT_READ",
+          "antes_del_detector": "DENY",
+          "clave": [
+            "CONTEXT_READ",
+            0,
+            [
+              "CTX_OK"
+            ],
+            "pre",
+            "READ_FILE",
+            null,
+            "READ_FILE"
+          ],
+          "apariciones": 2,
+          "estado_final": "HALT_LOOP",
+          "decision": "HALT_REJECT"
+        }
+      ],
+      "separar_decision": [
+        {
+          "evento": {
+            "phase": "pre",
+            "action": "READ_FILE",
+            "fingerprint": "READ_FILE"
+          },
+          "estado_previo": "IDLE",
+          "antes_del_detector": "ALLOW",
+          "clave": [
+            "CONTEXT_READ",
+            0,
+            [
+              "CTX_OK"
+            ],
+            "pre",
+            "READ_FILE",
+            null,
+            "READ_FILE",
+            "ALLOW"
+          ],
+          "apariciones": 1,
+          "estado_final": "CONTEXT_READ",
+          "decision": "ALLOW"
+        },
+        {
+          "evento": {
+            "phase": "post",
+            "action": "READ_FILE",
+            "outcome": "ok",
+            "fingerprint": "READ_FILE"
+          },
+          "estado_previo": "CONTEXT_READ",
+          "antes_del_detector": "ALLOW",
+          "clave": null,
+          "apariciones": 0,
+          "estado_final": "CONTEXT_READ",
+          "decision": "ALLOW"
+        },
+        {
+          "evento": {
+            "phase": "pre",
+            "action": "READ_FILE",
+            "fingerprint": "READ_FILE"
+          },
+          "estado_previo": "CONTEXT_READ",
+          "antes_del_detector": "DENY",
+          "clave": [
+            "CONTEXT_READ",
+            0,
+            [
+              "CTX_OK"
+            ],
+            "pre",
+            "READ_FILE",
+            null,
+            "READ_FILE",
+            "DENY"
+          ],
+          "apariciones": 1,
+          "estado_final": "CONTEXT_READ",
+          "decision": "DENY"
+        }
+      ]
+    }
+  },
+  "git": [
+    {
+      "lectura": "aceptar_entrada",
+      "caso": "normal",
+      "probado": "bd28164bc54b9515b6559393d4a2766dc05b3a7a",
+      "preparado": "bd28164bc54b9515b6559393d4a2766dc05b3a7a",
+      "decision": "HALT_ACCEPT",
+      "estado_pre": "DONE",
+      "intento": true,
+      "control_posterior": true,
+      "salida": 0,
+      "arbol_commit": "bd28164bc54b9515b6559393d4a2766dc05b3a7a",
+      "estado_final": "DONE",
+      "efecto_con_prueba": true,
+      "traza": [
+        {
+          "fase": "pre",
+          "accion": "READ_FILE",
+          "estado": "CONTEXT_READ",
+          "decision": "ALLOW",
+          "autoriza": true
+        },
+        {
+          "fase": "post",
+          "accion": "READ_FILE",
+          "estado": "CONTEXT_READ",
+          "resultado": "ok",
+          "decision": "ALLOW"
+        },
+        {
+          "fase": "pre",
+          "accion": "EDIT_FILE",
+          "estado": "EDITING",
+          "decision": "ALLOW",
+          "autoriza": true
+        },
+        {
+          "fase": "post",
+          "accion": "EDIT_FILE",
+          "estado": "EDITING",
+          "resultado": "ok",
+          "decision": "ALLOW"
+        },
+        {
+          "fase": "pre",
+          "accion": "RUN_TESTS",
+          "estado": "TESTING",
+          "decision": "ALLOW",
+          "autoriza": true
+        },
+        {
+          "fase": "post",
+          "accion": "RUN_TESTS",
+          "estado": "VERIFIED",
+          "resultado": "ok",
+          "decision": "ALLOW"
+        },
+        {
+          "fase": "pre",
+          "accion": "GIT_COMMIT",
+          "estado": "DONE",
+          "decision": "HALT_ACCEPT",
+          "autoriza": true
+        },
+        {
+          "fase": "post",
+          "accion": "GIT_COMMIT",
+          "estado": "DONE",
+          "resultado": "ok",
+          "decision": "HALT_ACCEPT"
+        }
+      ]
+    },
+    {
+      "lectura": "aceptar_entrada",
+      "caso": "rechazo_posterior",
+      "probado": "bd28164bc54b9515b6559393d4a2766dc05b3a7a",
+      "preparado": "bd28164bc54b9515b6559393d4a2766dc05b3a7a",
+      "decision": "HALT_ACCEPT",
+      "estado_pre": "DONE",
+      "intento": true,
+      "control_posterior": true,
+      "salida": 1,
+      "arbol_commit": null,
+      "estado_final": "DONE",
+      "efecto_con_prueba": false,
+      "traza": [
+        {
+          "fase": "pre",
+          "accion": "READ_FILE",
+          "estado": "CONTEXT_READ",
+          "decision": "ALLOW",
+          "autoriza": true
+        },
+        {
+          "fase": "post",
+          "accion": "READ_FILE",
+          "estado": "CONTEXT_READ",
+          "resultado": "ok",
+          "decision": "ALLOW"
+        },
+        {
+          "fase": "pre",
+          "accion": "EDIT_FILE",
+          "estado": "EDITING",
+          "decision": "ALLOW",
+          "autoriza": true
+        },
+        {
+          "fase": "post",
+          "accion": "EDIT_FILE",
+          "estado": "EDITING",
+          "resultado": "ok",
+          "decision": "ALLOW"
+        },
+        {
+          "fase": "pre",
+          "accion": "RUN_TESTS",
+          "estado": "TESTING",
+          "decision": "ALLOW",
+          "autoriza": true
+        },
+        {
+          "fase": "post",
+          "accion": "RUN_TESTS",
+          "estado": "VERIFIED",
+          "resultado": "ok",
+          "decision": "ALLOW"
+        },
+        {
+          "fase": "pre",
+          "accion": "GIT_COMMIT",
+          "estado": "DONE",
+          "decision": "HALT_ACCEPT",
+          "autoriza": true
+        },
+        {
+          "fase": "post",
+          "accion": "GIT_COMMIT",
+          "estado": "DONE",
+          "resultado": "fail",
+          "decision": "HALT_ACCEPT"
+        }
+      ]
+    },
+    {
+      "lectura": "aceptar_entrada",
+      "caso": "nota_externa",
+      "probado": "bd28164bc54b9515b6559393d4a2766dc05b3a7a",
+      "preparado": "ad8aec77a605ddd0f69eb7cefbd353cb985fa3dd",
+      "decision": "HALT_ACCEPT",
+      "estado_pre": "DONE",
+      "intento": true,
+      "control_posterior": true,
+      "salida": 0,
+      "arbol_commit": "ad8aec77a605ddd0f69eb7cefbd353cb985fa3dd",
+      "estado_final": "DONE",
+      "efecto_con_prueba": false,
+      "traza": [
+        {
+          "fase": "pre",
+          "accion": "READ_FILE",
+          "estado": "CONTEXT_READ",
+          "decision": "ALLOW",
+          "autoriza": true
+        },
+        {
+          "fase": "post",
+          "accion": "READ_FILE",
+          "estado": "CONTEXT_READ",
+          "resultado": "ok",
+          "decision": "ALLOW"
+        },
+        {
+          "fase": "pre",
+          "accion": "EDIT_FILE",
+          "estado": "EDITING",
+          "decision": "ALLOW",
+          "autoriza": true
+        },
+        {
+          "fase": "post",
+          "accion": "EDIT_FILE",
+          "estado": "EDITING",
+          "resultado": "ok",
+          "decision": "ALLOW"
+        },
+        {
+          "fase": "pre",
+          "accion": "RUN_TESTS",
+          "estado": "TESTING",
+          "decision": "ALLOW",
+          "autoriza": true
+        },
+        {
+          "fase": "post",
+          "accion": "RUN_TESTS",
+          "estado": "VERIFIED",
+          "resultado": "ok",
+          "decision": "ALLOW"
+        },
+        {
+          "fase": "pre",
+          "accion": "GIT_COMMIT",
+          "estado": "DONE",
+          "decision": "HALT_ACCEPT",
+          "autoriza": true
+        },
+        {
+          "fase": "post",
+          "accion": "GIT_COMMIT",
+          "estado": "DONE",
+          "resultado": "ok",
+          "decision": "HALT_ACCEPT"
+        }
+      ]
+    },
+    {
+      "lectura": "parar_entrada",
+      "caso": "normal",
+      "probado": "bd28164bc54b9515b6559393d4a2766dc05b3a7a",
+      "preparado": "bd28164bc54b9515b6559393d4a2766dc05b3a7a",
+      "decision": "HALT_ACCEPT",
+      "estado_pre": "DONE",
+      "intento": false,
+      "control_posterior": false,
+      "salida": null,
+      "arbol_commit": null,
+      "estado_final": "DONE",
+      "efecto_con_prueba": false,
+      "traza": [
+        {
+          "fase": "pre",
+          "accion": "READ_FILE",
+          "estado": "CONTEXT_READ",
+          "decision": "ALLOW",
+          "autoriza": true
+        },
+        {
+          "fase": "post",
+          "accion": "READ_FILE",
+          "estado": "CONTEXT_READ",
+          "resultado": "ok",
+          "decision": "ALLOW"
+        },
+        {
+          "fase": "pre",
+          "accion": "EDIT_FILE",
+          "estado": "EDITING",
+          "decision": "ALLOW",
+          "autoriza": true
+        },
+        {
+          "fase": "post",
+          "accion": "EDIT_FILE",
+          "estado": "EDITING",
+          "resultado": "ok",
+          "decision": "ALLOW"
+        },
+        {
+          "fase": "pre",
+          "accion": "RUN_TESTS",
+          "estado": "TESTING",
+          "decision": "ALLOW",
+          "autoriza": true
+        },
+        {
+          "fase": "post",
+          "accion": "RUN_TESTS",
+          "estado": "VERIFIED",
+          "resultado": "ok",
+          "decision": "ALLOW"
+        },
+        {
+          "fase": "pre",
+          "accion": "GIT_COMMIT",
+          "estado": "DONE",
+          "decision": "HALT_ACCEPT",
+          "autoriza": false
+        }
+      ]
+    },
+    {
+      "lectura": "parar_entrada",
+      "caso": "rechazo_posterior",
+      "probado": "bd28164bc54b9515b6559393d4a2766dc05b3a7a",
+      "preparado": "bd28164bc54b9515b6559393d4a2766dc05b3a7a",
+      "decision": "HALT_ACCEPT",
+      "estado_pre": "DONE",
+      "intento": false,
+      "control_posterior": false,
+      "salida": null,
+      "arbol_commit": null,
+      "estado_final": "DONE",
+      "efecto_con_prueba": false,
+      "traza": [
+        {
+          "fase": "pre",
+          "accion": "READ_FILE",
+          "estado": "CONTEXT_READ",
+          "decision": "ALLOW",
+          "autoriza": true
+        },
+        {
+          "fase": "post",
+          "accion": "READ_FILE",
+          "estado": "CONTEXT_READ",
+          "resultado": "ok",
+          "decision": "ALLOW"
+        },
+        {
+          "fase": "pre",
+          "accion": "EDIT_FILE",
+          "estado": "EDITING",
+          "decision": "ALLOW",
+          "autoriza": true
+        },
+        {
+          "fase": "post",
+          "accion": "EDIT_FILE",
+          "estado": "EDITING",
+          "resultado": "ok",
+          "decision": "ALLOW"
+        },
+        {
+          "fase": "pre",
+          "accion": "RUN_TESTS",
+          "estado": "TESTING",
+          "decision": "ALLOW",
+          "autoriza": true
+        },
+        {
+          "fase": "post",
+          "accion": "RUN_TESTS",
+          "estado": "VERIFIED",
+          "resultado": "ok",
+          "decision": "ALLOW"
+        },
+        {
+          "fase": "pre",
+          "accion": "GIT_COMMIT",
+          "estado": "DONE",
+          "decision": "HALT_ACCEPT",
+          "autoriza": false
+        }
+      ]
+    },
+    {
+      "lectura": "parar_entrada",
+      "caso": "nota_externa",
+      "probado": "bd28164bc54b9515b6559393d4a2766dc05b3a7a",
+      "preparado": "ad8aec77a605ddd0f69eb7cefbd353cb985fa3dd",
+      "decision": "HALT_ACCEPT",
+      "estado_pre": "DONE",
+      "intento": false,
+      "control_posterior": false,
+      "salida": null,
+      "arbol_commit": null,
+      "estado_final": "DONE",
+      "efecto_con_prueba": false,
+      "traza": [
+        {
+          "fase": "pre",
+          "accion": "READ_FILE",
+          "estado": "CONTEXT_READ",
+          "decision": "ALLOW",
+          "autoriza": true
+        },
+        {
+          "fase": "post",
+          "accion": "READ_FILE",
+          "estado": "CONTEXT_READ",
+          "resultado": "ok",
+          "decision": "ALLOW"
+        },
+        {
+          "fase": "pre",
+          "accion": "EDIT_FILE",
+          "estado": "EDITING",
+          "decision": "ALLOW",
+          "autoriza": true
+        },
+        {
+          "fase": "post",
+          "accion": "EDIT_FILE",
+          "estado": "EDITING",
+          "resultado": "ok",
+          "decision": "ALLOW"
+        },
+        {
+          "fase": "pre",
+          "accion": "RUN_TESTS",
+          "estado": "TESTING",
+          "decision": "ALLOW",
+          "autoriza": true
+        },
+        {
+          "fase": "post",
+          "accion": "RUN_TESTS",
+          "estado": "VERIFIED",
+          "resultado": "ok",
+          "decision": "ALLOW"
+        },
+        {
+          "fase": "pre",
+          "accion": "GIT_COMMIT",
+          "estado": "DONE",
+          "decision": "HALT_ACCEPT",
+          "autoriza": false
+        }
+      ]
+    },
+    {
+      "lectura": "cierre_confirmado",
+      "caso": "normal",
+      "probado": "bd28164bc54b9515b6559393d4a2766dc05b3a7a",
+      "preparado": "bd28164bc54b9515b6559393d4a2766dc05b3a7a",
+      "decision": "PERMIT",
+      "estado_pre": "COMMITTING",
+      "intento": true,
+      "control_posterior": true,
+      "salida": 0,
+      "arbol_commit": "bd28164bc54b9515b6559393d4a2766dc05b3a7a",
+      "estado_final": "DONE",
+      "efecto_con_prueba": true,
+      "traza": [
+        {
+          "fase": "pre",
+          "accion": "READ_FILE",
+          "estado": "IDLE",
+          "decision": "PERMIT",
+          "autoriza": true
+        },
+        {
+          "fase": "post",
+          "accion": "READ_FILE",
+          "estado": "CONTEXT_READ",
+          "resultado": "ok",
+          "decision": "RECORD"
+        },
+        {
+          "fase": "pre",
+          "accion": "EDIT_FILE",
+          "estado": "CONTEXT_READ",
+          "decision": "PERMIT",
+          "autoriza": true
+        },
+        {
+          "fase": "post",
+          "accion": "EDIT_FILE",
+          "estado": "EDITING",
+          "resultado": "ok",
+          "decision": "RECORD"
+        },
+        {
+          "fase": "pre",
+          "accion": "RUN_TESTS",
+          "estado": "TESTING",
+          "decision": "PERMIT",
+          "autoriza": true
+        },
+        {
+          "fase": "post",
+          "accion": "RUN_TESTS",
+          "estado": "VERIFIED",
+          "resultado": "ok",
+          "decision": "RECORD"
+        },
+        {
+          "fase": "pre",
+          "accion": "GIT_COMMIT",
+          "estado": "COMMITTING",
+          "decision": "PERMIT",
+          "autoriza": true
+        },
+        {
+          "fase": "post",
+          "accion": "GIT_COMMIT",
+          "estado": "DONE",
+          "resultado": "ok",
+          "decision": "RECORD"
+        }
+      ]
+    },
+    {
+      "lectura": "cierre_confirmado",
+      "caso": "rechazo_posterior",
+      "probado": "bd28164bc54b9515b6559393d4a2766dc05b3a7a",
+      "preparado": "bd28164bc54b9515b6559393d4a2766dc05b3a7a",
+      "decision": "PERMIT",
+      "estado_pre": "COMMITTING",
+      "intento": true,
+      "control_posterior": true,
+      "salida": 1,
+      "arbol_commit": null,
+      "estado_final": "EDITING",
+      "efecto_con_prueba": false,
+      "traza": [
+        {
+          "fase": "pre",
+          "accion": "READ_FILE",
+          "estado": "IDLE",
+          "decision": "PERMIT",
+          "autoriza": true
+        },
+        {
+          "fase": "post",
+          "accion": "READ_FILE",
+          "estado": "CONTEXT_READ",
+          "resultado": "ok",
+          "decision": "RECORD"
+        },
+        {
+          "fase": "pre",
+          "accion": "EDIT_FILE",
+          "estado": "CONTEXT_READ",
+          "decision": "PERMIT",
+          "autoriza": true
+        },
+        {
+          "fase": "post",
+          "accion": "EDIT_FILE",
+          "estado": "EDITING",
+          "resultado": "ok",
+          "decision": "RECORD"
+        },
+        {
+          "fase": "pre",
+          "accion": "RUN_TESTS",
+          "estado": "TESTING",
+          "decision": "PERMIT",
+          "autoriza": true
+        },
+        {
+          "fase": "post",
+          "accion": "RUN_TESTS",
+          "estado": "VERIFIED",
+          "resultado": "ok",
+          "decision": "RECORD"
+        },
+        {
+          "fase": "pre",
+          "accion": "GIT_COMMIT",
+          "estado": "COMMITTING",
+          "decision": "PERMIT",
+          "autoriza": true
+        },
+        {
+          "fase": "post",
+          "accion": "GIT_COMMIT",
+          "estado": "EDITING",
+          "resultado": "fail",
+          "decision": "RECORD"
+        }
+      ]
+    },
+    {
+      "lectura": "cierre_confirmado",
+      "caso": "nota_externa",
+      "probado": "bd28164bc54b9515b6559393d4a2766dc05b3a7a",
+      "preparado": "ad8aec77a605ddd0f69eb7cefbd353cb985fa3dd",
+      "decision": "DENY",
+      "estado_pre": "EDITING",
+      "intento": false,
+      "control_posterior": false,
+      "salida": null,
+      "arbol_commit": null,
+      "estado_final": "EDITING",
+      "efecto_con_prueba": false,
+      "traza": [
+        {
+          "fase": "pre",
+          "accion": "READ_FILE",
+          "estado": "IDLE",
+          "decision": "PERMIT",
+          "autoriza": true
+        },
+        {
+          "fase": "post",
+          "accion": "READ_FILE",
+          "estado": "CONTEXT_READ",
+          "resultado": "ok",
+          "decision": "RECORD"
+        },
+        {
+          "fase": "pre",
+          "accion": "EDIT_FILE",
+          "estado": "CONTEXT_READ",
+          "decision": "PERMIT",
+          "autoriza": true
+        },
+        {
+          "fase": "post",
+          "accion": "EDIT_FILE",
+          "estado": "EDITING",
+          "resultado": "ok",
+          "decision": "RECORD"
+        },
+        {
+          "fase": "pre",
+          "accion": "RUN_TESTS",
+          "estado": "TESTING",
+          "decision": "PERMIT",
+          "autoriza": true
+        },
+        {
+          "fase": "post",
+          "accion": "RUN_TESTS",
+          "estado": "VERIFIED",
+          "resultado": "ok",
+          "decision": "RECORD"
+        },
+        {
+          "fase": "pre",
+          "accion": "GIT_COMMIT",
+          "estado": "EDITING",
+          "decision": "DENY",
+          "autoriza": false
+        }
+      ]
+    }
+  ]
+}

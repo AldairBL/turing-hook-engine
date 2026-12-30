@@ -1,0 +1,157 @@
+{
+  "query": "\"coding agents\" AND (\"context files\" OR \"instruction adherence\" OR \"AGENTS.md\")",
+  "url": "https://export.arxiv.org/api/query?search_query=%28%28ti%3A%22coding+agents%22+OR+abs%3A%22coding+agents%22%29+AND+%28%28ti%3A%22context+files%22+OR+abs%3A%22context+files%22%29+OR+%28ti%3A%22instruction+adherence%22+OR+abs%3A%22instruction+adherence%22%29+OR+%28ti%3A%22AGENTS.md%22+OR+abs%3A%22AGENTS.md%22%29%29%29+AND+submittedDate%3A%5B202301010000+TO+202612282359%5D&start=0&max_results=15&sortBy=relevance&sortOrder=descending",
+  "found": 26,
+  "items": [
+    {
+      "rank": 1,
+      "id": "2602.11988v3",
+      "base": "2602.11988",
+      "title": "Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?",
+      "published": "2026-02-12",
+      "updated": "2026-09-29",
+      "doi": "",
+      "journal": ""
+    },
+    {
+      "rank": 2,
+      "id": "2607.27250v1",
+      "base": "2607.27250",
+      "title": "Do Context Files Help Coding Agents? A Two-Agent Ablation Study on Real Repositories",
+      "published": "2026-07-28",
+      "updated": "2026-07-28",
+      "doi": "10.18653/2026.realm-1.5",
+      "journal": "Proceedings of the Second Workshop for REsearch on Agent Language Models (REALM 2026), pages 57-67"
+    },
+    {
+      "rank": 3,
+      "id": "2611.13709v1",
+      "base": "2611.13709",
+      "title": "Do They Do as They Are Told? Investigating Coding Agents' Adherence to Explicit Instructions in Context Files",
+      "published": "2026-11-10",
+      "updated": "2026-11-10",
+      "doi": "",
+      "journal": ""
+    },
+    {
+      "rank": 4,
+      "id": "2611.04367v1",
+      "base": "2611.04367",
+      "title": "Do Coding Agents Follow AGENTS.md? The Effect of Policy Wording on Instruction Compliance",
+      "published": "2026-11-03",
+      "updated": "2026-11-03",
+      "doi": "",
+      "journal": ""
+    },
+    {
+      "rank": 5,
+      "id": "2605.05584v1",
+      "base": "2605.05584",
+      "title": "Operationalizing Ethics for AI Agents: How Developers Encode Values into Repository Context Files",
+      "published": "2026-05-07",
+      "updated": "2026-05-07",
+      "doi": "10.1145/3805760.3814899",
+      "journal": ""
+    },
+    {
+      "rank": 6,
+      "id": "2611.29916v1",
+      "base": "2611.29916",
+      "title": "Does the Agent's Map Match the Territory? Architectural Claims in AI Agent Context Files and Their Fit with the Code",
+      "published": "2026-11-23",
+      "updated": "2026-11-23",
+      "doi": "",
+      "journal": ""
+    },
+    {
+      "rank": 7,
+      "id": "2601.20404v2",
+      "base": "2601.20404",
+      "title": "On the Impact of AGENTS.md Files on the Efficiency of AI Coding Agents",
+      "published": "2026-01-28",
+      "updated": "2026-03-30",
+      "doi": "",
+      "journal": ""
+    },
+    {
+      "rank": 8,
+      "id": "2610.09264v1",
+      "base": "2610.09264",
+      "title": "Package Hallucination Attacks on Coding Agents through Prompt Injection in Rule Files",
+      "published": "2026-10-07",
+      "updated": "2026-10-07",
+      "doi": "",
+      "journal": ""
+    },
+    {
+      "rank": 9,
+      "id": "2612.33355v1",
+      "base": "2612.33355",
+      "title": "Same Stale Fact, Different Carrier: Where Outdated Repository Context Misleads Coding Agents",
+      "published": "2026-12-20",
+      "updated": "2026-12-20",
+      "doi": "",
+      "journal": ""
+    },
+    {
+      "rank": 10,
+      "id": "2612.30697v1",
+      "base": "2612.30697",
+      "title": "Canaries in the Harness: Investigating Instruction Compliance in Coding Agents",
+      "published": "2026-12-18",
+      "updated": "2026-12-18",
+      "doi": "",
+      "journal": ""
+    },
+    {
+      "rank": 11,
+      "id": "2612.11660v1",
+      "base": "2612.11660",
+      "title": "Customizing Agents from Past Trajectories: An Interaction Design Space and Self-Grounded Probe",
+      "published": "2026-12-07",
+      "updated": "2026-12-07",
+      "doi": "",
+      "journal": ""
+    },
+    {
+      "rank": 12,
+      "id": "2604.02544v3",
+      "base": "2604.02544",
+      "title": "Developer Experience with AI Coding Agents: HTTP Behavioral Signatures in Documentation Portals",
+      "published": "2026-04-02",
+      "updated": "2026-10-13",
+      "doi": "",
+      "journal": ""
+    },
+    {
+      "rank": 13,
+      "id": "2606.15828v5",
+      "base": "2606.15828",
+      "title": "Configuration Smells in AGENTS.md Files: Common Mistakes in Configuring Coding Agents",
+      "published": "2026-06-14",
+      "updated": "2026-07-30",
+      "doi": "",
+      "journal": "26th IEEE International Conference on Source Code Analysis and Manipulation (SCAM 2026)"
+    },
+    {
+      "rank": 14,
+      "id": "2611.09802v1",
+      "base": "2611.09802",
+      "title": "When Instruction Files Go Stale: Documentation Debt and Hidden Cost in Coding Agents",
+      "published": "2026-11-06",
+      "updated": "2026-11-06",
+      "doi": "",
+      "journal": ""
+    },
+    {
+      "rank": 15,
+      "id": "2606.20512v2",
+      "base": "2606.20512",
+      "title": "Probe-and-Refine Tuning of Repository Guidance for Coding Agents",
+      "published": "2026-06-18",
+      "updated": "2026-06-19",
+      "doi": "",
+      "journal": ""
+    }
+  ]
+}

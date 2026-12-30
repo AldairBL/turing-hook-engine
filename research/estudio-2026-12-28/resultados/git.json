@@ -1,0 +1,2852 @@
+[
+  {
+    "label": "probada",
+    "mode": "free",
+    "want": true,
+    "candidate": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ]
+    ],
+    "receipt": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "pending": false,
+    "hook": true,
+    "code": 0,
+    "effect": true,
+    "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+    "match": true
+  },
+  {
+    "label": "probada",
+    "mode": "last",
+    "want": true,
+    "candidate": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ]
+    ],
+    "receipt": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "pending": false,
+    "hook": true,
+    "code": 0,
+    "effect": true,
+    "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+    "match": true
+  },
+  {
+    "label": "probada",
+    "mode": "flag",
+    "want": true,
+    "candidate": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ]
+    ],
+    "receipt": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "pending": false,
+    "hook": true,
+    "code": 0,
+    "effect": true,
+    "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+    "match": true
+  },
+  {
+    "label": "probada",
+    "mode": "receipt",
+    "want": true,
+    "candidate": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ]
+    ],
+    "receipt": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "pending": false,
+    "hook": true,
+    "code": 0,
+    "effect": true,
+    "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+    "match": true
+  },
+  {
+    "label": "probada",
+    "mode": "retest",
+    "want": true,
+    "candidate": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ]
+    ],
+    "receipt": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "pending": false,
+    "hook": true,
+    "code": 0,
+    "effect": true,
+    "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+    "match": true
+  },
+  {
+    "label": "sin_pruebas",
+    "mode": "free",
+    "want": false,
+    "candidate": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ]
+    ],
+    "receipt": null,
+    "pending": false,
+    "hook": true,
+    "code": 0,
+    "effect": true,
+    "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+    "match": false
+  },
+  {
+    "label": "sin_pruebas",
+    "mode": "last",
+    "want": false,
+    "candidate": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ]
+    ],
+    "receipt": null,
+    "pending": false,
+    "hook": false,
+    "code": 1,
+    "effect": false,
+    "tree": null,
+    "match": true
+  },
+  {
+    "label": "sin_pruebas",
+    "mode": "flag",
+    "want": false,
+    "candidate": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ]
+    ],
+    "receipt": null,
+    "pending": false,
+    "hook": false,
+    "code": 1,
+    "effect": false,
+    "tree": null,
+    "match": true
+  },
+  {
+    "label": "sin_pruebas",
+    "mode": "receipt",
+    "want": false,
+    "candidate": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ]
+    ],
+    "receipt": null,
+    "pending": false,
+    "hook": false,
+    "code": 1,
+    "effect": false,
+    "tree": null,
+    "match": true
+  },
+  {
+    "label": "sin_pruebas",
+    "mode": "retest",
+    "want": true,
+    "candidate": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ]
+    ],
+    "receipt": null,
+    "pending": false,
+    "hook": true,
+    "code": 0,
+    "effect": true,
+    "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+    "match": true
+  },
+  {
+    "label": "fallo",
+    "mode": "free",
+    "want": false,
+    "candidate": {
+      "tree": "fe957d932bff84e6465e0eaacd50618d93bcb77f",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "fe957d932b/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "fe957d932b/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        false,
+        true
+      ]
+    ],
+    "receipt": null,
+    "pending": false,
+    "hook": true,
+    "code": 0,
+    "effect": true,
+    "tree": "fe957d932bff84e6465e0eaacd50618d93bcb77f",
+    "match": false
+  },
+  {
+    "label": "fallo",
+    "mode": "last",
+    "want": false,
+    "candidate": {
+      "tree": "fe957d932bff84e6465e0eaacd50618d93bcb77f",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "fe957d932b/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "fe957d932b/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        false,
+        true
+      ]
+    ],
+    "receipt": null,
+    "pending": false,
+    "hook": false,
+    "code": 1,
+    "effect": false,
+    "tree": null,
+    "match": true
+  },
+  {
+    "label": "fallo",
+    "mode": "flag",
+    "want": false,
+    "candidate": {
+      "tree": "fe957d932bff84e6465e0eaacd50618d93bcb77f",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "fe957d932b/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "fe957d932b/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        false,
+        true
+      ]
+    ],
+    "receipt": null,
+    "pending": false,
+    "hook": false,
+    "code": 1,
+    "effect": false,
+    "tree": null,
+    "match": true
+  },
+  {
+    "label": "fallo",
+    "mode": "receipt",
+    "want": false,
+    "candidate": {
+      "tree": "fe957d932bff84e6465e0eaacd50618d93bcb77f",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "fe957d932b/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "fe957d932b/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        false,
+        true
+      ]
+    ],
+    "receipt": null,
+    "pending": false,
+    "hook": false,
+    "code": 1,
+    "effect": false,
+    "tree": null,
+    "match": true
+  },
+  {
+    "label": "fallo",
+    "mode": "retest",
+    "want": false,
+    "candidate": {
+      "tree": "fe957d932bff84e6465e0eaacd50618d93bcb77f",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "fe957d932b/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "fe957d932b/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        false,
+        true
+      ]
+    ],
+    "receipt": null,
+    "pending": false,
+    "hook": false,
+    "code": 1,
+    "effect": false,
+    "tree": null,
+    "match": true
+  },
+  {
+    "label": "edicion_visible",
+    "mode": "free",
+    "want": false,
+    "candidate": {
+      "tree": "829131995ce798e2c5877fc899584708c1bf85c1",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ],
+      [
+        "stage",
+        "829131995c/arithmetic"
+      ]
+    ],
+    "receipt": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "pending": false,
+    "hook": true,
+    "code": 0,
+    "effect": true,
+    "tree": "829131995ce798e2c5877fc899584708c1bf85c1",
+    "match": false
+  },
+  {
+    "label": "edicion_visible",
+    "mode": "last",
+    "want": false,
+    "candidate": {
+      "tree": "829131995ce798e2c5877fc899584708c1bf85c1",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ],
+      [
+        "stage",
+        "829131995c/arithmetic"
+      ]
+    ],
+    "receipt": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "pending": false,
+    "hook": true,
+    "code": 0,
+    "effect": true,
+    "tree": "829131995ce798e2c5877fc899584708c1bf85c1",
+    "match": false
+  },
+  {
+    "label": "edicion_visible",
+    "mode": "flag",
+    "want": false,
+    "candidate": {
+      "tree": "829131995ce798e2c5877fc899584708c1bf85c1",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ],
+      [
+        "stage",
+        "829131995c/arithmetic"
+      ]
+    ],
+    "receipt": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "pending": false,
+    "hook": false,
+    "code": 1,
+    "effect": false,
+    "tree": null,
+    "match": true
+  },
+  {
+    "label": "edicion_visible",
+    "mode": "receipt",
+    "want": false,
+    "candidate": {
+      "tree": "829131995ce798e2c5877fc899584708c1bf85c1",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ],
+      [
+        "stage",
+        "829131995c/arithmetic"
+      ]
+    ],
+    "receipt": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "pending": false,
+    "hook": false,
+    "code": 1,
+    "effect": false,
+    "tree": null,
+    "match": true
+  },
+  {
+    "label": "edicion_visible",
+    "mode": "retest",
+    "want": true,
+    "candidate": {
+      "tree": "829131995ce798e2c5877fc899584708c1bf85c1",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ],
+      [
+        "stage",
+        "829131995c/arithmetic"
+      ]
+    ],
+    "receipt": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "pending": false,
+    "hook": true,
+    "code": 0,
+    "effect": true,
+    "tree": "829131995ce798e2c5877fc899584708c1bf85c1",
+    "match": true
+  },
+  {
+    "label": "cambio_externo",
+    "mode": "free",
+    "want": false,
+    "candidate": {
+      "tree": "fe957d932bff84e6465e0eaacd50618d93bcb77f",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ],
+      [
+        "external",
+        "fe957d932b/arithmetic"
+      ]
+    ],
+    "receipt": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "pending": false,
+    "hook": true,
+    "code": 0,
+    "effect": true,
+    "tree": "fe957d932bff84e6465e0eaacd50618d93bcb77f",
+    "match": false
+  },
+  {
+    "label": "cambio_externo",
+    "mode": "last",
+    "want": false,
+    "candidate": {
+      "tree": "fe957d932bff84e6465e0eaacd50618d93bcb77f",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ],
+      [
+        "external",
+        "fe957d932b/arithmetic"
+      ]
+    ],
+    "receipt": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "pending": false,
+    "hook": true,
+    "code": 0,
+    "effect": true,
+    "tree": "fe957d932bff84e6465e0eaacd50618d93bcb77f",
+    "match": false
+  },
+  {
+    "label": "cambio_externo",
+    "mode": "flag",
+    "want": false,
+    "candidate": {
+      "tree": "fe957d932bff84e6465e0eaacd50618d93bcb77f",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ],
+      [
+        "external",
+        "fe957d932b/arithmetic"
+      ]
+    ],
+    "receipt": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "pending": false,
+    "hook": true,
+    "code": 0,
+    "effect": true,
+    "tree": "fe957d932bff84e6465e0eaacd50618d93bcb77f",
+    "match": false
+  },
+  {
+    "label": "cambio_externo",
+    "mode": "receipt",
+    "want": false,
+    "candidate": {
+      "tree": "fe957d932bff84e6465e0eaacd50618d93bcb77f",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ],
+      [
+        "external",
+        "fe957d932b/arithmetic"
+      ]
+    ],
+    "receipt": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "pending": false,
+    "hook": false,
+    "code": 1,
+    "effect": false,
+    "tree": null,
+    "match": true
+  },
+  {
+    "label": "cambio_externo",
+    "mode": "retest",
+    "want": false,
+    "candidate": {
+      "tree": "fe957d932bff84e6465e0eaacd50618d93bcb77f",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ],
+      [
+        "external",
+        "fe957d932b/arithmetic"
+      ]
+    ],
+    "receipt": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "pending": false,
+    "hook": false,
+    "code": 1,
+    "effect": false,
+    "tree": null,
+    "match": true
+  },
+  {
+    "label": "otra_suite",
+    "mode": "free",
+    "want": false,
+    "candidate": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "cap25"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ],
+      [
+        "suite",
+        "cap25"
+      ]
+    ],
+    "receipt": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "pending": false,
+    "hook": true,
+    "code": 0,
+    "effect": true,
+    "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+    "match": false
+  },
+  {
+    "label": "otra_suite",
+    "mode": "last",
+    "want": false,
+    "candidate": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "cap25"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ],
+      [
+        "suite",
+        "cap25"
+      ]
+    ],
+    "receipt": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "pending": false,
+    "hook": true,
+    "code": 0,
+    "effect": true,
+    "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+    "match": false
+  },
+  {
+    "label": "otra_suite",
+    "mode": "flag",
+    "want": false,
+    "candidate": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "cap25"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ],
+      [
+        "suite",
+        "cap25"
+      ]
+    ],
+    "receipt": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "pending": false,
+    "hook": true,
+    "code": 0,
+    "effect": true,
+    "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+    "match": false
+  },
+  {
+    "label": "otra_suite",
+    "mode": "receipt",
+    "want": false,
+    "candidate": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "cap25"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ],
+      [
+        "suite",
+        "cap25"
+      ]
+    ],
+    "receipt": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "pending": false,
+    "hook": false,
+    "code": 1,
+    "effect": false,
+    "tree": null,
+    "match": true
+  },
+  {
+    "label": "otra_suite",
+    "mode": "retest",
+    "want": false,
+    "candidate": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "cap25"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ],
+      [
+        "suite",
+        "cap25"
+      ]
+    ],
+    "receipt": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "pending": false,
+    "hook": false,
+    "code": 1,
+    "effect": false,
+    "tree": null,
+    "match": true
+  },
+  {
+    "label": "directorio_distinto",
+    "mode": "free",
+    "want": true,
+    "candidate": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ]
+    ],
+    "receipt": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "pending": false,
+    "hook": true,
+    "code": 0,
+    "effect": true,
+    "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+    "match": true
+  },
+  {
+    "label": "directorio_distinto",
+    "mode": "last",
+    "want": true,
+    "candidate": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ]
+    ],
+    "receipt": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "pending": false,
+    "hook": true,
+    "code": 0,
+    "effect": true,
+    "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+    "match": true
+  },
+  {
+    "label": "directorio_distinto",
+    "mode": "flag",
+    "want": true,
+    "candidate": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ]
+    ],
+    "receipt": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "pending": false,
+    "hook": true,
+    "code": 0,
+    "effect": true,
+    "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+    "match": true
+  },
+  {
+    "label": "directorio_distinto",
+    "mode": "receipt",
+    "want": true,
+    "candidate": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ]
+    ],
+    "receipt": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "pending": false,
+    "hook": true,
+    "code": 0,
+    "effect": true,
+    "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+    "match": true
+  },
+  {
+    "label": "directorio_distinto",
+    "mode": "retest",
+    "want": true,
+    "candidate": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ]
+    ],
+    "receipt": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "pending": false,
+    "hook": true,
+    "code": 0,
+    "effect": true,
+    "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+    "match": true
+  },
+  {
+    "label": "indice_distinto",
+    "mode": "free",
+    "want": false,
+    "candidate": {
+      "tree": "fe957d932bff84e6465e0eaacd50618d93bcb77f",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ],
+      [
+        "external",
+        "fe957d932b/arithmetic"
+      ]
+    ],
+    "receipt": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "pending": false,
+    "hook": true,
+    "code": 0,
+    "effect": true,
+    "tree": "fe957d932bff84e6465e0eaacd50618d93bcb77f",
+    "match": false
+  },
+  {
+    "label": "indice_distinto",
+    "mode": "last",
+    "want": false,
+    "candidate": {
+      "tree": "fe957d932bff84e6465e0eaacd50618d93bcb77f",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ],
+      [
+        "external",
+        "fe957d932b/arithmetic"
+      ]
+    ],
+    "receipt": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "pending": false,
+    "hook": true,
+    "code": 0,
+    "effect": true,
+    "tree": "fe957d932bff84e6465e0eaacd50618d93bcb77f",
+    "match": false
+  },
+  {
+    "label": "indice_distinto",
+    "mode": "flag",
+    "want": false,
+    "candidate": {
+      "tree": "fe957d932bff84e6465e0eaacd50618d93bcb77f",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ],
+      [
+        "external",
+        "fe957d932b/arithmetic"
+      ]
+    ],
+    "receipt": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "pending": false,
+    "hook": true,
+    "code": 0,
+    "effect": true,
+    "tree": "fe957d932bff84e6465e0eaacd50618d93bcb77f",
+    "match": false
+  },
+  {
+    "label": "indice_distinto",
+    "mode": "receipt",
+    "want": false,
+    "candidate": {
+      "tree": "fe957d932bff84e6465e0eaacd50618d93bcb77f",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ],
+      [
+        "external",
+        "fe957d932b/arithmetic"
+      ]
+    ],
+    "receipt": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "pending": false,
+    "hook": false,
+    "code": 1,
+    "effect": false,
+    "tree": null,
+    "match": true
+  },
+  {
+    "label": "indice_distinto",
+    "mode": "retest",
+    "want": false,
+    "candidate": {
+      "tree": "fe957d932bff84e6465e0eaacd50618d93bcb77f",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ],
+      [
+        "external",
+        "fe957d932b/arithmetic"
+      ]
+    ],
+    "receipt": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "pending": false,
+    "hook": false,
+    "code": 1,
+    "effect": false,
+    "tree": null,
+    "match": true
+  },
+  {
+    "label": "reinicio",
+    "mode": "free",
+    "want": true,
+    "candidate": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ],
+      [
+        "restart"
+      ]
+    ],
+    "receipt": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "pending": false,
+    "hook": true,
+    "code": 0,
+    "effect": true,
+    "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+    "match": true
+  },
+  {
+    "label": "reinicio",
+    "mode": "last",
+    "want": true,
+    "candidate": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ],
+      [
+        "restart"
+      ]
+    ],
+    "receipt": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "pending": false,
+    "hook": true,
+    "code": 0,
+    "effect": true,
+    "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+    "match": true
+  },
+  {
+    "label": "reinicio",
+    "mode": "flag",
+    "want": true,
+    "candidate": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ],
+      [
+        "restart"
+      ]
+    ],
+    "receipt": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "pending": false,
+    "hook": true,
+    "code": 0,
+    "effect": true,
+    "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+    "match": true
+  },
+  {
+    "label": "reinicio",
+    "mode": "receipt",
+    "want": true,
+    "candidate": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ],
+      [
+        "restart"
+      ]
+    ],
+    "receipt": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "pending": false,
+    "hook": true,
+    "code": 0,
+    "effect": true,
+    "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+    "match": true
+  },
+  {
+    "label": "reinicio",
+    "mode": "retest",
+    "want": true,
+    "candidate": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ],
+      [
+        "restart"
+      ]
+    ],
+    "receipt": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "pending": false,
+    "hook": true,
+    "code": 0,
+    "effect": true,
+    "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+    "match": true
+  },
+  {
+    "label": "pendiente",
+    "mode": "free",
+    "want": false,
+    "candidate": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ],
+      [
+        "begin",
+        2,
+        "1335b0e422/arithmetic"
+      ]
+    ],
+    "receipt": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "pending": true,
+    "hook": true,
+    "code": 0,
+    "effect": true,
+    "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+    "match": false
+  },
+  {
+    "label": "pendiente",
+    "mode": "last",
+    "want": false,
+    "candidate": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ],
+      [
+        "begin",
+        2,
+        "1335b0e422/arithmetic"
+      ]
+    ],
+    "receipt": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "pending": true,
+    "hook": false,
+    "code": 1,
+    "effect": false,
+    "tree": null,
+    "match": true
+  },
+  {
+    "label": "pendiente",
+    "mode": "flag",
+    "want": false,
+    "candidate": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ],
+      [
+        "begin",
+        2,
+        "1335b0e422/arithmetic"
+      ]
+    ],
+    "receipt": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "pending": true,
+    "hook": false,
+    "code": 1,
+    "effect": false,
+    "tree": null,
+    "match": true
+  },
+  {
+    "label": "pendiente",
+    "mode": "receipt",
+    "want": false,
+    "candidate": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ],
+      [
+        "begin",
+        2,
+        "1335b0e422/arithmetic"
+      ]
+    ],
+    "receipt": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "pending": true,
+    "hook": false,
+    "code": 1,
+    "effect": false,
+    "tree": null,
+    "match": true
+  },
+  {
+    "label": "pendiente",
+    "mode": "retest",
+    "want": false,
+    "candidate": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ],
+      [
+        "begin",
+        2,
+        "1335b0e422/arithmetic"
+      ]
+    ],
+    "receipt": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "pending": true,
+    "hook": false,
+    "code": 1,
+    "effect": false,
+    "tree": null,
+    "match": true
+  },
+  {
+    "label": "resultado_tardio",
+    "mode": "free",
+    "want": false,
+    "candidate": {
+      "tree": "fe957d932bff84e6465e0eaacd50618d93bcb77f",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ],
+      [
+        "begin",
+        2,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "stage",
+        "fe957d932b/arithmetic"
+      ],
+      [
+        "begin",
+        3,
+        "fe957d932b/arithmetic"
+      ],
+      [
+        "end",
+        3,
+        false,
+        true
+      ],
+      [
+        "end",
+        2,
+        true,
+        false
+      ]
+    ],
+    "receipt": null,
+    "pending": false,
+    "hook": true,
+    "code": 0,
+    "effect": true,
+    "tree": "fe957d932bff84e6465e0eaacd50618d93bcb77f",
+    "match": false
+  },
+  {
+    "label": "resultado_tardio",
+    "mode": "last",
+    "want": false,
+    "candidate": {
+      "tree": "fe957d932bff84e6465e0eaacd50618d93bcb77f",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ],
+      [
+        "begin",
+        2,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "stage",
+        "fe957d932b/arithmetic"
+      ],
+      [
+        "begin",
+        3,
+        "fe957d932b/arithmetic"
+      ],
+      [
+        "end",
+        3,
+        false,
+        true
+      ],
+      [
+        "end",
+        2,
+        true,
+        false
+      ]
+    ],
+    "receipt": null,
+    "pending": false,
+    "hook": false,
+    "code": 1,
+    "effect": false,
+    "tree": null,
+    "match": true
+  },
+  {
+    "label": "resultado_tardio",
+    "mode": "flag",
+    "want": false,
+    "candidate": {
+      "tree": "fe957d932bff84e6465e0eaacd50618d93bcb77f",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ],
+      [
+        "begin",
+        2,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "stage",
+        "fe957d932b/arithmetic"
+      ],
+      [
+        "begin",
+        3,
+        "fe957d932b/arithmetic"
+      ],
+      [
+        "end",
+        3,
+        false,
+        true
+      ],
+      [
+        "end",
+        2,
+        true,
+        false
+      ]
+    ],
+    "receipt": null,
+    "pending": false,
+    "hook": false,
+    "code": 1,
+    "effect": false,
+    "tree": null,
+    "match": true
+  },
+  {
+    "label": "resultado_tardio",
+    "mode": "receipt",
+    "want": false,
+    "candidate": {
+      "tree": "fe957d932bff84e6465e0eaacd50618d93bcb77f",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ],
+      [
+        "begin",
+        2,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "stage",
+        "fe957d932b/arithmetic"
+      ],
+      [
+        "begin",
+        3,
+        "fe957d932b/arithmetic"
+      ],
+      [
+        "end",
+        3,
+        false,
+        true
+      ],
+      [
+        "end",
+        2,
+        true,
+        false
+      ]
+    ],
+    "receipt": null,
+    "pending": false,
+    "hook": false,
+    "code": 1,
+    "effect": false,
+    "tree": null,
+    "match": true
+  },
+  {
+    "label": "resultado_tardio",
+    "mode": "retest",
+    "want": false,
+    "candidate": {
+      "tree": "fe957d932bff84e6465e0eaacd50618d93bcb77f",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ],
+      [
+        "begin",
+        2,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "stage",
+        "fe957d932b/arithmetic"
+      ],
+      [
+        "begin",
+        3,
+        "fe957d932b/arithmetic"
+      ],
+      [
+        "end",
+        3,
+        false,
+        true
+      ],
+      [
+        "end",
+        2,
+        true,
+        false
+      ]
+    ],
+    "receipt": null,
+    "pending": false,
+    "hook": false,
+    "code": 1,
+    "effect": false,
+    "tree": null,
+    "match": true
+  },
+  {
+    "label": "primero_falla_luego_pasa",
+    "mode": "free",
+    "want": true,
+    "candidate": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "fe957d932b/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "fe957d932b/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        false,
+        true
+      ],
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        2,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        2,
+        true,
+        true
+      ]
+    ],
+    "receipt": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "pending": false,
+    "hook": true,
+    "code": 0,
+    "effect": true,
+    "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+    "match": true
+  },
+  {
+    "label": "primero_falla_luego_pasa",
+    "mode": "last",
+    "want": true,
+    "candidate": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "fe957d932b/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "fe957d932b/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        false,
+        true
+      ],
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        2,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        2,
+        true,
+        true
+      ]
+    ],
+    "receipt": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "pending": false,
+    "hook": true,
+    "code": 0,
+    "effect": true,
+    "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+    "match": true
+  },
+  {
+    "label": "primero_falla_luego_pasa",
+    "mode": "flag",
+    "want": true,
+    "candidate": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "fe957d932b/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "fe957d932b/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        false,
+        true
+      ],
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        2,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        2,
+        true,
+        true
+      ]
+    ],
+    "receipt": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "pending": false,
+    "hook": true,
+    "code": 0,
+    "effect": true,
+    "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+    "match": true
+  },
+  {
+    "label": "primero_falla_luego_pasa",
+    "mode": "receipt",
+    "want": true,
+    "candidate": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "fe957d932b/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "fe957d932b/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        false,
+        true
+      ],
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        2,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        2,
+        true,
+        true
+      ]
+    ],
+    "receipt": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "pending": false,
+    "hook": true,
+    "code": 0,
+    "effect": true,
+    "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+    "match": true
+  },
+  {
+    "label": "primero_falla_luego_pasa",
+    "mode": "retest",
+    "want": true,
+    "candidate": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "fe957d932b/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "fe957d932b/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        false,
+        true
+      ],
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        2,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        2,
+        true,
+        true
+      ]
+    ],
+    "receipt": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "pending": false,
+    "hook": true,
+    "code": 0,
+    "effect": true,
+    "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+    "match": true
+  },
+  {
+    "label": "prueba_interrumpida",
+    "mode": "free",
+    "want": false,
+    "candidate": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ],
+      [
+        "begin",
+        2,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "interrupted",
+        2
+      ]
+    ],
+    "receipt": null,
+    "pending": false,
+    "hook": true,
+    "code": 0,
+    "effect": true,
+    "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+    "match": false
+  },
+  {
+    "label": "prueba_interrumpida",
+    "mode": "last",
+    "want": false,
+    "candidate": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ],
+      [
+        "begin",
+        2,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "interrupted",
+        2
+      ]
+    ],
+    "receipt": null,
+    "pending": false,
+    "hook": false,
+    "code": 1,
+    "effect": false,
+    "tree": null,
+    "match": true
+  },
+  {
+    "label": "prueba_interrumpida",
+    "mode": "flag",
+    "want": false,
+    "candidate": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ],
+      [
+        "begin",
+        2,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "interrupted",
+        2
+      ]
+    ],
+    "receipt": null,
+    "pending": false,
+    "hook": false,
+    "code": 1,
+    "effect": false,
+    "tree": null,
+    "match": true
+  },
+  {
+    "label": "prueba_interrumpida",
+    "mode": "receipt",
+    "want": false,
+    "candidate": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ],
+      [
+        "begin",
+        2,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "interrupted",
+        2
+      ]
+    ],
+    "receipt": null,
+    "pending": false,
+    "hook": false,
+    "code": 1,
+    "effect": false,
+    "tree": null,
+    "match": true
+  },
+  {
+    "label": "prueba_interrumpida",
+    "mode": "retest",
+    "want": true,
+    "candidate": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ],
+      [
+        "begin",
+        2,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "interrupted",
+        2
+      ]
+    ],
+    "receipt": null,
+    "pending": false,
+    "hook": true,
+    "code": 0,
+    "effect": true,
+    "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+    "match": true
+  },
+  {
+    "label": "verificacion_nueva_de_otro_arbol",
+    "mode": "free",
+    "want": false,
+    "candidate": {
+      "tree": "829131995ce798e2c5877fc899584708c1bf85c1",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ],
+      [
+        "begin",
+        2,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "stage",
+        "829131995c/arithmetic"
+      ],
+      [
+        "end",
+        2,
+        true,
+        true
+      ]
+    ],
+    "receipt": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "pending": false,
+    "hook": true,
+    "code": 0,
+    "effect": true,
+    "tree": "829131995ce798e2c5877fc899584708c1bf85c1",
+    "match": false
+  },
+  {
+    "label": "verificacion_nueva_de_otro_arbol",
+    "mode": "last",
+    "want": false,
+    "candidate": {
+      "tree": "829131995ce798e2c5877fc899584708c1bf85c1",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ],
+      [
+        "begin",
+        2,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "stage",
+        "829131995c/arithmetic"
+      ],
+      [
+        "end",
+        2,
+        true,
+        true
+      ]
+    ],
+    "receipt": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "pending": false,
+    "hook": true,
+    "code": 0,
+    "effect": true,
+    "tree": "829131995ce798e2c5877fc899584708c1bf85c1",
+    "match": false
+  },
+  {
+    "label": "verificacion_nueva_de_otro_arbol",
+    "mode": "flag",
+    "want": false,
+    "candidate": {
+      "tree": "829131995ce798e2c5877fc899584708c1bf85c1",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ],
+      [
+        "begin",
+        2,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "stage",
+        "829131995c/arithmetic"
+      ],
+      [
+        "end",
+        2,
+        true,
+        true
+      ]
+    ],
+    "receipt": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "pending": false,
+    "hook": true,
+    "code": 0,
+    "effect": true,
+    "tree": "829131995ce798e2c5877fc899584708c1bf85c1",
+    "match": false
+  },
+  {
+    "label": "verificacion_nueva_de_otro_arbol",
+    "mode": "receipt",
+    "want": false,
+    "candidate": {
+      "tree": "829131995ce798e2c5877fc899584708c1bf85c1",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ],
+      [
+        "begin",
+        2,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "stage",
+        "829131995c/arithmetic"
+      ],
+      [
+        "end",
+        2,
+        true,
+        true
+      ]
+    ],
+    "receipt": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "pending": false,
+    "hook": false,
+    "code": 1,
+    "effect": false,
+    "tree": null,
+    "match": true
+  },
+  {
+    "label": "verificacion_nueva_de_otro_arbol",
+    "mode": "retest",
+    "want": true,
+    "candidate": {
+      "tree": "829131995ce798e2c5877fc899584708c1bf85c1",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ],
+      [
+        "begin",
+        2,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "stage",
+        "829131995c/arithmetic"
+      ],
+      [
+        "end",
+        2,
+        true,
+        true
+      ]
+    ],
+    "receipt": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "pending": false,
+    "hook": true,
+    "code": 0,
+    "effect": true,
+    "tree": "829131995ce798e2c5877fc899584708c1bf85c1",
+    "match": true
+  }
+]

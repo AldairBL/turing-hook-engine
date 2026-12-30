@@ -1,0 +1,20 @@
+﻿control,archivo,original,mutacion,comando,inicial,con_fallo,senal,repetida
+receipt-version,regla.mjs,r.tree === current.tree,true,node historias.mjs,0,1,receipt-version,0
+receipt-suite,regla.mjs,r.suite === current.suite,true,node historias.mjs,0,1,receipt-suite,0
+receipt-failure,regla.mjs,receipt: ok === true ? {...candidate} : null,receipt: ok === true ? {...candidate} : state.receipt,node historias.mjs,0,1,receipt-failed,0
+flag-edit,regla.mjs,clean:false}},clean:true}},node historias.mjs,0,1,flag-changed,0
+git-tree,regla.mjs,r.tree === current.tree,true,node demo.mjs --json,0,1,git-receipt-edicion_visible,0
+git-unobserved,regla.mjs,r.tree === current.tree,state.clean,node demo.mjs --json,0,1,git-receipt-cambio_externo,0
+git-pending,pre.mjs,const deniedPending=!!pending;,const deniedPending=false;,node demo.mjs --json,0,1,git-receipt-pendiente,0
+git-report,pre.mjs,"save('attempt',{candidate,mode,allowed});","if(!allowed)save('attempt',{candidate,mode,allowed});",node tiempo.mjs 1,0,1,missing-decision,0
+call-budget,limite.mjs,state.used>=limit,state.used>limit,node limite.mjs,0,1,budget-cap,0
+pausing,limite.mjs,if(repeated&&hard),if(repeated),node limite.mjs,0,1,legitimate-poll,0
+pair-not-action,trayectorias.py,"pair=(a,b)","pair=(a,1)",python3 -B trayectorias.py,0,1,pair-not-action,0
+class-veto,decisiones.py,return proposed and monitor(r),"return proposed and monitor(dict(r,checked=r['target']))",python3 -B decisiones.py,0,1,wrong-revision,0
+recovery-key,respuesta.py,intended=c,intended=1 if c==0 and d==0 else c,python3 -B respuesta.py,0,1,recovery-label,0
+advice-check,parafrasis.py,marker+ACTIONS[a],marker+ACTIONS[(a+1)%4],python3 -B parafrasis.py,0,1,advice-anchor,0
+stale-proof,ciclo.py,return seen==v and res=='ok',return res=='ok',python3 -B ciclo.py,0,1,stale-evidence,0
+five-steps,ciclo.py,for _ in range(cap):,for _ in range(cap-1):,python3 -B ciclo.py,0,1,fifth-step,0
+misread-repair,progreso.py,same=a in 'CV' and s==nxt,same=a=='C' or (a=='V' and s==nxt),python3 -B progreso.py,0,1,no-op-on-repair,0
+fresh-only,regla.mjs,r.tree === current.tree,true,node demo.mjs --minimo --json,0,1,git-receipt-prueba_en_A,0
+case-C,caso.py,permit and target==permit,permit and True,python3 -B caso.py,0,1,version-drift,0

@@ -1,0 +1,76 @@
+{
+  "name": "turing-hook-engine",
+  "version": "0.1.0",
+  "description": "Deterministic Turing Machine hook engine for AI coding agents (pre-tool-use / post-tool-use state enforcement, persistent tape memory, and loop detection).",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AldairBL/turing-hook-engine.git"
+  },
+  "homepage": "https://github.com/AldairBL/turing-hook-engine#readme",
+  "bugs": {
+    "url": "https://github.com/AldairBL/turing-hook-engine/issues"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "turing": "./bin/cli.js",
+    "turing-hook": "./bin/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "import": "./dist/core/index.js"
+    },
+    "./presets": {
+      "types": "./dist/config/presets/index.d.ts",
+      "import": "./dist/config/presets/index.js"
+    }
+  },
+  "files": [
+    "bin/cli.js",
+    "dist/",
+    "docs/",
+    "skills/",
+    "turing.config.schema.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "turing-machine",
+    "ai-agents",
+    "hooks",
+    "pre-tool-use",
+    "post-tool-use",
+    "claude-code",
+    "opencode",
+    "codex",
+    "antigravity",
+    "state-machine",
+    "deterministic",
+    "guardrails",
+    "cli"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.core.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:mutations": "vitest run tests/core/mutations.test.ts",
+    "check": "npm run typecheck && npm run build && npm test",
+    "prepublishOnly": "npm run check"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

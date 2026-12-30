@@ -1,0 +1,234 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://turing-hook-engine.dev/schemas/turing.config.schema.json",
+  "title": "Turing Hook Engine Configuration (v2)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "preset": {
+      "type": "string",
+      "enum": ["code-refactor", "strict-tdd", "db-migration"],
+      "description": "Preset de máquina de estados v2 integrado."
+    },
+    "guardMode": {
+      "type": "string",
+      "enum": ["guard-critical", "strict-allowlist"],
+      "default": "guard-critical",
+      "description": "guard-critical (por defecto) gobierna compuertas críticas y bloquea comandos destructivos permitiendo exploración/dev-servers; strict-allowlist bloquea cualquier SHELL_COMMAND no listado."
+    },
+    "cycleMode": {
+      "type": "string",
+      "enum": ["continuous", "single-task"],
+      "description": "continuous (por defecto en guard-critical para code-refactor/strict-tdd) reinicia limpiamente a IDLE tras completar un ciclo verificado sin exigir turing reset; single-task (por defecto en --strict y db-migration) cierra en estado terminal DONE."
+    },
+    "allowGlobalRead": {
+      "type": "boolean",
+      "default": true,
+      "description": "Habilita lecturas auxiliares (READ_FILE) en cualquier fase posterior a IDLE sin abrir pendingAttempt."
+    },
+    "allowReadOnlyShell": {
+      "type": "boolean",
+      "default": true,
+      "description": "Habilita comandos shell de solo lectura sin encadenamiento (READ_ONLY_SHELL) en estados no terminales."
+    },
+    "allowChecks": {
+      "type": "boolean",
+      "default": true,
+      "description": "Habilita validaciones no destructivas (RUN_CHECK: typecheck/lint) en estados no terminales."
+    },
+    "enableGitPush": {
+      "type": "boolean",
+      "description": "Extiende code-refactor o strict-tdd para proteger GIT_PUSH con recibo de HEAD^{tree}. Modelo híbrido por defecto: true en guard-critical (--no-push para desactivar) y false en strict-allowlist (--push para activar)."
+    },
+    "refusalMessages": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "minLength": 1 },
+      "description": "Mensajes de rechazo de dominio personalizados indexados por ActionSymbol."
+    },
+    "extend": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Extensión incremental Open/Closed sobre el preset o máquina base sin reescribir reglas previas.",
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 },
+        "states": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "acceptStates": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "rejectStates": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "reviewStates": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "tapeAlphabet": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "transitions": { "type": "array", "items": { "type": "object" } },
+        "refusalMessages": {
+          "type": "object",
+          "additionalProperties": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "guards": {
+      "type": "array",
+      "description": "Guardas declarativas de contexto evaluadas fail-closed en fase pre (ej. bloquear push en main o exigir convención de commit).",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "on", "message"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "on": { "type": "string", "minLength": 1 },
+          "forbidBranches": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+          "requireBranches": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+          "requireCommandMatch": { "type": "string", "minLength": 1 },
+          "forbidCommandMatch": { "type": "string", "minLength": 1 },
+          "requireArgMatch": { "type": "string", "minLength": 1 },
+          "forbidArgMatch": { "type": "string", "minLength": 1 },
+          "message": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "maxRequests": { "type": "integer", "minimum": 1 },
+        "repeatThreshold": { "type": "integer", "minimum": 2 },
+        "repeatPolicy": { "type": "string", "enum": ["WARN", "REVIEW", "HALT"] },
+        "onLoopState": { "type": "string", "enum": ["HALT_LOOP", "REVIEW"] },
+        "maxConsecutiveDenies": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Máximo de bloqueos DENY consecutivos sin avanzar de estado antes de detener la sesión en haltStates.onLoop."
+        }
+      }
+    },
+    "machine": {
+      "type": "object",
+      "description": "Definición formal personalizada de la 5-tupla v2.",
+      "required": [
+        "id",
+        "version",
+        "states",
+        "tapeAlphabet",
+        "transitions",
+        "initialState",
+        "acceptStates",
+        "rejectStates",
+        "reviewStates",
+        "haltStates",
+        "limits"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 },
+        "states": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1 },
+        "tapeAlphabet": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1 },
+        "initialState": { "type": "string", "minLength": 1 },
+        "acceptStates": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "rejectStates": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "reviewStates": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "allowTerminalInitialState": { "type": "boolean" },
+        "haltStates": {
+          "type": "object",
+          "required": ["onLoop", "onMaxRequests", "onUncertainOutcome"],
+          "properties": {
+            "onLoop": { "type": "string", "minLength": 1 },
+            "onMaxRequests": { "type": "string", "minLength": 1 },
+            "onUncertainOutcome": { "type": "string", "minLength": 1 }
+          }
+        },
+        "limits": {
+          "type": "object",
+          "required": ["maxRequests", "repeatThreshold", "repeatPolicy"],
+          "properties": {
+            "maxRequests": { "type": "integer", "minimum": 1 },
+            "repeatThreshold": { "type": "integer", "minimum": 2 },
+            "repeatPolicy": { "type": "string", "enum": ["WARN", "REVIEW", "HALT"] },
+            "maxConsecutiveDenies": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "transitions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "from", "phase", "on", "read", "to", "move"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "from": { "type": "string", "minLength": 1 },
+              "phase": { "type": "string", "enum": ["pre", "post"] },
+              "on": { "type": "string", "minLength": 1 },
+              "read": { "type": "string", "minLength": 1 },
+              "to": { "type": "string", "minLength": 1 },
+              "write": { "type": "string", "minLength": 1 },
+              "move": { "type": "string", "enum": ["L", "R", "S"] },
+              "outcome": { "type": "string", "enum": ["ok", "fail", "unknown"] },
+              "opensAttempt": { "type": "boolean" },
+              "requireValidReceipt": { "type": "boolean" },
+              "onStaleReceiptState": { "type": "string", "minLength": 1 },
+              "requireObservedMatch": { "type": "boolean" },
+              "onMismatchState": { "type": "string", "minLength": 1 },
+              "producesReceipt": { "type": "boolean" },
+              "completesCycle": { "type": "boolean" },
+              "invalidatesReceipt": { "type": "boolean" },
+              "exemptFromRepeatDetector": { "type": "boolean" },
+              "refusalMessage": { "type": "string", "minLength": 1 },
+              "description": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "toolMapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tools": {
+          "type": "object",
+          "additionalProperties": { "type": "string", "minLength": 1 }
+        },
+        "shellTools": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "commandPatterns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["pattern", "action"],
+            "additionalProperties": false,
+            "properties": {
+              "pattern": { "type": "string", "minLength": 1 },
+              "action": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "protectedFilePatterns": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "description": "Patrones regex de archivos protegidos contra edición/mutación por el agente (por defecto protege turing.config.json, .turing/ y configuraciones de hooks)."
+        },
+        "testFilePattern": { "type": "string", "minLength": 1 },
+        "fallbackAction": { "type": "string", "minLength": 1 }
+      }
+    },
+    "verifier": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": { "type": "string", "enum": ["git", "none"] },
+        "scopeId": { "type": "string", "minLength": 1 }
+      }
+    },
+    "store": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "stateDir": { "type": "string", "minLength": 1 },
+        "auditLog": { "type": "boolean" },
+        "sessionScope": { "type": "string", "enum": ["per-session", "single"] },
+        "pendingTimeoutMs": { "type": "integer", "minimum": 1000 },
+        "debugPayloads": { "type": "boolean", "default": false }
+      }
+    }
+  }
+}

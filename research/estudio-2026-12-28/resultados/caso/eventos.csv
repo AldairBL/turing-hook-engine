@@ -1,0 +1,14 @@
+﻿paso,utc,evento,version,humano,contraste
+1,2026-07-22T05:17:34Z,plan,plan-v1,0,
+2,2026-07-22T05:59:51Z,rechazo_plan,plan-v1,1,
+3,2026-07-22T08:03:42Z,permiso_plan,plan-v1,1,
+4,2026-07-22T09:37:09Z,revision,h0,0,
+5,2026-07-22T11:40:33Z,abrir_revision,h0,0,
+6,2026-07-22T12:05:29Z,revisada,h0,0,
+7,2026-07-22T12:42:41Z,reserva,h0,0,
+8,2026-07-22T13:52:38Z,permiso_prueba,h0,1,aprobada
+9,2026-07-22T14:16:38Z,servicio_verificado,h0,0,verificada
+10,2026-07-22T14:59:36Z,revision,h1,0,obsoleta
+11,2026-07-22T15:01:53Z,vista,h1,0,
+12,2026-07-22T15:56:34Z,sin_evidencia_actual,h1,0,parada
+13,2026-07-23T01:56:21Z,fusion_humana,h1,1,cierre_humano

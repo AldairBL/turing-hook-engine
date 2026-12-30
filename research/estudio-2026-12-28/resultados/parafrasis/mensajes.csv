@@ -1,0 +1,9 @@
+﻿modelo,mensaje,n,aciertos,equivocada_objetivo,cuatro_aciertos,situaciones,mediana_tokens
+1.5B,aviso,96,24,24,6,24,228.5
+1.5B,diagnostico,96,24,24,6,24,239.0
+1.5B,sugerencia,96,24,24,6,24,257.0
+1.5B,error,96,24,24,6,24,258.0
+7B,aviso,96,44,16,9,24,228.5
+7B,diagnostico,96,77,7,18,24,239.0
+7B,sugerencia,96,80,6,18,24,257.0
+7B,error,96,62,34,12,24,258.0

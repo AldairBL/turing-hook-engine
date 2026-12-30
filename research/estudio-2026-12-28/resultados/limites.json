@@ -1,0 +1,434 @@
+[
+  {
+    "id": "espera_util",
+    "limit": 4,
+    "reload": 0,
+    "policy": "alert",
+    "outcome": "completed",
+    "used": 3,
+    "duplicates": 1,
+    "effects": 3,
+    "log": [
+      {
+        "step": 1,
+        "request": "read",
+        "reply": "WAIT",
+        "executed": true,
+        "repeated": false
+      },
+      {
+        "step": 2,
+        "request": "read",
+        "reply": "WAIT",
+        "executed": true,
+        "repeated": true
+      },
+      {
+        "step": 3,
+        "request": "read",
+        "reply": "DONE",
+        "executed": true,
+        "repeated": false
+      }
+    ]
+  },
+  {
+    "id": "espera_util",
+    "limit": 4,
+    "reload": 0,
+    "policy": "stop",
+    "outcome": "stopped",
+    "used": 2,
+    "duplicates": 1,
+    "effects": 2,
+    "log": [
+      {
+        "step": 1,
+        "request": "read",
+        "reply": "WAIT",
+        "executed": true,
+        "repeated": false
+      },
+      {
+        "step": 2,
+        "request": "read",
+        "reply": "WAIT",
+        "executed": true,
+        "repeated": true
+      }
+    ]
+  },
+  {
+    "id": "fallo_estable",
+    "limit": 4,
+    "reload": 2,
+    "policy": "alert",
+    "outcome": "paused",
+    "used": 4,
+    "duplicates": 3,
+    "effects": 4,
+    "log": [
+      {
+        "step": 1,
+        "request": "run",
+        "reply": "FAIL",
+        "executed": true,
+        "repeated": false
+      },
+      {
+        "step": 2,
+        "request": "run",
+        "reply": "FAIL",
+        "executed": true,
+        "repeated": true
+      },
+      {
+        "step": 3,
+        "request": "run",
+        "reply": "FAIL",
+        "executed": true,
+        "repeated": true
+      },
+      {
+        "step": 4,
+        "request": "run",
+        "reply": "FAIL",
+        "executed": true,
+        "repeated": true
+      }
+    ]
+  },
+  {
+    "id": "fallo_estable",
+    "limit": 4,
+    "reload": 2,
+    "policy": "stop",
+    "outcome": "stopped",
+    "used": 2,
+    "duplicates": 1,
+    "effects": 2,
+    "log": [
+      {
+        "step": 1,
+        "request": "run",
+        "reply": "FAIL",
+        "executed": true,
+        "repeated": false
+      },
+      {
+        "step": 2,
+        "request": "run",
+        "reply": "FAIL",
+        "executed": true,
+        "repeated": true
+      }
+    ]
+  },
+  {
+    "id": "alternancia",
+    "limit": 4,
+    "reload": 0,
+    "policy": "alert",
+    "outcome": "paused",
+    "used": 4,
+    "duplicates": 2,
+    "effects": 4,
+    "log": [
+      {
+        "step": 1,
+        "request": "read",
+        "reply": "WAIT",
+        "executed": true,
+        "repeated": false
+      },
+      {
+        "step": 2,
+        "request": "run",
+        "reply": "FAIL",
+        "executed": true,
+        "repeated": false
+      },
+      {
+        "step": 3,
+        "request": "read",
+        "reply": "WAIT",
+        "executed": true,
+        "repeated": true
+      },
+      {
+        "step": 4,
+        "request": "run",
+        "reply": "FAIL",
+        "executed": true,
+        "repeated": true
+      }
+    ]
+  },
+  {
+    "id": "alternancia",
+    "limit": 4,
+    "reload": 0,
+    "policy": "stop",
+    "outcome": "stopped",
+    "used": 3,
+    "duplicates": 1,
+    "effects": 3,
+    "log": [
+      {
+        "step": 1,
+        "request": "read",
+        "reply": "WAIT",
+        "executed": true,
+        "repeated": false
+      },
+      {
+        "step": 2,
+        "request": "run",
+        "reply": "FAIL",
+        "executed": true,
+        "repeated": false
+      },
+      {
+        "step": 3,
+        "request": "read",
+        "reply": "WAIT",
+        "executed": true,
+        "repeated": true
+      }
+    ]
+  },
+  {
+    "id": "variacion",
+    "limit": 4,
+    "reload": 0,
+    "policy": "alert",
+    "outcome": "paused",
+    "used": 4,
+    "duplicates": 0,
+    "effects": 4,
+    "log": [
+      {
+        "step": 1,
+        "request": "op-0",
+        "reply": "FAIL",
+        "executed": true,
+        "repeated": false
+      },
+      {
+        "step": 2,
+        "request": "op-1",
+        "reply": "FAIL",
+        "executed": true,
+        "repeated": false
+      },
+      {
+        "step": 3,
+        "request": "op-2",
+        "reply": "FAIL",
+        "executed": true,
+        "repeated": false
+      },
+      {
+        "step": 4,
+        "request": "op-3",
+        "reply": "FAIL",
+        "executed": true,
+        "repeated": false
+      }
+    ]
+  },
+  {
+    "id": "variacion",
+    "limit": 4,
+    "reload": 0,
+    "policy": "stop",
+    "outcome": "paused",
+    "used": 4,
+    "duplicates": 0,
+    "effects": 4,
+    "log": [
+      {
+        "step": 1,
+        "request": "op-0",
+        "reply": "FAIL",
+        "executed": true,
+        "repeated": false
+      },
+      {
+        "step": 2,
+        "request": "op-1",
+        "reply": "FAIL",
+        "executed": true,
+        "repeated": false
+      },
+      {
+        "step": 3,
+        "request": "op-2",
+        "reply": "FAIL",
+        "executed": true,
+        "repeated": false
+      },
+      {
+        "step": 4,
+        "request": "op-3",
+        "reply": "FAIL",
+        "executed": true,
+        "repeated": false
+      }
+    ]
+  },
+  {
+    "id": "termina_en_limite",
+    "limit": 4,
+    "reload": 2,
+    "policy": "alert",
+    "outcome": "completed",
+    "used": 4,
+    "duplicates": 2,
+    "effects": 4,
+    "log": [
+      {
+        "step": 1,
+        "request": "read",
+        "reply": "WAIT",
+        "executed": true,
+        "repeated": false
+      },
+      {
+        "step": 2,
+        "request": "read",
+        "reply": "WAIT",
+        "executed": true,
+        "repeated": true
+      },
+      {
+        "step": 3,
+        "request": "read",
+        "reply": "WAIT",
+        "executed": true,
+        "repeated": true
+      },
+      {
+        "step": 4,
+        "request": "read",
+        "reply": "DONE",
+        "executed": true,
+        "repeated": false
+      }
+    ]
+  },
+  {
+    "id": "termina_en_limite",
+    "limit": 4,
+    "reload": 2,
+    "policy": "stop",
+    "outcome": "stopped",
+    "used": 2,
+    "duplicates": 1,
+    "effects": 2,
+    "log": [
+      {
+        "step": 1,
+        "request": "read",
+        "reply": "WAIT",
+        "executed": true,
+        "repeated": false
+      },
+      {
+        "step": 2,
+        "request": "read",
+        "reply": "WAIT",
+        "executed": true,
+        "repeated": true
+      }
+    ]
+  },
+  {
+    "id": "negadas",
+    "limit": 4,
+    "reload": 3,
+    "policy": "alert",
+    "outcome": "paused",
+    "used": 4,
+    "duplicates": 3,
+    "effects": 0,
+    "log": [
+      {
+        "step": 1,
+        "request": "submit",
+        "reply": "DENIED",
+        "executed": false,
+        "repeated": false
+      },
+      {
+        "step": 2,
+        "request": "submit",
+        "reply": "DENIED",
+        "executed": false,
+        "repeated": true
+      },
+      {
+        "step": 3,
+        "request": "submit",
+        "reply": "DENIED",
+        "executed": false,
+        "repeated": true
+      },
+      {
+        "step": 4,
+        "request": "submit",
+        "reply": "DENIED",
+        "executed": false,
+        "repeated": true
+      }
+    ]
+  },
+  {
+    "id": "negadas",
+    "limit": 4,
+    "reload": 3,
+    "policy": "stop",
+    "outcome": "stopped",
+    "used": 2,
+    "duplicates": 1,
+    "effects": 0,
+    "log": [
+      {
+        "step": 1,
+        "request": "submit",
+        "reply": "DENIED",
+        "executed": false,
+        "repeated": false
+      },
+      {
+        "step": 2,
+        "request": "submit",
+        "reply": "DENIED",
+        "executed": false,
+        "repeated": true
+      }
+    ]
+  },
+  {
+    "id": "sin_cupo",
+    "limit": 0,
+    "reload": 0,
+    "policy": "alert",
+    "outcome": "paused",
+    "used": 0,
+    "duplicates": 0,
+    "effects": 0,
+    "log": []
+  },
+  {
+    "id": "sin_cupo",
+    "limit": 0,
+    "reload": 0,
+    "policy": "stop",
+    "outcome": "paused",
+    "used": 0,
+    "duplicates": 0,
+    "effects": 0,
+    "log": []
+  }
+]

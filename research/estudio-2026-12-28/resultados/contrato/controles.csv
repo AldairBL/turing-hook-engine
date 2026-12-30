@@ -1,0 +1,14 @@
+﻿fallo,archivo,original,cambio,prueba,inicial,intervenida,motivo,repetida
+no_hay_motivo_de_cierre,alternativa.js,"return permit('COMMITTING', s.receipt)","return permit('DONE', s.receipt)",node ensayo.mjs --json,0,1,cierre-anticipado,0
+permite_otro_arbol,alternativa.js,a.tree === b.tree,true,node ensayo.mjs --json,0,1,evidencia-de-otro,0
+omitir_suite,alternativa.js,a.suite === b.suite,true,node ensayo.mjs --json,0,1,otra-suite,0
+asociar_otro_id,alternativa.js,r.id !== e.id,false,node ensayo.mjs --json,0,1,id-ajeno,0
+asociar_otra_sesion,alternativa.js,e.session !== s.session || r.id,false || r.id,node ensayo.mjs --json,0,1,sesion-ajena,0
+ignorar_ultimo_post,alternativa.js,"return e.phase === 'pre' ? solicitar(s, e)","return e.phase === 'pre' || s.attempts >= s.maxAttempts ? solicitar(s, e)",node ensayo.mjs --json,0,1,registro-en-cupo,0
+ignorar_ambiguedad,referencia.js,if (tie === 'rechazar'),if (false),node ensayo.mjs --json,0,1,cruce-ambiguo,0
+invertir_lectura,referencia.js,rs = rs.filter(r => r.read === sym),rs = rs.filter(r => rs.some(z => z.read === '*') ? r.read === '*' : r.read === sym),node ensayo.mjs --json,0,1,lectura-exacta,0
+no_contar_denegada,referencia.js,stepCount: s.stepCount + 1,"stepCount: s.stepCount + Number(r.decision !== ""DENY"")",node ensayo.mjs --json,0,1,denegacion-contada,0
+umbral_tardio,referencia.js,length >= d.limits.maxRepeatConfig,length > d.limits.maxRepeatConfig,node ensayo.mjs --json,0,1,contador-denegadas,0
+anular_control_cinta,propiedades.mjs,"{...r,read:'DIRTY'}","{...r,read:'*'}",node ensayo.mjs --json,0,1,control-de-cinta,0
+sin_separar,proyeccion.mjs,key.push(result.decision),key.push(0),node ensayo.mjs --json,0,1,separar-la-decision,0
+omitir_rechazo_git,git.mjs,(refusal?'1':'0'),(refusal?'0':'0'),node ensayo.mjs --json,0,1,fixture-result,0

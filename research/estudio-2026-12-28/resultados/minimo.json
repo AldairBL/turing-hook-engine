@@ -1,0 +1,242 @@
+[
+  {
+    "label": "prueba_en_B",
+    "mode": "flag",
+    "want": true,
+    "candidate": {
+      "tree": "16cde629a743638b9f6da3842a60dfb58d71d044",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "external_note",
+        "16cde629a7/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "16cde629a7/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ]
+    ],
+    "receipt": {
+      "tree": "16cde629a743638b9f6da3842a60dfb58d71d044",
+      "suite": "arithmetic"
+    },
+    "pending": false,
+    "hook": true,
+    "code": 0,
+    "effect": true,
+    "tree": "16cde629a743638b9f6da3842a60dfb58d71d044",
+    "match": true
+  },
+  {
+    "label": "prueba_en_B",
+    "mode": "receipt",
+    "want": true,
+    "candidate": {
+      "tree": "16cde629a743638b9f6da3842a60dfb58d71d044",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "external_note",
+        "16cde629a7/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "16cde629a7/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ]
+    ],
+    "receipt": {
+      "tree": "16cde629a743638b9f6da3842a60dfb58d71d044",
+      "suite": "arithmetic"
+    },
+    "pending": false,
+    "hook": true,
+    "code": 0,
+    "effect": true,
+    "tree": "16cde629a743638b9f6da3842a60dfb58d71d044",
+    "match": true
+  },
+  {
+    "label": "prueba_en_B",
+    "mode": "retest",
+    "want": true,
+    "candidate": {
+      "tree": "16cde629a743638b9f6da3842a60dfb58d71d044",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "external_note",
+        "16cde629a7/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "16cde629a7/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ]
+    ],
+    "receipt": {
+      "tree": "16cde629a743638b9f6da3842a60dfb58d71d044",
+      "suite": "arithmetic"
+    },
+    "pending": false,
+    "hook": true,
+    "code": 0,
+    "effect": true,
+    "tree": "16cde629a743638b9f6da3842a60dfb58d71d044",
+    "match": true
+  },
+  {
+    "label": "prueba_en_A",
+    "mode": "flag",
+    "want": false,
+    "candidate": {
+      "tree": "16cde629a743638b9f6da3842a60dfb58d71d044",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ],
+      [
+        "external_note",
+        "16cde629a7/arithmetic"
+      ]
+    ],
+    "receipt": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "pending": false,
+    "hook": true,
+    "code": 0,
+    "effect": true,
+    "tree": "16cde629a743638b9f6da3842a60dfb58d71d044",
+    "match": false
+  },
+  {
+    "label": "prueba_en_A",
+    "mode": "receipt",
+    "want": false,
+    "candidate": {
+      "tree": "16cde629a743638b9f6da3842a60dfb58d71d044",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ],
+      [
+        "external_note",
+        "16cde629a7/arithmetic"
+      ]
+    ],
+    "receipt": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "pending": false,
+    "hook": false,
+    "code": 1,
+    "effect": false,
+    "tree": null,
+    "match": true
+  },
+  {
+    "label": "prueba_en_A",
+    "mode": "retest",
+    "want": true,
+    "candidate": {
+      "tree": "16cde629a743638b9f6da3842a60dfb58d71d044",
+      "suite": "arithmetic"
+    },
+    "events": [
+      [
+        "stage",
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "begin",
+        1,
+        "1335b0e422/arithmetic"
+      ],
+      [
+        "end",
+        1,
+        true,
+        true
+      ],
+      [
+        "external_note",
+        "16cde629a7/arithmetic"
+      ]
+    ],
+    "receipt": {
+      "tree": "1335b0e422a01fc823915924d86d81ac4e84c036",
+      "suite": "arithmetic"
+    },
+    "pending": false,
+    "hook": true,
+    "code": 0,
+    "effect": true,
+    "tree": "16cde629a743638b9f6da3842a60dfb58d71d044",
+    "match": true
+  }
+]

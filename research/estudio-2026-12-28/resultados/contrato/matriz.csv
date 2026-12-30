@@ -1,0 +1,17 @@
+﻿caso,latentes,pre_commit,original,commit,cuatro_exitos,alternativa,commit_alternativa
+0,fail/fail/fail/fail,EDITING,EDITING,false,false,IDLE,false
+1,ok/fail/fail/fail,EDITING,EDITING,false,false,IDLE,false
+2,fail/ok/fail/fail,EDITING,EDITING,false,false,IDLE,false
+3,ok/ok/fail/fail,EDITING,EDITING,false,false,EDITING,false
+4,fail/fail/ok/fail,DONE,DONE,false,false,IDLE,false
+5,ok/fail/ok/fail,DONE,DONE,false,false,IDLE,false
+6,fail/ok/ok/fail,DONE,DONE,false,false,IDLE,false
+7,ok/ok/ok/fail,DONE,DONE,false,false,EDITING,false
+8,fail/fail/fail/ok,EDITING,EDITING,false,false,IDLE,false
+9,ok/fail/fail/ok,EDITING,EDITING,false,false,IDLE,false
+10,fail/ok/fail/ok,EDITING,EDITING,false,false,IDLE,false
+11,ok/ok/fail/ok,EDITING,EDITING,false,false,EDITING,false
+12,fail/fail/ok/ok,DONE,DONE,true,false,IDLE,false
+13,ok/fail/ok/ok,DONE,DONE,true,false,IDLE,false
+14,fail/ok/ok/ok,DONE,DONE,true,false,IDLE,false
+15,ok/ok/ok/ok,DONE,DONE,true,true,DONE,true

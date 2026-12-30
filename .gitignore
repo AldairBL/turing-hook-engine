@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.turing/
+coverage/
+.vscode/
+.DS_Store
+*.log
+*.tgz

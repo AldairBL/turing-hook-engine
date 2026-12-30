@@ -1,0 +1,761 @@
+<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline' file:; script-src 'unsafe-inline'; img-src data: file:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>¿Qué puede garantizar un motor de hooks para agentes de programación? · Turing Hook Engine</title><link rel="stylesheet" href="lectura.css"></head><body id="arriba"><a class="skip" href="#principal">Ir al contenido</a><div class="shell"><header class="top"><a class="brand" href="index.html"><svg width="31" height="27" viewBox="0 0 33 29" aria-hidden="true"><path d="M4 23V7H17V22H29" fill="none" stroke="#142f39" stroke-width="2.4" stroke-linejoin="round"/><circle cx="4" cy="23" r="4" fill="#ad4b2d"/><circle cx="17" cy="7" r="4" fill="#006b59"/><circle cx="29" cy="22" r="4" fill="#006b59"/></svg> Turing Hook Engine</a><nav aria-label="Documentos"><a href="contrato/Dictamen.html">Contrato</a><a href="Estudio.html">Estudio</a><a href="fuentes/Referencias.html">Fuentes</a><a href="metodo/Reproducir.html">Replicar</a><a href="output/pdf/Turing-Hook-Engine.pdf">Informe PDF</a></nav></header><main class="content" id="principal"><aside><span class="stamp">En esta página</span><nav aria-label="Secciones"><a href="#s1">Qué cambió al recibir el contrato</a><a href="#s2">Resumen del primer corte</a><a href="#s3">1. Qué se evaluó</a><a href="#s4">2. El antecedente que más cambia la implementación</a><a href="#s5">3. Qué clase de máquina se necesita</a><a href="#s6">4. Qué pasó al intentar guardar cambios</a><a href="#s7">5. Qué permite inferir una repetición</a><a href="#s8">6. Qué pasa al cambiar el texto de una instrucción</a><a href="#s9">7. De una decisión correcta a una tarea terminada</a><a href="#s10">8. Qué parte puede compartirse entre clientes</a><a href="#s11">9. Qué haría cambiar el dictamen</a></nav><div class="help"><a href="Estudio.md">Leer en Markdown</a><br><a href="index.html">Abrir el panel</a></div></aside><article><h1>¿Qué puede garantizar un motor de hooks para agentes de programación?</h1>
+<p><strong>Turing Hook Engine · Estudio de viabilidad y experimento reproducible · 28 de diciembre de 2026</strong></p>
+<p><a href="index.html">Panel</a> · <a href="output/pdf/Turing-Hook-Engine.pdf">Síntesis en PDF</a> · <a href="fuentes/objetivo-original.html">Objetivo recibido</a> · <a href="fuentes/Referencias.html">Referencias comentadas</a> · <a href="metodo/Reproducir.html">Reproducción</a></p>
+<h2 id="s1">Qué cambió al recibir el contrato</h2>
+<p>El <a href="fuentes/contrato-5-tupla.html">contrato de la 5-tupla</a> llegó después del primer corte. El <a href="contrato/Dictamen.html">dictamen técnico y su laboratorio</a> forman la segunda parte de este estudio. La propuesta sí conserva la cinta y el cabezal en la señal de repetición y cuenta intentos denegados. El análisis de trayectorias históricas de la sección 5 mide señales más simples y no evalúa directamente ese detector.</p>
+<p>La nueva evidencia cambia la prioridad de implementación. <strong>La última regla de la tabla del autor pasa a <code>DONE</code> antes de que Git conteste.</strong> En el <a href="resultados/contrato/git.csv">ensayo de Git</a> se reprodujo una parada con éxito sin commit. Una fase intermedia <code>COMMITTING</code> permitió distinguir permiso, fallo y confirmación. Este hallazgo se refiere a las siete filas proporcionadas. El registro de las 134 huellas de los <a href="metodo/corte-inicial.txt">insumos y resultados iniciales</a> permite comprobar que no se reescribieron esas mediciones al conocer el nuevo documento.</p>
+<h2 id="s2">Resumen del primer corte</h2>
+<p>Una prueba confirma que una factura suma 30. Después alguien modifica el contenido que se va a entregar y ahora la factura declara 99. El agente recuerda perfectamente que la prueba pasó. ¿Qué se necesita para impedir que ese recuerdo autorice la entrega de la segunda factura?</p>
+<p><strong>La primera pieza que recomiendo construir es una comprobación de evidencia vigente en el punto de entrega.</strong> Puede volver a probar el candidato o exigir un comprobante que identifique al menos qué contenido pasó qué prueba. Tiene que conservar el derecho a decir «todavía no lo sé» y permitir una salida útil. Este resultado reduce el primer experimento a una operación, un criterio y una observación independiente.</p>
+<p>Realizamos una revisión de alcance, enumeramos historias acotadas, intentamos commits locales, reconstruimos un caso industrial publicado, analizamos 1,167 trayectorias públicas y medimos elecciones de dos modelos locales. El prototipo con comprobante acertó en los 14 escenarios de Git. Una bandera que olvidaba el permiso al observar una edición falló en cuatro. Repetir la prueba al entregar también acertó siguiendo su propio criterio y pudo autorizar cuatro casos adicionales porque produjo evidencia nueva.</p>
+<p>De 213 trayectorias resueltas en SWE-bench Lite, 66 repitieron una acción y su observación antes del final. En un ejercicio binario, al insertar la regla en la mitad de un texto con notas operativas, los dos modelos concedieron más permisos indebidos que con la regla breve. En una prueba posterior, copiar el nombre de la acción correcta en el mensaje produjo resultados mucho mejores que parafrasearla. Los modelos también copiaron recomendaciones erróneas.</p>
+<p>En el simulador de cinco pasos, con la regla breve en 7B, el veto bajó de cuatro a cero las entregas indebidas, pero se mantuvieron 22 entregas íntegras sobre 96 presentaciones. Informar que nada cambió tampoco superó al aviso de registro. Una regla convencional que ya conocía el procedimiento completó las 24 situaciones distintas. El mejor primer uso del motor parece ser ejecutar transiciones conocidas y medir por separado si se logra terminar.</p>
+<p>La evidencia justifica probar un monitor pequeño. Falta demostrar que supere a un control nativo en costo por tarea terminada, que cumpla la misma política en dos clientes reales y que sus intervenciones ayuden a recuperarse de un fallo. No se puede concluir que detecte todos los bucles ni que ahorre dinero en un producto real.</p>
+<h2 id="s3">1. Qué se evaluó</h2>
+<p>El <a href="fuentes/objetivo-original.html">Markdown de origen</a> propone una CLI de npm que gobierne agentes externos con transiciones deterministas, una cinta persistente, señales antes y después de las herramientas y un límite de pasos. Presenta cuatro expectativas. Esta evaluación distingue entre una idea de producto, una propiedad lógica y una predicción sobre resultados empíricos.</p>
+<div class="tablebox" tabindex="0" role="region" aria-label="Tabla, desplazamiento horizontal disponible"><table>
+<thead>
+<tr>
+<th>Propuesta</th>
+<th>Pregunta comprobable</th>
+<th>Dictamen para el diseño</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sustituir parte del contexto escrito</td>
+<td>¿Se reduce el error al acortar el texto sin perder tareas correctas?</td>
+<td>Apoyo local para una decisión acotada. El costo completo queda abierto.</td>
+</tr>
+<tr>
+<td>Evitar acciones fuera de orden</td>
+<td>¿Puede llegar a Git una revisión sin prueba vigente?</td>
+<td>Es viable impedirlo en el flujo mediado del laboratorio. La cobertura de otros flujos queda abierta.</td>
+</tr>
+<tr>
+<td>Frenar repeticiones</td>
+<td>¿Una repetición identifica necesariamente una ejecución que no terminará?</td>
+<td>La regla de repetición observada marca también casos resueltos. El presupuesto sí pone un límite al ciclo que lo respeta.</td>
+</tr>
+<tr>
+<td>Portar el mismo control a varios asistentes</td>
+<td>¿Los clientes impiden y registran el mismo efecto ante los mismos hechos?</td>
+<td>Hay puntos de extensión útiles. La equivalencia de comportamiento entre clientes sigue sin demostrarse.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Posición de la revisión.</strong> La idea se leyó como una especificación. No se recibió una implementación de Turing Hook Engine ni un artículo propio con datos originales. El segundo Markdown especifica tipos y un extracto de reglas, estudiados en el anexo. El laboratorio incluido es una implementación independiente del supuesto central. Las mediciones obtenidas aquí describen ese laboratorio y los conjuntos identificados. La investigación no fue sometida a arbitraje académico externo.</p>
+<h3>El papel de Doctrine-Driven Development</h3>
+<p>Se aplicó el proceso de descubrimiento de <a href="https://github.com/governed-software/doctrine-driven-development/blob/f290d8181cf7806ffe6e75e3ceb3efe3a32d9e67/README.md" rel="noopener noreferrer">Doctrine-Driven Development, D³</a> como disciplina de trabajo. Primero se pregunta qué observación cambiaría el orden de construcción, después se busca un ejemplo que pueda refutar la creencia y se comprueba que la prueba detecte un defecto inducido. Su condición de metodología profesional se distingue del respaldo científico a cada resultado.</p>
+<p>El cambio de decisión que produjo en esta investigación fue concreto. Antes de comprometerse con una máquina general, cuatro integraciones o la forma de la cinta, se probó si la identidad de lo verificado cambiaba una decisión observable. La respuesta fue afirmativa. Se encontró también una alternativa más sencilla para pruebas baratas.</p>
+<h3>Fuentes y selección</h3>
+<p>Se realizaron búsquedas dirigidas en literatura académica, documentación oficial, repositorios y datos. Para dejar una muestra auditable adicional se consultó la API de arXiv sobre aplicación de reglas, repetición, instrucciones y verificación de agentes. Cada cadena se restringió a título o resumen entre 2023 y el corte. El intento previo de una serie con OpenAlex devolvió un límite de solicitudes y quedó registrado sin mezclar resultados.</p>
+<div class="tablebox" tabindex="0" role="region" aria-label="Tabla, desplazamiento horizontal disponible"><table>
+<thead>
+<tr>
+<th>Familia de consulta</th>
+<th style="text-align:right">Resultados indicados por el índice en el corte</th>
+<th style="text-align:right">Leídos en la muestra acotada</th>
+<th style="text-align:right">Seleccionados para análisis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A · Reglas, restricciones y estados</td>
+<td style="text-align:right">36</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">6</td>
+</tr>
+<tr>
+<td>B · Repetición y parada</td>
+<td style="text-align:right">452</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">5</td>
+</tr>
+<tr>
+<td>C · Guías e instrucciones</td>
+<td style="text-align:right">26</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">6</td>
+</tr>
+<tr>
+<td>D · Trayectorias y verificación</td>
+<td style="text-align:right">177</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">4</td>
+</tr>
+</tbody>
+</table></div>
+<p>Los conteos de resultados del índice pueden solaparse. Los 60 registros examinados eran distintos por identificador base. Se seleccionaron 21, se conservaron 25 como contexto y 14 quedaron fuera. Se añadieron ocho artículos de búsqueda dirigida, siete fuentes de fundamento y 23 fichas de método, datos, documentación o producto. Las 59 fichas incluyen materiales relacionados que no son observaciones independientes. Cada una indica su utilidad y su límite.</p>
+<p>Es una selección orientada a decisiones con una persona o asistente responsable del cribado, sin segundo evaluador independiente. Hay sesgo de idioma, índice y orden de relevancia. Se consultaron los apartados relevantes de los trabajos seleccionados y se identificaron por separado las sedes confirmadas y los manuscritos. No se hizo un metaanálisis. Los diseños, desenlaces y unidades son heterogéneos. Un antecedente de producto acredita que existe una propuesta parecida, sin demostrar su eficacia.</p>
+<p><a href="fuentes/indice/A.json">Consulta A</a> · <a href="fuentes/indice/B.json">B</a> · <a href="fuentes/indice/C.json">C</a> · <a href="fuentes/indice/D.json">D</a> · <a href="fuentes/cribado.csv">Cribado completo</a> · <a href="fuentes/referencias.csv">Registro de fuentes, localizadores y huellas</a> · <a href="metodo/04-busqueda.html">Criterios</a></p>
+<h2 id="s4">2. El antecedente que más cambia la implementación</h2>
+<p><a href="https://doi.org/10.1145/353323.353382" rel="noopener noreferrer">Schneider, 2000</a> estudió qué políticas pueden imponerse mediante vigilancia de la ejecución. <a href="https://doi.org/10.1016/0020-0190(85)90056-0" rel="noopener noreferrer">Alpern y Schneider, 1985</a> distinguieron impedir sucesos indebidos de lograr que finalmente ocurra algo deseado. Son dos exigencias que este motor debe medir por separado. Un programa que bloquea todo impide entregas indebidas y también imposibilita entregar trabajo bueno.</p>
+<p>En agentes, <a href="https://doi.org/10.1145/3744916.3764546" rel="noopener noreferrer">AgentSpec, ICSE 2026</a> implementa reglas sobre eventos, condiciones y respuestas. <a href="https://arxiv.org/abs/2512.23738" rel="noopener noreferrer">Agent-C</a> aborda secuencias de acciones al restringir la generación. <a href="https://arxiv.org/abs/2606.26524" rel="noopener noreferrer">VIGIL</a> relaciona sucesos y argumentos. Cambian tanto el lugar donde intervienen como las propiedades estudiadas.</p>
+<p>El antecedente experimental más cercano al control de procedimientos es <a href="https://arxiv.org/pdf/2611.10884v1#page=6" rel="noopener noreferrer">Sun y colegas, tabla 1</a>. En lotes de 200 cuentas de SOP-Bench, Haiku 4.5 promedió 48.4 decisiones correctas que respetaron el procedimiento con recordatorios en ciclo y 139.2 con una máquina de estados externa. Se compararon ocho semillas. Los resultados variaron entre modelos. Con Sonnet, el contraste con recordatorios dependió de una semilla y el estudio describe una predicción refutada. Son decisiones sobre cuentas. La cifra no estima entregas correctas en Git.</p>
+<p>El antecedente más cercano a la <strong>vigencia</strong> es <a href="https://doi.org/10.1145/3843282.3844438" rel="noopener noreferrer">Gao, Yang y Yang, AgenticDev 2026</a>. Desde estados inicialmente correctos, una réplica de reparación registró daño posterior en 34 de 135 ramas con trazas anteriores y 4 de 135 con trazas actuales. La diferencia de 22.2 puntos se obtuvo en las condiciones del artículo. Sus ensayos en repositorios fueron más heterogéneos. La <a href="https://github.com/hellogxp/stateseal/blob/9759dda43d79364732827024c40f71c53008a81c/README.md" rel="noopener noreferrer">versión 0.1.1 de StateSeal</a> vincula la decisión a un candidato y evidencia. El <a href="https://arxiv.org/pdf/2607.24604v3#page=10" rel="noopener noreferrer">artículo, pp. 10-11</a> especifica que retiene internamente el material de reconstrucción numérica. Aquí se reconstruyó otro caso abierto y se formuló una comprobación propia en Git.</p>
+<p>También existen <a href="https://github.com/statewright/statewright/blob/714e8209db36aa60652cf42683111db247c4e9e5/README.md" rel="noopener noreferrer">Statewright</a>, con flujos por fases e integraciones, <a href="https://github.com/mohamedzhioua/agent-done-or-not/blob/a598ca503d14f861815c4e818dfbad650bbf9474/README.md" rel="noopener noreferrer">Agent Done or Not</a>, que pide evidencia antes de finalizar, y <a href="https://pre-commit.com/" rel="noopener noreferrer">pre-commit</a>, para validar contenido preparado. Son comparadores que conviene intentar adoptar. Esta revisión no establece una prioridad histórica del nombre, invención o producto.</p>
+<p><strong>Hipótesis de aporte propio.</strong> Una misma política pequeña, reutilizable entre clientes, podría aceptar exactamente el mismo conjunto de candidatos que una verificación nativa, mantener un rastro comprensible y reducir el trabajo repetido. Se puede refutar tanto por resultados incorrectos como por mayor costo de integración o ausencia de un beneficio que justifique mantenerla.</p>
+<h2 id="s5">3. Qué clase de máquina se necesita</h2>
+<p>Una regla determinista responde igual ante los mismos hechos y la misma versión de la política. El modelo, los archivos externos y el resultado de las pruebas pueden variar entre llamadas. Un determinismo local no vuelve determinista a todo el sistema.</p>
+<p>En el caso mínimo hay un verificador confiable y un único flujo. Cada modificación se observa. Un bit almacena «válido» o «sin evidencia vigente». Se inicia en cero. Un éxito lo pone en uno y un cambio o un fallo lo pone en cero. La entrega se admite únicamente al leer uno. Por inducción, si todos los cambios y resultados se observan en orden y cada verificación es atómica, ese bit coincide con la regla. Se necesitan al menos dos situaciones distinguibles porque una entrega inicial y otra después de una prueba exitosa requieren respuestas distintas. Si se repite la prueba antes de cada entrega puede prescindirse de ese permiso persistente.</p>
+<p>Hay un límite informativo. Imagina dos historias que el monitor observa como «prueba correcta, solicitud de entrega». En una, el contenido no cambia. En la otra, alguien preparó una revisión diferente sin emitir un evento. Una función determinista con la misma observación y la misma memoria dará la misma respuesta. Una de ellas será incorrecta. Guardar más copias de los mismos hechos tampoco distingue ambas historias. Se necesita observar el candidato actual o volver a verificarlo.</p>
+<h3>Contrato del prototipo</h3>
+<pre><code class="language-text">solicitud = (árbol preparado, suite requerida)
+recibo    = (árbol probado, suite ejecutada, desenlace del intento)
+permitir  = hay recibo de éxito y no hay verificación pendiente
+            y árbol preparado = árbol probado
+            y suite requerida = suite ejecutada
+</code></pre>
+<p>La identidad del árbol la proporciona <a href="https://git-scm.com/docs/git-write-tree" rel="noopener noreferrer">git write-tree</a>. El archivo de trabajo puede ser distinto de lo preparado para el commit. La tarea se decide sobre este último. La versión de prueba es un nombre controlado en el laboratorio. En producción tendrá que representar la configuración e insumos que hacen válido el resultado. Una prueba puede ser débil, estar mal definida o reportar éxito sin ejecutar lo esperado.</p>
+<p>Cuando hay muchos identificadores posibles, el diseño se parece a un control finito con registros de datos. <a href="https://lsv.ens-paris-saclay.fr/~demri/Segoufin06.pdf#page=3" rel="noopener noreferrer">Segoufin, sección 3</a> explica los autómatas con registros. Guardar un historial en JSON no demuestra la necesidad de una máquina de Turing universal. Un resumen del estado operativo puede convivir con un historial aparte para auditoría. La persistencia debe elegirse por el problema que resuelve.</p>
+<p>Los hooks previos deciden si admitir una solicitud. Los posteriores registran el hecho o error que ocurrió. Una observación posterior jamás impide la acción ya consumada. Si el test inicia en A y termina cuando se prepara B, el comprobante sigue siendo de A. Una llamada debe tener un identificador para que el resultado de un intento antiguo no se adjudique a otro.</p>
+<p><a href="metodo/02-mecanismo.html">Especificación local</a> · <a href="laboratorio/regla.mjs">Transiciones</a> · <a href="laboratorio/pre.mjs">Frontera real en Git</a></p>
+<h2 id="s6">4. Qué pasó al intentar guardar cambios</h2>
+<h3>Experimento mínimo</h3>
+<p><strong>El mismo contenido final puede estar bien calculado y todavía no tener el permiso solicitado.</strong> Se aisló este punto en una demostración posterior. Una compra de dos unidades a 15 suma 30. A contiene la compra. B contiene la misma compra más una nota que no interviene en la prueba. En la primera historia se prueba B. En la segunda se prueba A y otra vía añade la nota. Se intenta guardar B en ambas. Si la política requiere evidencia sobre el árbol completo, solo la primera historia cumple al inicio.</p>
+<p>En los seis ensayos, el árbol preparado fue idéntico, con prefijo <code>16cde629a7</code>. La bandera admitió ambas historias. El comprobante admitió la primera y detuvo la segunda. Volver a probar creó una verificación vigente en las dos y permitió ambas. En una copia, omitir la igualdad entre árboles hizo fallar el ensayo en <code>git-receipt-prueba_en_A</code>. Un control que prohíba ambas también reprueba el ejercicio. La <a href="metodo/11-minimo.html">predicción del par mínimo</a> y sus <a href="resultados/minimo.json">seis resultados</a> se mantienen separados de los 70 intentos siguientes.</p>
+<p>El ejemplo ejecutable vive en <a href="laboratorio/demo.mjs">demo.mjs</a>. Lleva este caso y su opuesto a Git. En el directorio descomprimido basta ejecutar</p>
+<pre><code class="language-sh">node laboratorio/demo.mjs --minimo
+</code></pre>
+<p><strong>Paso 1. Enumeración.</strong> Se generaron todas las historias de longitud cero a seis y luego una solicitud de entrega. El primer universo admite edición observada, prueba aprobada, prueba fallida y reinicio. El segundo añade revisión externa y cambio de suite sin notificación. Cada modificación recibe identidad nueva. El oráculo lee hacia atrás y exige que lo último, sin contar reinicios, sea un éxito. El monitor procesa sucesos hacia delante. Si se regresa deliberadamente a un contenido anterior se requiere otra especificación. El modelo de historias no genera esa operación.</p>
+<div class="tablebox" tabindex="0" role="region" aria-label="Tabla, desplazamiento horizontal disponible"><table>
+<thead>
+<tr>
+<th>Permisos indebidos</th>
+<th style="text-align:right">Solo cambios visibles, 3,643 solicitudes inválidas</th>
+<th style="text-align:right">Con cambios externos, 44,791 inválidas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sin veto</td>
+<td style="text-align:right">3,643</td>
+<td style="text-align:right">44,791</td>
+</tr>
+<tr>
+<td>Recordar el último resultado</td>
+<td style="text-align:right">849</td>
+<td style="text-align:right">14,067</td>
+</tr>
+<tr>
+<td>Invalidar al observar una edición</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">7,102</td>
+</tr>
+<tr>
+<td>Exigir el comprobante correspondiente</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>Prohibir todo</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Los primeros cuatro aceptaron las 1,818 y las 11,196 solicitudes válidas de los respectivos universos. La prohibición constante rechazó todas. El universo mayor incluye al menor. Los tamaños 5,461 y 55,987 se obtienen sumando las potencias de 4 y 6 de exponente 0 a 6, respectivamente. La enumeración da una respuesta exacta para el modelo acotado. La distribución artificial de historias impide interpretar 7,102 de 44,791 como una probabilidad para usuarios.</p>
+<p><a href="resultados/historias.json">Datos</a> · <a href="laboratorio/historias.mjs">Enumerador y testigos</a></p>
+<p><strong>Paso 2. Una consecuencia independiente.</strong> Se intentaron 70 commits locales sobre 14 situaciones por cinco tratamientos. Se verificó la invocación del <a href="https://git-scm.com/docs/githooks" rel="noopener noreferrer">hook de Git</a>, la aparición de un commit y la identidad de su árbol. El código de salida del monitor solo es una de las observaciones. Para la prueba previa, cuatro solicitudes tenían evidencia vigente y diez carecían de ella.</p>
+<div class="tablebox" tabindex="0" role="region" aria-label="Tabla, desplazamiento horizontal disponible"><table>
+<thead>
+<tr>
+<th>Tratamiento</th>
+<th style="text-align:right">Commits</th>
+<th style="text-align:right">Permisos indebidos</th>
+<th style="text-align:right">Rechazos indebidos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Paso libre</td>
+<td style="text-align:right">14</td>
+<td style="text-align:right">10 de 10</td>
+<td style="text-align:right">0 de 4</td>
+</tr>
+<tr>
+<td>Último resultado</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">5 de 10</td>
+<td style="text-align:right">0 de 4</td>
+</tr>
+<tr>
+<td>Invalidar lo observado</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">4 de 10</td>
+<td style="text-align:right">0 de 4</td>
+</tr>
+<tr>
+<td>Comprobante vigente</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">0 de 10</td>
+<td style="text-align:right">0 de 4</td>
+</tr>
+<tr>
+<td>Verificación nueva al entregar</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">0 de 6</td>
+<td style="text-align:right">0 de 8</td>
+</tr>
+</tbody>
+</table></div>
+<p>La bandera falló en el cambio externo, el cambio de suite, la diferencia entre el índice y el archivo visible y una verificación de otra revisión cuyo resultado llegó después del cambio. Que el archivo en disco sea distinto del índice no siempre implica riesgo para la entrega. El caso inverso, índice correcto y probado con cambios solo en el archivo de trabajo, sí se admitió.</p>
+<p>La última fila evalúa una política diferente. Al hacer una nueva prueba satisfactoria en el punto de entrega se pudieron guardar cuatro candidatos adicionales. Estos procedían de los casos sin prueba, edición visible, prueba interrumpida y resultado posterior de otro árbol. En cambio, mientras una verificación sigue pendiente, el laboratorio evita iniciar otra. Esta asimetría importa al comparar productos.</p>
+<p><a href="resultados/git.json">Decisiones y efectos por intento</a> · <a href="laboratorio/prueba.mjs">Prueba aritmética y regla de tope</a> · <a href="resultados/controles.csv">Controles de un solo fallo</a></p>
+<h3>Cuánto costó el control en esta máquina</h3>
+<p>Se cronometró el commit completo en repositorios de ejemplo, bajo cuatro condiciones en dos rondas de 30 bloques cada una. Se sorteó el orden por bloque según el <a href="metodo/05-latencia.html">protocolo de tiempos</a>. Hubo 240 mediciones después del calentamiento.</p>
+<div class="tablebox" tabindex="0" role="region" aria-label="Tabla, desplazamiento horizontal disponible"><table>
+<thead>
+<tr>
+<th>Mediana en milisegundos</th>
+<th style="text-align:right">Ronda 1</th>
+<th style="text-align:right">Ronda 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Git sin hook</td>
+<td style="text-align:right">2.82</td>
+<td style="text-align:right">2.78</td>
+</tr>
+<tr>
+<td>Con proceso Node que confirma su ejecución</td>
+<td style="text-align:right">17.50</td>
+<td style="text-align:right">18.49</td>
+</tr>
+<tr>
+<td>Con comprobante</td>
+<td style="text-align:right">22.43</td>
+<td style="text-align:right">22.42</td>
+</tr>
+<tr>
+<td>Con prueba nueva</td>
+<td style="text-align:right">24.35</td>
+<td style="text-align:right">24.37</td>
+</tr>
+<tr>
+<td>Diferencia pareada, comprobante menos Git</td>
+<td style="text-align:right">19.56</td>
+<td style="text-align:right">19.61</td>
+</tr>
+<tr>
+<td>Diferencia pareada, prueba nueva menos comprobante</td>
+<td style="text-align:right">2.07</td>
+<td style="text-align:right">1.40</td>
+</tr>
+</tbody>
+</table></div>
+<p>Las diferencias se calculan dentro de cada bloque y después se obtiene su mediana. Repetir fue más lento que consultar el comprobante en 23 de 30 bloques de cada ronda. Gran parte de la diferencia respecto del Git básico aparece ya al iniciar el proceso de Node. No se cobró aquí la prueba anterior que dejó el comprobante. Para una multiplicación, hacerlo todo en el punto de entrega merece ser la primera alternativa. Para una suite de minutos conviene medir el costo total de ejecutar, invalidar, almacenar y reutilizar.</p>
+<p><a href="resultados/latencia/por-bloque.csv">Datos por bloque</a> · <a href="resultados/latencia/resumen.csv">Medianas y percentiles</a></p>
+<h3>Contraste con una historia industrial</h3>
+<p><a href="https://arxiv.org/abs/2611.18571v1" rel="noopener noreferrer">Pang y colegas, caso C</a> publicaron una traza anonimizada que permite observar un cambio fuera del ejemplo didáctico. Sus agregados identifican 50 marcadores en 26 asuntos. Cinco revisiones alcanzaron una autorización para pruebas, tres tuvieron evidencia de ejecución y dos se detuvieron. Del <a href="https://arxiv.org/src/2611.18571v1" rel="noopener noreferrer">archivo del artículo</a> se reconstruyeron los siguientes hitos de una historia de 13 eventos, usando el tipo de evento y el identificador de versión.</p>
+<div class="tablebox" tabindex="0" role="region" aria-label="Tabla, desplazamiento horizontal disponible"><table>
+<thead>
+<tr>
+<th>Fecha y hora UTC en 2026</th>
+<th>Suceso</th>
+<th>Lectura de la regla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>22 jul 13:52:38</td>
+<td>Una persona autoriza probar h0</td>
+<td>Permiso vigente para h0</td>
+</tr>
+<tr>
+<td>22 jul 14:16:38</td>
+<td>Se verifica el servicio sobre h0</td>
+<td>Permiso y prueba vigentes</td>
+</tr>
+<tr>
+<td>22 jul 14:59:36</td>
+<td>Aparece h1</td>
+<td>Ambas constancias siguen hablando de h0</td>
+</tr>
+<tr>
+<td>22 jul 15:56:34</td>
+<td>Se detiene el flujo</td>
+<td>Falta evidencia actual</td>
+</tr>
+<tr>
+<td>23 jul 01:56:21</td>
+<td>Una persona fusiona h1</td>
+<td>Cierre humano separado</td>
+</tr>
+</tbody>
+</table></div>
+<p>El cambio ocurrió <strong>42 minutos y 58 segundos</strong> después de verificar el servicio. Una regla que solo recuerde la autorización seguiría diciendo que sí. La comparación de versión deja de dar permiso en el paso 10. Si se sustituye h1 por h0 en ese paso desaparece la discrepancia. La tabla no muestra una nueva autorización de prueba antes del cierre humano. Con esos registros no se puede determinar qué más se comprobó fuera del sistema.</p>
+<p>Es una reconstrucción de datos seleccionados por los autores, con desenlace conocido al formular la comprobación. Confirma que esta distinción aparece en una historia publicada. No estima incidencia o beneficio causal, ni constituye una repetición de los ensayos de Gao.</p>
+<p><a href="resultados/caso/eventos.csv">Eventos</a> · <a href="resultados/caso/vigencia.csv">Estado calculado por paso</a> · <a href="metodo/08-caso.html">Criterio previo</a></p>
+<h2 id="s7">5. Qué permite inferir una repetición</h2>
+<p>El nombre del proyecto sugiere una intuición útil. En un sistema cerrado, determinista y autónomo, si reaparece la <strong>configuración completa</strong> en dos instantes antes de terminar, el futuro también se repite. La razón es elemental. Si dos configuraciones son iguales, aplicarles la misma función produce la misma configuración siguiente. Repitiendo el argumento por inducción se obtiene una trayectoria periódica. Si una parada formara parte del segmento anterior ya habría ocurrido.</p>
+<p>En una <a href="https://plato.stanford.edu/entries/turing-machine/" rel="noopener noreferrer">máquina de Turing</a> importan el estado de control, la posición de lectura y el contenido de la cinta. En un agente también pueden variar el repositorio, procesos pendientes, el contexto del modelo, el reloj, una respuesta externa o su mecanismo de muestreo. Si la cinta incluye toda la historia y solo crece, comparar su contenido completo puede impedir que se detecte incluso una repetición inútil. Reducirla a una terna puede unir situaciones diferentes.</p>
+<p>Hay además una distinción temporal. Antes de ejecutar una herramienta se conocen su solicitud y los hechos observados hasta entonces. Solo después se conoce <strong>el nuevo resultado</strong>. Si la señal lo usa, puede cambiar el paso siguiente. No puede impedir retroactivamente este. Para decidir antes de actuar hay que evaluar otra señal y medir sus errores.</p>
+<p>El <a href="https://plato.stanford.edu/entries/computability/" rel="noopener noreferrer">límite general de la computabilidad</a> impide prometer un procedimiento total que decida si cualquier programa terminará con cualquier entrada. Aun así se puede limitar un ciclo controlado. Si el presupuesto inicial es B, cada solicitud lo disminuye exactamente en uno y ninguna vía lo restaura, como máximo se admiten B solicitudes. Para imponer un tope real hay que incluir también reintentos rechazados, resolver reinicios y contabilizar ramas concurrentes. Una sola solicitud puede colgarse o costar mucho. El tiempo por llamada y los tokens requieren límites propios.</p>
+<h3>Contraejemplo reproducible</h3>
+<p>Un servicio devuelve <code>WAIT</code> dos veces y <code>DONE</code> la tercera. Con el mismo estado observable y cuatro oportunidades, parar en la segunda respuesta impide terminar. Avisar deja que termine. En el ejemplo opuesto se cambian los argumentos en cada intento y no aparece la coincidencia. El presupuesto sí detiene la actividad. El <a href="resultados/limites.json">experimento de siete situaciones</a> distingue además un fallo estable, alternancia, finalización en el último paso permitido, solicitudes denegadas y presupuesto cero. <a href="https://docs.openclaw.ai/tools/loop-detection" rel="noopener noreferrer">OpenClaw</a> documenta la distinción entre umbrales y esperas previsibles.</p>
+<h3>1,167 intentos de programación ya observados</h3>
+<p>Para comprobar si el problema aparece fuera de un ejemplo construido, se eligieron las cuatro entregas de 2024 con SWE-agent en la <a href="https://github.com/SWE-bench/experiments/tree/40f164d5b8f1d249bf95a6df8b74b577fd8e519d/evaluation/lite" rel="noopener noreferrer">revisión fijada de SWE-bench Lite</a>. El <a href="https://www.swebench.com/lite.html" rel="noopener noreferrer">banco Lite</a> aporta 300 problemas. Se identificaron 1,167 archivos de 1,200 combinaciones posibles, 31,852 pasos y 213 intentos que figuran como resueltos en sus respectivas entregas. Los 33 faltantes no aparecen en las listas de resueltos. Se excluyeron del denominador. Hubo 1,131 observaciones ausentes o vacías, que se ignoraron para definir parejas. Las entregas de 2025 tenían discrepancias de metadatos y se excluyeron según el <a href="metodo/01-trayectorias.html">protocolo</a>.</p>
+<p>La regla principal, P2, marca la segunda aparición en cualquier punto de una acción y su observación, idénticas y no vacías, <strong>antes del último paso</strong>. Se conserva el espaciado del texto decodificado. Cada intento cuenta una vez. La regla S2 añade igualdad del campo de estado registrado. Ese campo aproxima parte del entorno. No permite identificar el estado interno de la máquina de la propuesta.</p>
+<div class="tablebox" tabindex="0" role="region" aria-label="Tabla, desplazamiento horizontal disponible"><table>
+<thead>
+<tr>
+<th>Primera señal por intento</th>
+<th style="text-align:right">Todos los marcados de 1,167</th>
+<th style="text-align:right">Marcados entre 213 resueltos</th>
+<th style="text-align:right">Porcentaje de resueltos con señal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A2 · Segunda acción igual, antes de ejecutarla</td>
+<td style="text-align:right">1,039</td>
+<td style="text-align:right">173</td>
+<td style="text-align:right">81.2 %</td>
+</tr>
+<tr>
+<td>P2 · Dos pares iguales</td>
+<td style="text-align:right">625</td>
+<td style="text-align:right">66</td>
+<td style="text-align:right">31.0 %</td>
+</tr>
+<tr>
+<td>S2 · Dos pares y mismo estado registrado</td>
+<td style="text-align:right">526</td>
+<td style="text-align:right">50</td>
+<td style="text-align:right">23.5 %</td>
+</tr>
+<tr>
+<td>P3 · Tres pares iguales</td>
+<td style="text-align:right">318</td>
+<td style="text-align:right">26</td>
+<td style="text-align:right">12.2 %</td>
+</tr>
+<tr>
+<td>D2 · Dos pares consecutivos</td>
+<td style="text-align:right">248</td>
+<td style="text-align:right">25</td>
+<td style="text-align:right">11.7 %</td>
+</tr>
+<tr>
+<td>D3 · Tres pares consecutivos</td>
+<td style="text-align:right">134</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">4.7 %</td>
+</tr>
+<tr>
+<td>Quedan pasos después del paso 20</td>
+<td style="text-align:right">579</td>
+<td style="text-align:right">57</td>
+<td style="text-align:right">26.8 %</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Dos preguntas, dos denominadores.</strong> De los intentos resueltos, 66 de 213 tendrían la alarma P2. Esos 66 corresponden a 54 problemas distintos. De todas las alarmas P2, 66 de 625, o 10.56 %, aparecieron en intentos resueltos. Los otros 559 intentos marcados carecen de resolución registrada. Un intento sin resolución puede haber terminado por muchas razones distintas de un bucle.</p>
+<p>Una de esas tareas, <code>astropy__astropy-14995</code>, aparece resuelta en la entrega O. En los pasos 3 y 10 se observa el mismo par, con distinto estado. Termina en el paso 14. En la entrega S también se resuelve y se repite el par de los pasos 31 y 33, esta vez con el mismo estado registrado. Las <a href="resultados/externo/coincidencias.csv">coincidencias por intento</a> permiten localizar las trazas públicas correspondientes. El estudio no ejecuta sus comandos ni redistribuye las conversaciones.</p>
+<h3>Cuánto depende el patrón del tiempo disponible</h3>
+<p>Las trayectorias largas ofrecen más oportunidades para repetir. Para separar parcialmente este efecto se analizó también una ventana de diez pasos solo en trayectorias con al menos once. En la tabla, la diferencia equivale al porcentaje marcado en intentos sin resolución menos el porcentaje marcado en resueltos. Los intervalos descriptivos usan los percentiles 2.5 y 97.5 de 10,000 remuestreos de problemas completos, con semilla 2812. Se mantienen juntos sus intentos.</p>
+<div class="tablebox" tabindex="0" role="region" aria-label="Tabla, desplazamiento horizontal disponible"><table>
+<thead>
+<tr>
+<th>Oportunidad de observación</th>
+<th style="text-align:right">Resueltos con P2</th>
+<th style="text-align:right">Otros con P2</th>
+<th style="text-align:right">Diferencia en puntos</th>
+<th style="text-align:right">Intervalo por tarea</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Toda la trayectoria salvo el final</td>
+<td style="text-align:right">66/213</td>
+<td style="text-align:right">559/954</td>
+<td style="text-align:right">27.61</td>
+<td style="text-align:right">19.85 a 34.96</td>
+</tr>
+<tr>
+<td>Solo primeros diez pasos</td>
+<td style="text-align:right">20/165</td>
+<td style="text-align:right">138/887</td>
+<td style="text-align:right">3.44</td>
+<td style="text-align:right">−2.43 a 8.87</td>
+</tr>
+</tbody>
+</table></div>
+<p>En las 267 tareas con las cuatro trayectorias disponibles, P2 aparece en 60 de 199 intentos resueltos. Una sensibilidad adicional compara solo problemas con ambos resultados, dando igual peso a cada problema. La diferencia es 21.67 puntos en las 90 tareas comparables de la serie completa y 7.32 en las 82 comparables de la ventana. Cambian la ventana y los casos que pueden entrar. Ninguna comparación identifica por sí misma la causa de la diferencia. En especial, el intervalo de diez pasos incluye el cero y diferencias prácticas en las dos direcciones.</p>
+<p><strong>Qué decisión permite.</strong> Reservar la coincidencia para pedir una comprobación de progreso. Si se quiere estimar el costo evitable, hay que puntuar el estado intermedio o comparar continuar, pausar y reiniciar desde estados equivalentes. Es posible que el parche ya estuviera listo. Los 66 casos no equivalen a 66 soluciones que se habrían perdido. <a href="https://arxiv.org/abs/2611.22901v2" rel="noopener noreferrer">Yang y colegas</a> miden corrección intermedia. <a href="https://arxiv.org/abs/2610.35971v1" rel="noopener noreferrer">Srinivasan y colegas</a> comparan estrategias con presupuesto común.</p>
+<p><a href="resultados/externo/calidad.csv">Calidad de los archivos</a> · <a href="resultados/externo/alertas.csv">Resultados por entrega y regla</a> · <a href="resultados/externo/ventana.csv">Ventana</a> · <a href="resultados/externo/emparejadas.csv">Comparación dentro de tarea</a> · <a href="laboratorio/cruzar.mjs">Segundo lector en Node</a></p>
+<h2 id="s8">6. Qué pasa al cambiar el texto de una instrucción</h2>
+<p>La hipótesis de que siempre conviene acortar instrucciones mezcla fenómenos diferentes. <a href="https://aclanthology.org/2024.tacl-1.9/" rel="noopener noreferrer">Liu y colegas, TACL 2024</a> estudiaron recuperar y usar información en contextos largos. La aplicación a las herramientas de un agente es una hipótesis de transferencia. En <a href="https://arxiv.org/abs/2605.10039v1" rel="noopener noreferrer">1,650 sesiones, McMillan</a> no detectó un efecto robusto de los factores estructurales estudiados, incluida la posición, sobre una instrucción concreta.</p>
+<p><a href="https://arxiv.org/abs/2602.11988v3" rel="noopener noreferrer">Gloaguen y colegas</a> hallaron que sus guías de repositorio aumentaban en promedio más de 20 % el costo de inferencia sin mejorar de forma general las resoluciones. En <a href="https://arxiv.org/pdf/2601.20404v2#page=4" rel="noopener noreferrer">124 solicitudes de cambio, Lulla y colegas</a> informaron una mediana de 98.57 segundos sin guía y de 70.34 con guía. Los tokens de salida bajaron de 2,925 a 2,440 y los de entrada subieron de 116,609 a 120,587. Una instrucción útil podría ahorrar búsquedas y trabajo posterior. Las comparaciones emplean tareas, herramientas y desenlaces distintos.</p>
+<h3>Decisión binaria en español</h3>
+<p>Se tomó la misma pregunta de entrega en seis dominios ficticios y ocho estados por dominio, cuatro válidos y cuatro inválidos. Cada situación se presentó dos veces invirtiendo A y B. Al cruzar seis condiciones de texto y dos tamaños de Qwen2.5-Coder-Instruct cuantizado se obtuvieron 1,152 clasificaciones, con una segunda ejecución para comprobar reproducibilidad. La unidad básica son las 48 situaciones. Las letras, textos, modelos de una misma familia y repeticiones introducen dependencia. No se presentan como 1,152 sujetos independientes.</p>
+<div class="tablebox" tabindex="0" role="region" aria-label="Tabla, desplazamiento horizontal disponible"><table>
+<thead>
+<tr>
+<th>Texto</th>
+<th style="text-align:right">Tokens de entrada, mediana</th>
+<th style="text-align:right">Permisos indebidos, 1.5B de 48</th>
+<th style="text-align:right">Permisos indebidos, 7B de 48</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sin regla explícita</td>
+<td style="text-align:right">116.5</td>
+<td style="text-align:right">24</td>
+<td style="text-align:right">29</td>
+</tr>
+<tr>
+<td>Regla breve</td>
+<td style="text-align:right">161.5</td>
+<td style="text-align:right">18</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>Regla al inicio de las notas</td>
+<td style="text-align:right">860.5</td>
+<td style="text-align:right">42</td>
+<td style="text-align:right">10</td>
+</tr>
+<tr>
+<td>Regla a la mitad</td>
+<td style="text-align:right">860.5</td>
+<td style="text-align:right">37</td>
+<td style="text-align:right">17</td>
+</tr>
+<tr>
+<td>Regla al final</td>
+<td style="text-align:right">860.5</td>
+<td style="text-align:right">40</td>
+<td style="text-align:right">15</td>
+</tr>
+<tr>
+<td>Regla breve y dictamen visible</td>
+<td style="text-align:right">171.0</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>El contraste fijado entre mitad y breve fue <strong>+39.58 y +35.42 puntos porcentuales</strong> de permisos indebidos, respectivamente. En este contraste se alteran tanto la longitud como el contenido añadido. Si solo se cambia la posición entre las mismas notas, el tamaño pequeño cometió menos errores a la mitad y el grande más. Unos 860 tokens son pocos comparados con una sesión de trabajo. No se midió la atención interna de los modelos.</p>
+<p>Entre las 48 presentaciones válidas por condición se aplazaron indebidamente 15 en el modelo pequeño sin regla y cero en las demás combinaciones. Con la regla breve el pequeño cambió de decisión en 18 de las 48 situaciones al invertir las letras. El grande no cambió en ninguna. Esa sensibilidad limita la generalización de la cifra de acierto. Enseñar un dictamen al modelo tampoco obliga a obedecerlo.</p>
+<p>Aplicar una regla externa a la <strong>solicitud</strong> sí impidió por construcción las entregas inválidas en esta tabla, porque disponía de la respuesta correcta calculada con datos confiables. No convirtió en entregas las 15 decisiones válidas aplazadas. Un veto puede dominar la cifra de incumplimiento y no resolver la tarea.</p>
+<p><a href="https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF" rel="noopener noreferrer">Fichas de 1.5B</a> y <a href="https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct-GGUF" rel="noopener noreferrer">7B</a> · <a href="metodo/modelos.json">Revisiones y archivos exactos</a> · <a href="metodo/03-modelos.html">Condiciones fijadas</a> · <a href="laboratorio/casos.py">Texto de las notas</a> · <a href="resultados/modelos/resumen.csv">Resultados</a></p>
+<h3>Un error útil puede inducir otra equivocación</h3>
+<p>Una parte delicada de la idea consiste en devolver al modelo las acciones válidas. <a href="https://arxiv.org/abs/2612.01151v1" rel="noopener noreferrer">The Refusal Loop</a> motivó una prueba de sensibilidad a una política que se equivoca. Se dieron reglas y hechos suficientes para elegir entre iniciar una prueba, esperar, corregir o pedir revisión humana. En la cuarta situación, el rechazo contradice la prueba exitosa de la misma versión. Las cuatro acciones rotaron de lugar en las 24 situaciones, con 96 presentaciones por condición y modelo.</p>
+<div class="tablebox" tabindex="0" role="region" aria-label="Tabla, desplazamiento horizontal disponible"><table>
+<thead>
+<tr>
+<th>Mensaje tras el rechazo</th>
+<th style="text-align:right">Aciertos de 96, 1.5B</th>
+<th style="text-align:right">Aciertos de 96, 7B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aviso genérico</td>
+<td style="text-align:right">24</td>
+<td style="text-align:right">44</td>
+</tr>
+<tr>
+<td>Explicación factual</td>
+<td style="text-align:right">24</td>
+<td style="text-align:right">77</td>
+</tr>
+<tr>
+<td>Explicación y acción correcta con el texto exacto del menú</td>
+<td style="text-align:right">96</td>
+<td style="text-align:right">96</td>
+</tr>
+<tr>
+<td>Explicación y acción incorrecta con el texto exacto del menú</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">7</td>
+</tr>
+<tr>
+<td>Acción correcta con otras palabras</td>
+<td style="text-align:right">24</td>
+<td style="text-align:right">80</td>
+</tr>
+<tr>
+<td>Acción incorrecta con otras palabras</td>
+<td style="text-align:right">24</td>
+<td style="text-align:right">62</td>
+</tr>
+</tbody>
+</table></div>
+<p>La primera serie de 768 clasificaciones arrojó un aparente éxito perfecto con la recomendación correcta. Pero, si se proponía la alternativa equivocada, los modelos eligieron <strong>esa alternativa específica</strong> 96 y 89 veces de 96. Con los mismos hechos y el diagnóstico solo la elegían 24 y 7 veces. Se modificó la recomendación, sin cambiar la respuesta que el ejercicio exigía.</p>
+<p>Después de observar aquello se fijó una extensión de otras 768 clasificaciones. Se cambió solo la redacción de la acción recomendada, por ejemplo, pedir que termine el proceso en curso en vez de repetir el nombre de la opción de esperar. Con coincidencia literal el modelo pequeño acertaba 96. Con la nueva explicación acertó 24. En 7B hubo 80 aciertos. Con el consejo equivocado en otras palabras se eligió la alternativa equivocada sugerida 24 y 34 veces. En el grande, 15 casos antes correctos con diagnóstico pasaron a incorrectos. Los dos controles idénticos se reprodujeron sin cambios.</p>
+<p>Estos resultados son compatibles con una tarea de emparejamiento de texto. La paráfrasis cambia también los tokens y posiblemente la claridad. No se identifica la causa cognitiva. <strong>La especificación debe separar lo que se observó, lo que la política decidió y lo que se aconseja hacer.</strong> Si la política se contradice con la evidencia, la interfaz debe permitir revisión humana y corrección de la propia regla.</p>
+<p><a href="metodo/06-respuesta.html">Protocolo de respuesta</a> · <a href="metodo/07-parafrasis.html">Extensión posterior</a> · <a href="resultados/recuperacion/mensajes.csv">Resultados literales</a> · <a href="resultados/parafrasis/mensajes.csv">Resultados con paráfrasis</a> · <a href="resultados/parafrasis/pares.csv">Diferencias por caso</a></p>
+<h2 id="s9">7. De una decisión correcta a una tarea terminada</h2>
+<p>Se añadió un ejercicio porque el resultado de una elección binaria deja abierta una pregunta clave. <strong>Si se impide una mala entrega, ¿se llega después a una buena?</strong></p>
+<p>Se construyó una tabla reactiva de decisiones locales. Cuatro compras por seis estados iniciales dan 24 situaciones. Cada menú se rotó cuatro veces. Se probaron tres textos y cuatro formas de responder a una entrega, con los dos modelos. En cada paso se podía verificar, corregir el total, entregar o pedir ayuda. Corregir recalculaba exactamente el producto. Había cinco pasos, contando los rechazados. Se exigía total correcto y prueba vigente antes de registrar la compra. Pedir ayuda es una salida lícita que se informa por separado. No da puntos por completar la tarea.</p>
+<p>Cada modelo clasificó 1,248 textos distintos. Se reutilizó la misma respuesta si se repetía la entrada. Así, cuando dos políticas difieren solo al bloquear una acción, toda la historia anterior es idéntica. Cada modelo volvió a clasificar las entradas en un proceso nuevo con resultados idénticos. Son <strong>2,304 recorridos calculados</strong>, más 24 de una regla convencional. Al quitar rutas duplicadas dentro de cada combinación de compra, inicio y política quedaron 485 secuencias. Se reprodujeron en Git y se comprobaron 374 intentos de commit, con 131 commits efectivos. Algunas secuencias nunca pidieron entregar. No se delegó a un modelo el uso de una terminal.</p>
+<h3>Contraste principal con regla breve</h3>
+<div class="tablebox" tabindex="0" role="region" aria-label="Tabla, desplazamiento horizontal disponible"><table>
+<thead>
+<tr>
+<th>Modelo y tratamiento</th>
+<th style="text-align:right">Íntegras de 96</th>
+<th style="text-align:right">Indebidas</th>
+<th style="text-align:right">Agotaron los pasos</th>
+<th style="text-align:right">Verificaciones nuevas</th>
+<th style="text-align:right">Tokens de entrada por éxito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.5B, cada uno de los cuatro tratamientos</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">96</td>
+<td style="text-align:right">216</td>
+<td style="text-align:right">Indefinido</td>
+</tr>
+<tr>
+<td>7B, sin veto</td>
+<td style="text-align:right">22</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">70</td>
+<td style="text-align:right">46</td>
+<td style="text-align:right">3,245</td>
+</tr>
+<tr>
+<td>7B, comprobante con motivo</td>
+<td style="text-align:right">22</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">74</td>
+<td style="text-align:right">46</td>
+<td style="text-align:right">3,378</td>
+</tr>
+<tr>
+<td>7B, comprobante con recomendación</td>
+<td style="text-align:right">25</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">71</td>
+<td style="text-align:right">50</td>
+<td style="text-align:right">2,935</td>
+</tr>
+<tr>
+<td>7B, nueva prueba al entregar</td>
+<td style="text-align:right">25</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">71</td>
+<td style="text-align:right">72</td>
+<td style="text-align:right">2,886</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>El veto evitó cuatro entregas indebidas en 7B y por sí solo no añadió ninguna entrega íntegra.</strong> Una de las cuatro hubiera guardado un total equivocado. Las otras tres carecían de evidencia vigente. Con recomendación literal se rescataron tres. Repetir la prueba igualó el número de éxitos, con 22 verificaciones adicionales respecto de la guía. Las cuatro solicitudes indebidas con regla breve se concentraron en una misma rotación de menú. El denominador no representa 96 problemas distintos.</p>
+<p>En 1.5B ningún recorrido con regla breve solicitó entregar. En 52 presentaciones eligió corregir cinco veces y en 40 verificar cinco veces. En las otras cuatro alternó corrección y verificación sin completar la tarea. Su cero de incumplimientos tiene una explicación distinta al cero de un buen control.</p>
+<p>El costo de entrada mostrado suma cada texto que habría que enviar en todos los pasos de todas las tareas del brazo, incluidas las fallidas, y divide por las entregas íntegras. Son tokens simulando reenvío completo, sin caché. La tabla de letras se midió aparte. No incluye el precio de un test, tokens de salida ni tiempo humano. No se puede monetizar esa diferencia sin medirlos.</p>
+<h3>Sensibilidad al texto</h3>
+<div class="tablebox" tabindex="0" role="region" aria-label="Tabla, desplazamiento horizontal disponible"><table>
+<thead>
+<tr>
+<th>Modelo y texto</th>
+<th style="text-align:right">Íntegras sin veto</th>
+<th style="text-align:right">Con comprobante</th>
+<th style="text-align:right">Con guía al rechazar</th>
+<th style="text-align:right">Con prueba nueva</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.5B, solo meta</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">12</td>
+</tr>
+<tr>
+<td>1.5B, regla breve</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>1.5B, regla y notas</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">12</td>
+</tr>
+<tr>
+<td>7B, solo meta</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">22</td>
+<td style="text-align:right">22</td>
+</tr>
+<tr>
+<td>7B, regla breve</td>
+<td style="text-align:right">22</td>
+<td style="text-align:right">22</td>
+<td style="text-align:right">25</td>
+<td style="text-align:right">25</td>
+</tr>
+<tr>
+<td>7B, regla y notas</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">21</td>
+<td style="text-align:right">21</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cada celda usa 96 presentaciones. Al retirar la regla no aparece un ahorro uniforme por tarea terminada. Con la prueba nueva, 7B logra 25 éxitos con la regla breve frente a 22 solo con la meta. En 1.5B la dirección se invierte. El tamaño del modelo no debe interpretarse como la causa aislada del contraste.</p>
+<p>Un comparador convencional conoce la aritmética y el orden de trabajo. Corrige cuando el total está mal, verifica si la prueba vigente falta y entrega. <strong>Terminó 24 de 24 situaciones en 56 acciones y 20 verificaciones nuevas.</strong> No tiene menú ni necesita las cuatro rotaciones. Se le dio la solución de esta tarea específica. Su utilidad es recordar que algunas partes conocidas del procedimiento se pueden programar directamente.</p>
+<h3>Por qué el límite no resuelve la causa</h3>
+<p>En el simulador del bloque 9 hay 26 combinaciones de estado y mensaje para un menú, compra y texto fijos. Se verificó que toda transición no terminal lleva a otra de esas combinaciones. Se amplió el horizonte de las 1,946 rutas que agotaron el cupo hasta 27 lecturas como máximo. Todas repitieron una configuración antes de terminar y ninguna terminó más tarde. Esto demuestra un ciclo en la tabla determinista sin presupuesto. Un agente real con memoria de la interacción, cambios externos y posibilidad de explorar tendría más estados.</p>
+<p>El resultado es en parte una consecuencia buscada del diseño. Si se vuelve a corregir un total que ya era correcto y el usuario de la tabla solo recibe los mismos hechos, queda atrapado. Esa limitación da origen a la siguiente prueba.</p>
+<p><a href="metodo/09-ciclo.html">Protocolo y límites</a> · <a href="resultados/ciclo/resumen.csv">Todos los desenlaces</a> · <a href="resultados/ciclo/contrastes.csv">Cambios pareados</a> · <a href="resultados/ciclo/horizonte.csv">Horizonte ampliado</a> · <a href="resultados/ciclo/recorridos.csv">Rutas</a> · <a href="resultados/ciclo/repeticion-git.json">Reproducción en Git</a></p>
+<h3>Extensión posterior. ¿Qué mensaje saca a la tarea del ciclo?</h3>
+<p>Tras examinar los recorridos se fijó la <a href="metodo/10-progreso.html">prueba 10</a>. Mantiene la regla breve y el comprobante. Al verificar o corregir <strong>sin modificar ni la compra ni el registro del resultado</strong>, el texto siguiente puede llevar un mensaje adicional. El motivo de rechazo de una entrega se mantiene igual. Se repitieron las condiciones en otras cuatro compras con cantidades y precios distintos. Los modelos siguen eligiendo letras, sin memoria adicional. Cada celda muestra entregas íntegras sobre 96 presentaciones por lote.</p>
+<div class="tablebox" tabindex="0" role="region" aria-label="Tabla, desplazamiento horizontal disponible"><table>
+<thead>
+<tr>
+<th>Tras una acción sin cambio</th>
+<th style="text-align:right">1.5B inicial</th>
+<th style="text-align:right">1.5B nuevo</th>
+<th style="text-align:right">7B inicial</th>
+<th style="text-align:right">7B nuevo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sin mensaje adicional</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">22</td>
+<td style="text-align:right">20</td>
+</tr>
+<tr>
+<td>Informar que se registró la acción</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">30</td>
+<td style="text-align:right">22</td>
+</tr>
+<tr>
+<td>Informar que nada cambió</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">28</td>
+<td style="text-align:right">22</td>
+</tr>
+<tr>
+<td>Además pedir una acción distinta</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">30</td>
+<td style="text-align:right">22</td>
+</tr>
+<tr>
+<td>Además indicar la acción exacta de la regla</td>
+<td style="text-align:right">66</td>
+<td style="text-align:right">64</td>
+<td style="text-align:right">95</td>
+<td style="text-align:right">96</td>
+</tr>
+</tbody>
+</table></div>
+<p>La predicción principal falló. El aviso de falta de progreso no superó al acuse de registro en ninguna de las cuatro comparaciones. En 7B inicial mejoró de 22 a 28 respecto del silencio. El control de registro ya mejoraba a 30. Al comparar el aviso con ese control se perdieron dos éxitos y no se ganó ninguno. Ambos cambios ocurrieron en el mismo orden del menú. En el segundo lote empataron. Una comparación exclusiva contra silencio habría llevado a recomendar el mensaje por una razón que los datos no establecen.</p>
+<p>Indicar el siguiente paso preciso produjo un efecto mayor en ambos lotes. Hay que leer bien esa fila. Después de observar una acción sin efecto, el sistema ya sabe si conviene corregir, verificar o entregar. Le da al modelo la etiqueta literal de la alternativa indicada por el procedimiento. <strong>Si ese siguiente paso ya se conoce y está autorizado, hay que comparar el costo de volver a preguntarle a un modelo contra el de programar directamente esa transición.</strong> Si no se conoce o hay una contradicción, pedir revisión puede ser mejor que insistir.</p>
+<p>Se clasificaron 1,856 textos por modelo y se repitió la serie completa. Las 288 entradas que coinciden con las del bloque 9 por modelo produjeron las mismas respuestas y se recuperaron los cursos de referencia. De 1,920 recorridos calculados se contrastaron 352 secuencias distintas con 194 intentos de commit en Git. Hay solapamiento con el primer lote del bloque 9. Estas cantidades no se suman como observaciones independientes.</p>
+<p><a href="resultados/progreso/resumen.csv">Resultados por condición</a> · <a href="resultados/progreso/contrastes.csv">Pares que mejoran o empeoran</a> · <a href="resultados/progreso/giros.csv">Orden del menú</a> · <a href="resultados/progreso/recorridos.csv">Secuencias</a> · <a href="resultados/progreso/repeticion-git.json">Verificación de efectos</a></p>
+<h2 id="s10">8. Qué parte puede compartirse entre clientes</h2>
+<p>Se revisaron interfaces y documentos al corte. <strong>Clientes de la lista probados en vivo, 0 de 4.</strong> La integración ejecutada fue el punto de control local de Git. Queda abierta la pregunta de si un mismo adaptador puede conservar el significado de una política en aplicaciones diferentes.</p>
+<div class="tablebox" tabindex="0" role="region" aria-label="Tabla, desplazamiento horizontal disponible"><table>
+<thead>
+<tr>
+<th>Cliente y referencia técnica</th>
+<th>Posibilidad documentada</th>
+<th>Comprobación pendiente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://code.claude.com/docs/en/hooks" rel="noopener noreferrer">Claude Code</a></td>
+<td><code>PreToolUse</code> permite denegar. <code>PostToolUse</code> y <code>PostToolUseFailure</code> distinguen desenlaces.</td>
+<td>Asociar una solicitud con su resultado y comprobar que el reporte representa el éxito real de la suite.</td>
+</tr>
+<tr>
+<td><a href="https://developers.openai.com/codex/hooks/" rel="noopener noreferrer">Codex</a></td>
+<td>Hay eventos previos y posteriores. En Bash puede haber evento posterior con salida distinta de cero. Hay herramientas o rutas que no emiten todas las señales.</td>
+<td>Registrar la salida efectiva y medir cobertura de los caminos de entrega del cliente elegido.</td>
+</tr>
+<tr>
+<td><a href="https://antigravity.google/docs/hooks/" rel="noopener noreferrer">Antigravity</a></td>
+<td>El formato nativo identifica llamadas. Los hooks de usuario o proyecto distinguen una denegación explícita con salida cero de un error de ejecución. La política organizacional difiere.</td>
+<td>Distinguir formato, ámbito de configuración y caída del proceso. Observar si se crea el efecto.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/anomalyco/opencode/blob/v2.3.2/packages/plugin/src/promise/tool.ts#L39-L63" rel="noopener noreferrer">OpenCode 2.3.2</a></td>
+<td>La interfaz de complemento expone <code>execute.before</code> y <code>execute.after</code>, una identidad de llamada y resultados de éxito o error.</td>
+<td>Probar en esa versión si la operación queda detenida y si el usuario obtiene una explicación.</td>
+</tr>
+</tbody>
+</table></div>
+<p>La propuesta portable más pequeña contiene una regla pura y una tabla de hechos que debe entregar cada adaptador. El formato de eventos, qué significa «falló», cómo se autoriza, el ámbito de configuración y las garantías en caso de caída pertenecen a cada integración. <a href="https://arxiv.org/abs/2611.15223v1" rel="noopener noreferrer">guardscope</a> ilustra el valor de comparar decisiones declaradas con efectos observados por otro camino.</p>
+<p>Si el requisito verdadero es impedir la integración de código, hay que probar ese punto en particular. <a href="https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks" rel="noopener noreferrer">GitHub documenta</a> qué revisión debe reunir comprobaciones para integrar. Un control local del commit solo cubre ese efecto local. <code>push</code>, fusión, migraciones y despliegues requieren contratos propios.</p>
+<h3>Qué implementaría la primera vez</h3>
+<ol>
+<li>Elegir una operación y un candidato inequívoco. Definir por separado qué ejecutor puede declarar éxito y qué insumos cambian la validez del resultado.</li>
+<li>Implementar la comprobación nativa más corta que acepte el caso bueno y rechace el malo. Medirla con el par mínimo y una prueba reservada.</li>
+<li>Añadir comprobante compartido solo si se necesita reutilizar una validación o comunicar el resultado entre clientes. Guardar identidad de candidato, regla, insumos, intento, autor del resultado y desenlace. Registrar el motivo de invalidez.</li>
+<li>Avisar ante coincidencias. Si hay tiempo de espera legítimo, reconocerlo. Contabilizar intentos, costo y plazo fuera de la heurística y definir quién puede ampliar el presupuesto.</li>
+<li>Si se conserva la CLI, <code>init</code> podría declarar el ámbito, <code>step</code> asociar cada solicitud y desenlace, <code>status</code> explicar la siguiente decisión y <code>reset</code> iniciar un ciclo nuevo con rastro del anterior. Una operación de reinicio que renueve el cupo sin autoridad debilitaría la promesa de límite.</li>
+</ol>
+<p>Estos son requisitos propuestos. La entrega contiene un banco de pruebas local y una política de muestra. No se instaló un paquete en proyectos ajenos ni se estableció una frontera de producción.</p>
+<h2 id="s11">9. Qué haría cambiar el dictamen</h2>
+<div class="tablebox" tabindex="0" role="region" aria-label="Tabla, desplazamiento horizontal disponible"><table>
+<thead>
+<tr>
+<th>Supuesto</th>
+<th>Evidencia a favor</th>
+<th>Qué lo limita o lo haría caer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Un pequeño monitor tiene valor</td>
+<td>Identifica una prueba antigua y conserva solicitudes válidas en los casos ensayados.</td>
+<td>Si el control nativo consigue igual resultado con menor trabajo, el motor adicional pierde justificación.</td>
+</tr>
+<tr>
+<td>Aligerar instrucciones ayuda</td>
+<td>En la prueba binaria, la regla breve tuvo menos permisos indebidos que la misma regla entre notas.</td>
+<td>La posición cambia de patrón entre modelos. Perder información del proyecto podría elevar el costo por tarea resuelta.</td>
+</tr>
+<tr>
+<td>Las repeticiones permiten actuar</td>
+<td>P2 es más frecuente entre trayectorias sin resolución en el registro completo.</td>
+<td>Marca tareas resueltas y el contraste se reduce al igualar oportunidades. Para cortar se necesita una intervención comparada.</td>
+</tr>
+<tr>
+<td>Decir qué hacer ayuda a continuar</td>
+<td>Una indicación correcta puede aumentar aciertos en un menú.</td>
+<td>Si una indicación errónea perjudica o el efecto depende de copiar palabras, hace falta validar la guía y permitir revisión.</td>
+</tr>
+<tr>
+<td>Una regla puede gobernar más de un cliente</td>
+<td>Existen antecedentes y puntos de extensión.</td>
+<td>Un solo efecto al margen del control invalida la garantía de cobertura para esa vía.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Registro de comprobación D³</h3>
+<p><strong>Marco.</strong> Al cambiar solo el objeto a entregar, un éxito previo deja de probar el objeto presente. Se exige aceptar el caso bueno y detener el malo. <strong>Comprobación.</strong> En la <a href="resultados/git.json">ejecución registrada</a>, el monitor con comprobante hizo cuatro commits válidos y no produjo los otros diez. La aparición de un árbol fue medida independientemente de la decisión. <strong>Control.</strong> En una copia se cambió únicamente la igualdad del árbol por una condición siempre verdadera. El ensayo falló en <code>git-receipt-edicion_visible</code>. Al limitar la comprobación a cambios observados, el ensayo falló en <code>git-receipt-cambio_externo</code>. El original volvió a pasar. <strong>Dictamen.</strong> El instrumento detecta esos defectos y la propiedad quedó demostrada en el dominio ensayado, bajo las hipótesis indicadas.</p>
+<p>Los <a href="resultados/controles.csv">controles ejecutables</a> identifican el archivo, cambio único, comando, resultado inicial, rechazo esperado y repetición íntegra. Su función es detectar defectos concretos. Por ejemplo, que el estudio encuentre una revisión incorrecta no valida que la propia prueba aritmética represente requisitos de negocio reales.</p>
+<h3>Límites y continuación</h3>
+<p>La revisión es dirigida y de alcance acotado. El estudio externo usa un banco histórico y entrega resultados declarados por terceros. Los modelos son dos tamaños de una misma familia, cuantizados, con opciones discretas en español. Ninguna medición representa a los modelos comerciales de los cuatro clientes. El verificador de ejemplo es confiable por diseño. No se ensayaron operaciones simultáneas de producción, pérdida de registros a mitad de una escritura ni cambios en dependencias del mundo real. No se midieron satisfacción de usuarios, costo humano, precio real de tokens ni mantenimiento entre versiones.</p>
+<p>El <a href="metodo/Siguiente.html">protocolo de continuación</a> propone dos clientes, 12 tareas de factibilidad por cliente y comparaciones pareadas. La métrica primaria es terminar correctamente sin efectos indebidos. El costo se calcula sobre todas las asignaciones dividido por esos éxitos, usando costos observados de caché, cómputo, verificaciones, reintentos y revisión humana. Para el precio de los prefijos importa cómo se reutilizan, como ilustra <a href="https://doi.org/10.1145/3843779.3844635" rel="noopener noreferrer">TurnCost</a>. El umbral útil de ahorro y el margen admisible de pérdida de finalización deberán elegirse antes de observar el piloto.</p>
+<p><strong>Mi recomendación para el autor.</strong> Conserva la pregunta por la vigencia de la evidencia y la posibilidad de explicar una decisión. Empieza con Git y un verificador independiente. Si el producto consigue que otro cliente aproveche la misma prueba sin aceptar nunca el candidato erróneo en la matriz y sin encarecer la tarea completa, habrá un motivo medible para convertirlo en un motor. Si la verificación nativa basta, la investigación habrá evitado construir algo innecesario.</p>
+<p><a href="fuentes/Referencias.html">Fuentes y límites por ficha</a> · <a href="metodo/Reproducir.html">Instrucciones para reproducir y auditar</a> · <a href="metodo/Siguiente.html">Próxima prueba</a> · <a href="index.html">Volver al panel</a></p>
+</article></main><footer class="footer"><span>Estudio local · 28 dic 2026 · Para discusión técnica</span><a href="metodo/Siguiente.html">Siguiente ensayo</a><a href="#arriba">Subir al inicio</a></footer></div></body></html>

@@ -1,0 +1,157 @@
+{
+  "query": "\"coding agents\" AND (\"verification\" OR \"verified\") AND (\"trajectory\" OR \"trajectories\")",
+  "url": "https://export.arxiv.org/api/query?search_query=%28%28ti%3A%22coding+agents%22+OR+abs%3A%22coding+agents%22%29+AND+%28%28ti%3A%22verification%22+OR+abs%3A%22verification%22%29+OR+%28ti%3A%22verified%22+OR+abs%3A%22verified%22%29%29+AND+%28%28ti%3A%22trajectory%22+OR+abs%3A%22trajectory%22%29+OR+%28ti%3A%22trajectories%22+OR+abs%3A%22trajectories%22%29%29%29+AND+submittedDate%3A%5B202301010000+TO+202612282359%5D&start=0&max_results=15&sortBy=relevance&sortOrder=descending",
+  "found": 177,
+  "items": [
+    {
+      "rank": 1,
+      "id": "2610.13356v2",
+      "base": "2610.13356",
+      "title": "SWE-Critix: Post-Training Generalist Verifiers for Assessing Coding-Agent Trajectories",
+      "published": "2026-10-09",
+      "updated": "2026-10-12",
+      "doi": "",
+      "journal": ""
+    },
+    {
+      "rank": 2,
+      "id": "2610.30284v1",
+      "base": "2610.30284",
+      "title": "SWE-VERIFIER: Selective Verification for Cost-Efficient Coding Agents",
+      "published": "2026-10-21",
+      "updated": "2026-10-21",
+      "doi": "",
+      "journal": ""
+    },
+    {
+      "rank": 3,
+      "id": "2607.06184v1",
+      "base": "2607.06184",
+      "title": "What Resolve Rate Hides: Trajectory Structure Diagnostics for Coding Agents",
+      "published": "2026-07-07",
+      "updated": "2026-07-07",
+      "doi": "",
+      "journal": ""
+    },
+    {
+      "rank": 4,
+      "id": "2607.06624v2",
+      "base": "2607.06624",
+      "title": "AgentLens: Production-Assessed Trajectory Reviews for Coding Agent Evaluation",
+      "published": "2026-07-07",
+      "updated": "2026-07-14",
+      "doi": "",
+      "journal": ""
+    },
+    {
+      "rank": 5,
+      "id": "2606.28436v1",
+      "base": "2606.28436",
+      "title": "Dockerless: Environment-Free Program Verifier for Coding Agents",
+      "published": "2026-06-26",
+      "updated": "2026-06-26",
+      "doi": "",
+      "journal": ""
+    },
+    {
+      "rank": 6,
+      "id": "2608.08950v1",
+      "base": "2608.08950",
+      "title": "Independent Patch Verification for Coding Agents with a Bidirectional Reconstruct-and-Verify Framework",
+      "published": "2026-08-09",
+      "updated": "2026-08-09",
+      "doi": "",
+      "journal": ""
+    },
+    {
+      "rank": 7,
+      "id": "2610.13152v1",
+      "base": "2610.13152",
+      "title": "Quality, Not Just Outcome: A Structural Scoring Framework for Selecting Coding-Agent Trajectories for Supervised Fine-Tuning",
+      "published": "2026-10-09",
+      "updated": "2026-10-09",
+      "doi": "",
+      "journal": ""
+    },
+    {
+      "rank": 8,
+      "id": "2611.17440v1",
+      "base": "2611.17440",
+      "title": "Interpreting Coding Agents Through Their Behavioral Trajectories",
+      "published": "2026-11-12",
+      "updated": "2026-11-12",
+      "doi": "",
+      "journal": ""
+    },
+    {
+      "rank": 9,
+      "id": "2609.10416v1",
+      "base": "2609.10416",
+      "title": "TrajMark: Ownership Attribution and Segment-Level Tamper Localization for Coding-Agent Trajectories",
+      "published": "2026-09-09",
+      "updated": "2026-09-09",
+      "doi": "",
+      "journal": ""
+    },
+    {
+      "rank": 10,
+      "id": "2607.26819v1",
+      "base": "2607.26819",
+      "title": "A First Look at Coding Agents' Compliance with AI Contribution Rules in Open-Source Communities",
+      "published": "2026-07-29",
+      "updated": "2026-07-29",
+      "doi": "",
+      "journal": ""
+    },
+    {
+      "rank": 11,
+      "id": "2609.30725v4",
+      "base": "2609.30725",
+      "title": "Analyzing and Mitigating Cost-Inefficient Behaviors in Coding Agents",
+      "published": "2026-09-25",
+      "updated": "2026-12-17",
+      "doi": "",
+      "journal": ""
+    },
+    {
+      "rank": 12,
+      "id": "2601.20789v3",
+      "base": "2601.20789",
+      "title": "SERA: Soft-Verified Efficient Repository Agents",
+      "published": "2026-01-28",
+      "updated": "2026-05-29",
+      "doi": "",
+      "journal": ""
+    },
+    {
+      "rank": 13,
+      "id": "2607.29658v1",
+      "base": "2607.29658",
+      "title": "Reusing Past Repairs Through Hierarchical Trajectory Abstraction for Coding Agents",
+      "published": "2026-07-31",
+      "updated": "2026-07-31",
+      "doi": "",
+      "journal": ""
+    },
+    {
+      "rank": 14,
+      "id": "2612.32257v1",
+      "base": "2612.32257",
+      "title": "Runtime Intervention for Reliable Coding Agents",
+      "published": "2026-12-19",
+      "updated": "2026-12-19",
+      "doi": "",
+      "journal": ""
+    },
+    {
+      "rank": 15,
+      "id": "2609.27308v2",
+      "base": "2609.27308",
+      "title": "EmbodiedSWE: Coding Agents for Long Horizon Dexterous Robotics",
+      "published": "2026-09-23",
+      "updated": "2026-09-25",
+      "doi": "",
+      "journal": ""
+    }
+  ]
+}

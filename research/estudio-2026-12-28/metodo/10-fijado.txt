@@ -1,0 +1,4 @@
+2026-12-28T21:42:17Z
+cdf3f349c52c0b23559cbe42c8fa084dd51e25dbf3e2a8b0331892b3dbc74127  metodo/10-progreso.md
+bd1a5310211bdd94c4432c8e905020c5275e2ffc9f36ff25c69e4accbceb34b9  laboratorio/progreso.py
+6a49210ecd671dd4a45325acde66aef6f4897cff667041b8b4b7ca77741229ac  metodo/progreso.tsv

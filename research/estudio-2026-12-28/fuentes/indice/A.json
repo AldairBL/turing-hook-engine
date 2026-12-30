@@ -1,0 +1,157 @@
+{
+  "query": "\"LLM agents\" AND (\"runtime enforcement\" OR \"temporal constraints\" OR \"finite-state\")",
+  "url": "https://export.arxiv.org/api/query?search_query=%28%28ti%3A%22LLM+agents%22+OR+abs%3A%22LLM+agents%22%29+AND+%28%28ti%3A%22runtime+enforcement%22+OR+abs%3A%22runtime+enforcement%22%29+OR+%28ti%3A%22temporal+constraints%22+OR+abs%3A%22temporal+constraints%22%29+OR+%28ti%3A%22finite-state%22+OR+abs%3A%22finite-state%22%29%29%29+AND+submittedDate%3A%5B202301010000+TO+202612282359%5D&start=0&max_results=15&sortBy=relevance&sortOrder=descending",
+  "found": 36,
+  "items": [
+    {
+      "rank": 1,
+      "id": "2611.17880v1",
+      "base": "2611.17880",
+      "title": "Soteria: Formally Verified Planning with Runtime Enforcement for Safe LLM Agents",
+      "published": "2026-11-13",
+      "updated": "2026-11-13",
+      "doi": "",
+      "journal": ""
+    },
+    {
+      "rank": 2,
+      "id": "2606.26524v1",
+      "base": "2606.26524",
+      "title": "VIGIL: Runtime Enforcement of Behavioral Specifications in AI Agent Skills",
+      "published": "2026-06-25",
+      "updated": "2026-06-25",
+      "doi": "",
+      "journal": ""
+    },
+    {
+      "rank": 3,
+      "id": "2512.23738v1",
+      "base": "2512.23738",
+      "title": "Enforcing Temporal Constraints for LLM Agents",
+      "published": "2025-12-25",
+      "updated": "2025-12-25",
+      "doi": "",
+      "journal": ""
+    },
+    {
+      "rank": 4,
+      "id": "2503.18666v3",
+      "base": "2503.18666",
+      "title": "AgentSpec: Customizable Runtime Enforcement for Safe and Reliable LLM Agents",
+      "published": "2025-03-24",
+      "updated": "2025-07-31",
+      "doi": "10.1145/3744916.3764546",
+      "journal": "Proc. ICSE'26, pages 2938-2950. ACM, 2026"
+    },
+    {
+      "rank": 5,
+      "id": "2603.19328v1",
+      "base": "2603.19328",
+      "title": "The Verifier Tax: Horizon Dependent Safety Success Tradeoffs in Tool Using LLM Agents",
+      "published": "2026-03-18",
+      "updated": "2026-03-18",
+      "doi": "",
+      "journal": ""
+    },
+    {
+      "rank": 6,
+      "id": "2610.04611v1",
+      "base": "2610.04611",
+      "title": "Practical Runtime Enforcement of First-Order Temporal Requirements",
+      "published": "2026-10-03",
+      "updated": "2026-10-03",
+      "doi": "",
+      "journal": ""
+    },
+    {
+      "rank": 7,
+      "id": "2604.04035v1",
+      "base": "2604.04035",
+      "title": "Causality Laundering: Denial-Feedback Leakage in Tool-Calling LLM Agents",
+      "published": "2026-04-05",
+      "updated": "2026-04-05",
+      "doi": "",
+      "journal": ""
+    },
+    {
+      "rank": 8,
+      "id": "2611.30383v1",
+      "base": "2611.30383",
+      "title": "Bounded Autonomy: A Trust-Anchored Defense Against Resource-Exhaustion Attacks on Tool-Augmented LLM Agents",
+      "published": "2026-11-23",
+      "updated": "2026-11-23",
+      "doi": "",
+      "journal": ""
+    },
+    {
+      "rank": 9,
+      "id": "2607.01213v1",
+      "base": "2607.01213",
+      "title": "RepoRescue: An Empirical Study of LLM Agents on Whole-Repository Compatibility Rescue",
+      "published": "2026-07-01",
+      "updated": "2026-07-01",
+      "doi": "",
+      "journal": ""
+    },
+    {
+      "rank": 10,
+      "id": "2609.24446v2",
+      "base": "2609.24446",
+      "title": "ActGov: Governing LLM Agent Actions via Policy-Constrained Validation",
+      "published": "2026-09-21",
+      "updated": "2026-09-22",
+      "doi": "",
+      "journal": ""
+    },
+    {
+      "rank": 11,
+      "id": "2612.01151v1",
+      "base": "2612.01151",
+      "title": "The Refusal Loop: When Enforcement Undermines Authorization in LLM Agent",
+      "published": "2026-12-01",
+      "updated": "2026-12-01",
+      "doi": "",
+      "journal": ""
+    },
+    {
+      "rank": 12,
+      "id": "2503.07044v2",
+      "base": "2503.07044",
+      "title": "DatawiseAgent: A Notebook-Centric LLM Agent Framework for Adaptive and Robust Data Science Automation",
+      "published": "2025-03-10",
+      "updated": "2025-10-03",
+      "doi": "",
+      "journal": ""
+    },
+    {
+      "rank": 13,
+      "id": "2605.06455v2",
+      "base": "2605.06455",
+      "title": "PrefixGuard: Online Failure Warning and Trace-Grounded Diagnosis for LLM Agents",
+      "published": "2026-05-07",
+      "updated": "2026-09-27",
+      "doi": "",
+      "journal": ""
+    },
+    {
+      "rank": 14,
+      "id": "2610.35349v2",
+      "base": "2610.35349",
+      "title": "MarkovSim: an LLM Agent Harness with Bounded Context for Long-Horizon Computational Simulation",
+      "published": "2026-10-26",
+      "updated": "2026-12-16",
+      "doi": "",
+      "journal": ""
+    },
+    {
+      "rank": 15,
+      "id": "2611.10884v1",
+      "base": "2611.10884",
+      "title": "Keeping LLM Agents on Procedure: Executable Finite-State Control for Long-Horizon Instruction Fidelity",
+      "published": "2026-11-07",
+      "updated": "2026-11-07",
+      "doi": "",
+      "journal": ""
+    }
+  ]
+}

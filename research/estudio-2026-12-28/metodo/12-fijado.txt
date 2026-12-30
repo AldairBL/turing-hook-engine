@@ -1,0 +1,4 @@
+2026-12-28T22:33:13Z
+8f1e16b7ca0829eda6853b1c2b1e313d4255f24ee79e62564de1b288201cfd79  metodo/12-contrato.md
+00709c7a7f7689f669ab2000ef8e840e6ffdc81b75197cbf03efb224ef3d215f  fuentes/contrato-5-tupla.md
+08d027ea0db7eda02b688595d2047cd00175eff694bcf9bc8847e87796fd3204  contrato/src/core/types.ts

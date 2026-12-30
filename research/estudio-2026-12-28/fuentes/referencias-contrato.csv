@@ -1,0 +1,4 @@
+﻿clave,referencia,original,localizador,consulta_utc,sha256
+K1,"Baeten, Luttik y van Tilburg. Reactive Turing Machines. Information and Computation 231 (2013), 143-166. https://doi.org/10.1016/j.ic.2013.08.010",https://arxiv.org/pdf/1104.1738v5,"Definición 2.1, p. 3",2026-12-28T22:50:51+00:00,7b2a52c165fb4a0036cae7ce5a2993be462b8074ac925d1fc48692590593c2e7
+K2,W3C. State Chart XML (SCXML). State Machine Notation for Control Abstraction. W3C Recommendation (2015),https://www.w3.org/TR/scxml/,Conversión de coincidencias y resolución de conflictos entre transiciones,2026-12-28T22:50:51+00:00,25da59a4a475e9751ad855b639c933b2d465911bb7eed7d33ffd600196e2a209
+K3,TypeScript. Handbook. Narrowing,https://www.typescriptlang.org/docs/handbook/2/narrowing.html,Discriminated unions y exhaustiveness checking,2026-12-28T22:50:52+00:00,7ca77cec2992e7795f8987cbecb5dd53cc7b8e119a2cc05bfa2de1c485d733de

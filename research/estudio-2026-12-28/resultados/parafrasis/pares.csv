@@ -1,0 +1,7 @@
+﻿modelo,respecto_diagnostico,n,mejora,empeora,adopta_error_nuevo,abandona_error
+1.5B,aviso,96,0,0,0,0
+1.5B,sugerencia,96,0,0,0,0
+1.5B,error,96,0,0,0,0
+7B,aviso,96,0,33,11,2
+7B,sugerencia,96,3,0,0,1
+7B,error,96,0,15,27,0

@@ -1,0 +1,5 @@
+2026-12-28T21:09:43Z
+b082127f199da6fddf7896ae8173881ddb9d767bd19c565483b363a7cbb91017  metodo/06-respuesta.md
+b73def7d359d291bebd279675ffecb1bb384f32c3edce87379ef67d03a66f4bb  laboratorio/respuesta.py
+87229157575c950dc984aeb07ae8dcc69903d496c65c960ce6f50754e380165b  laboratorio/inferencia.py
+59d6bce3ac8252f0c3ead8b30ff8f83298543b1c362b5594cbaa7c562762fa0c  metodo/respuestas.tsv

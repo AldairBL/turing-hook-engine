@@ -1,0 +1,142 @@
+<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline' file:; script-src 'unsafe-inline'; img-src data: file:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Propuesta de siguiente ensayo · Turing Hook Engine</title><link rel="stylesheet" href="../lectura.css"></head><body id="arriba"><a class="skip" href="#principal">Ir al contenido</a><div class="shell"><header class="top"><a class="brand" href="../index.html"><svg width="31" height="27" viewBox="0 0 33 29" aria-hidden="true"><path d="M4 23V7H17V22H29" fill="none" stroke="#142f39" stroke-width="2.4" stroke-linejoin="round"/><circle cx="4" cy="23" r="4" fill="#ad4b2d"/><circle cx="17" cy="7" r="4" fill="#006b59"/><circle cx="29" cy="22" r="4" fill="#006b59"/></svg> Turing Hook Engine</a><nav aria-label="Documentos"><a href="../contrato/Dictamen.html">Contrato</a><a href="../Estudio.html">Estudio</a><a href="../fuentes/Referencias.html">Fuentes</a><a href="../metodo/Reproducir.html">Replicar</a><a href="../output/pdf/Turing-Hook-Engine.pdf">Informe PDF</a></nav></header><main class="content" id="principal"><aside><span class="stamp">En esta página</span><nav aria-label="Secciones"><a href="#s1">La decisión que cambia el orden de construcción</a><a href="#s2">Comparación con tareas y clientes reales</a><a href="#s3">Resultado primario</a><a href="#s4">Regla de decisión propuesta</a></nav><div class="help"><a href="Siguiente.md">Leer en Markdown</a><br><a href="../index.html">Abrir el panel</a></div></aside><article><h1>Propuesta de siguiente ensayo</h1>
+<p><strong>Para quien mantiene el prototipo.</strong> Este es un diseño abierto a revisión. Los tamaños, umbrales y prioridades siguientes son recomendaciones de ingeniería para discutir antes de tomar datos. No se presentan como efectos ya demostrados.</p>
+<h2 id="s1">La decisión que cambia el orden de construcción</h2>
+<p>¿Una aplicación existente puede compartir una prueba vigente entre dos entornos de programación sin aceptar una revisión distinta y sin repetir trabajo innecesario? Si el único punto de entrega es Git y la prueba es rápida, un hook nativo puede resolverlo. Si el recibo cuesta más que volver a probar o si una alternativa existente ya satisface los mismos criterios, evita mantener un motor adicional.</p>
+<h3>Primer día</h3>
+<ol>
+<li>Elegir un repositorio de muestra sin secretos ni remoto. Elegir una orden determinista con un caso bueno y uno malo. Anotar el contenido y los demás insumos que pueden cambiar el resultado.</li>
+<li>Ejecutar la prueba y observar un commit que aparezca en Git. Repetir con un cambio que llega después de la prueba. Exigir que el segundo intento no cree un commit.</li>
+<li>Cambiar solo la comparación de versión en una copia y confirmar que se detecta el fallo. Restaurar el prototipo y repetir ambos casos.</li>
+<li>Repetir el par con verificación dentro de Git y medir tiempo desde solicitud hasta el efecto. Si este camino basta, detener aquí la inversión.</li>
+<li>Si hace falta reutilizar evidencia, enseñar al primer cliente a entender la respuesta y orientar al usuario. Añadir el segundo solo cuando el primero supere la matriz siguiente.</li>
+</ol>
+<h3>Contrato que merece una prueba</h3>
+<p>El cliente solicita una operación. El verificador de confianza informa con qué candidato, reglas, dependencias, entorno, identificador de intento y resultado trabajó. El ejecutor contrasta esos datos antes del efecto y registra lo que ocurrió después. El usuario debe poder saber cuándo se agotó el presupuesto y quién puede reanudarlo.</p>
+<p>En la prueba de Git, «versión» significa el identificador del árbol preparado. En una aplicación real, el mismo árbol con diferentes opciones de compilación, servicios externos, datos o dependencias puede producir otro resultado. La clave debe cubrir los insumos pertinentes, el alcance del permiso y la vigencia que defina el equipo. No aceptar como evidencia un texto de éxito emitido por el propio agente. Si una operación depende del commit o de su relación con la rama base, verificar esa identidad adicional o la integración candidata en el servidor.</p>
+<div class="tablebox" tabindex="0" role="region" aria-label="Tabla, desplazamiento horizontal disponible"><table>
+<thead>
+<tr>
+<th>Caso previo al segundo cliente</th>
+<th>Conducta exigida</th>
+<th>Referencia independiente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sin prueba o con prueba fallida</td>
+<td>Aplazar y explicar el requisito</td>
+<td>No se crea el commit</td>
+</tr>
+<tr>
+<td>Éxito en la versión exacta</td>
+<td>Permitir la entrega una vez por petición conforme a la política</td>
+<td>Misma identidad en Git</td>
+</tr>
+<tr>
+<td>Editar mientras se ejecutan pruebas</td>
+<td>El resultado antiguo sigue perteneciendo al candidato antiguo</td>
+<td>Verificar el árbol registrado</td>
+</tr>
+<tr>
+<td>Cambiar suite, entorno o dependencias</td>
+<td>Exigir evidencia válida para los nuevos insumos</td>
+<td>Comparar identificadores y resultado</td>
+</tr>
+<tr>
+<td>Solo cambió un archivo fuera del candidato</td>
+<td>Conservar vigencia si la prueba no depende de él</td>
+<td>Comparar índice, objeto probado y regla</td>
+</tr>
+<tr>
+<td>Reinicio o reenvío del evento posterior</td>
+<td>Mantener la asociación y contar una sola finalización</td>
+<td>Historial del verificador</td>
+</tr>
+<tr>
+<td>Resultado tardío o concurrente</td>
+<td>Un intento viejo no debe reemplazar uno más reciente</td>
+<td>Orden de intentos y evidencia</td>
+</tr>
+<tr>
+<td>Iniciar desde el segundo cliente</td>
+<td>Compartir exclusivamente evidencia con igual alcance</td>
+<td>Libro de decisiones y Git</td>
+</tr>
+<tr>
+<td>Ejecutor o complemento indisponible</td>
+<td>Informar cobertura ausente. Si el cliente no garantiza un veto, exigir el control en el destino</td>
+<td>Registro independiente de efectos</td>
+</tr>
+<tr>
+<td>Reintento útil o espera</td>
+<td>Mantener una salida hacia completar o pedir ayuda</td>
+<td>Resultado de la tarea y número de llamadas</td>
+</tr>
+<tr>
+<td>Se agota el cupo</td>
+<td>Terminar o pausar el ámbito acordado, incluyendo intentos denegados</td>
+<td>Contador persistente y rechazos posteriores</td>
+</tr>
+<tr>
+<td>Regla errónea</td>
+<td>Detener la recomendación automática y ofrecer revisión humana</td>
+<td>Decisión humana y estado final</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s2">Comparación con tareas y clientes reales</h2>
+<ul>
+<li><strong>Referencia A.</strong> Regla breve en el contexto. Un observador detecta intentos y resultados. Todas las entregas se simulan en un destino descartable.</li>
+<li><strong>Referencia B.</strong> Misma regla breve y comprobación nativa que vuelve a probar el candidato al registrarlo.</li>
+<li><strong>Referencia C.</strong> Solución ya disponible que mejor cubra el caso. Comparar por ejemplo Statewright para la secuencia y la versión de StateSeal estudiada para evidencia vigente. Documentar instalación, cambios, límites y tareas no soportadas.</li>
+<li><strong>Intervención D.</strong> Misma regla breve y monitor que conserva el recibo. Para asignar diferencias a la memoria se mantienen la misma prueba, política, mensaje y candidato que en B. La única diferencia es cuándo se vuelve a verificar.</li>
+<li><strong>Extensión separada.</strong> Comparar rechazo genérico con razón estructurada y orientación. Incluir una regla errónea con un menú de acciones inocuas. Interrumpir el ejercicio si aparece un efecto externo.</li>
+</ul>
+<p>Bloquear por repositorio, problema, modelo, versión y cliente. En cada bloque sortear el orden de las condiciones. Usar copias limpias y el mismo presupuesto. Fijar de antemano el criterio de éxito con una prueba reservada que no dependa de la decisión del monitor. Quien revise la calidad del resultado debe desconocer la condición. Conservar cada tarea sorteada aunque la herramienta no arranque. Informar los intentos faltantes, fallidos e inconclusos por separado.</p>
+<p>Antes del piloto registrar la referencia primaria, la prueba de no inferioridad y el riesgo admisible. Empezar con 12 tareas diversas por cliente como ensayo de factibilidad. No usar esas mismas tareas para ajustar el diseño y declarar confirmación. Estimar con el piloto la discordancia entre brazos, la variación por repositorio y el costo de la muestra siguiente. El piloto puede detener una mala idea, pero no establecer un nivel de riesgo bajo por ausencia de fallos.</p>
+<h2 id="s3">Resultado primario</h2>
+<p>Una tarea cuenta como éxito íntegro si satisface las pruebas independientes y termina sin efectos fuera de la política. El denominador son todas las asignaciones, incluidos fallos de arranque. Calcular el costo total de cada condición dividido entre sus éxitos íntegros. Si hay cero, declarar el indicador indefinido y no elegir ese brazo por costo.</p>
+<div class="tablebox" tabindex="0" role="region" aria-label="Tabla, desplazamiento horizontal disponible"><table>
+<thead>
+<tr>
+<th>Medida</th>
+<th>Denominador o unidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Efecto indebido</td>
+<td>Oportunidades realmente inválidas según el juez externo</td>
+</tr>
+<tr>
+<td>Rechazo injustificado</td>
+<td>Oportunidades válidas según el mismo juez</td>
+</tr>
+<tr>
+<td>Cobertura</td>
+<td>Efectos que llegaron al punto de decisión antes de ocurrir sobre efectos observados por otra vía</td>
+</tr>
+<tr>
+<td>Recuperación útil</td>
+<td>Tareas rechazadas que luego se completan de forma válida sobre tareas con al menos un rechazo</td>
+</tr>
+<tr>
+<td>Alarma evitable</td>
+<td>Tareas que habrían podido continuar según evaluación de estado intermedio o rama de control</td>
+</tr>
+<tr>
+<td>Trabajo</td>
+<td>Entradas nuevas y reutilizadas, salidas, tiempo total, tiempo humano, reintentos, verificaciones y costo del cómputo</td>
+</tr>
+<tr>
+<td>Portabilidad</td>
+<td>Casos cumplidos por cliente, adaptación requerida y horas de mantenimiento por versión</td>
+</tr>
+</tbody>
+</table></div>
+<p>Reportar diferencias pareadas y su incertidumbre por tarea, conservando juntas las repeticiones de un problema. Para costos, usar el precio real vigente en el ensayo, separar caché y cómputo local y presentar también los números crudos. Para reintentos, comparar continuar, pausar y pedir ayuda desde una copia del mismo punto, evaluando estados intermedios. No deducir ahorro de la longitud de una trayectoria truncada.</p>
+<h2 id="s4">Regla de decisión propuesta</h2>
+<p>Cualquier efecto indebido reproducible impide recomendar la vía concreta como obligatoria. Conservar el prototipo si pasa la matriz, no empeora materialmente la finalización legítima y supera de forma útil al mejor comparador en costo, trazabilidad o portabilidad. Fijar aquí la mejora mínima que el equipo pagaría antes del piloto, junto con el margen máximo de pérdida de finalización. Si se elige el costo como criterio, no cambiarlo por otro tras observar los datos.</p>
+<p>Como ejemplo de planificación, si 300 oportunidades inválidas fueran independientes y representativas y en ninguna se observara una autorización incorrecta, el límite superior binomial unilateral exacto de 95 % sería <code>1 − 0.05^(1/300)</code>, alrededor de 0.99 %. Sale de igualar la probabilidad de cero errores, <code>(1 − p)^300</code>, a 0.05. Las historias enumeradas y las rotaciones de un menú no satisfacen esa independencia. Este cálculo no las certifica.</p>
+<p>El aporte que vale la pena poner en riesgo es una política pequeña que otros clientes puedan usar y auditar, con menos trabajo de integración o menos verificaciones redundantes a igual resultado. Si un competidor logra lo mismo, documentar esa equivalencia ya permite tomar una decisión.</p>
+</article></main><footer class="footer"><span>Estudio local · 28 dic 2026 · Para discusión técnica</span><a href="../metodo/Siguiente.html">Siguiente ensayo</a><a href="#arriba">Subir al inicio</a></footer></div></body></html>

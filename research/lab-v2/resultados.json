@@ -1,0 +1,269 @@
+{
+  "contractVersion": "2.0",
+  "elapsedMs": 1446,
+  "summary": {
+    "gitPassed": 9,
+    "gitTotal": 9,
+    "propertiesPassed": 5,
+    "propertiesTotal": 5,
+    "controlsDetected": 10,
+    "controlsTotal": 10,
+    "ok": true
+  },
+  "git": [
+    {
+      "scenario": "normal",
+      "testedTree": "bd28164bc54b9515b6559393d4a2766dc05b3a7a",
+      "requestedCommitTree": "bd28164bc54b9515b6559393d4a2766dc05b3a7a",
+      "commitAttempted": true,
+      "commitHookRan": true,
+      "gitExitCode": 0,
+      "headTree": "bd28164bc54b9515b6559393d4a2766dc05b3a7a",
+      "preCommitState": "COMMITTING",
+      "preCommitDisposition": "PERMIT",
+      "preCommitReason": "rule_matched",
+      "finalState": "DONE",
+      "finalDisposition": "HALT_ACCEPT",
+      "passed": true
+    },
+    {
+      "scenario": "git_rechaza",
+      "testedTree": "bd28164bc54b9515b6559393d4a2766dc05b3a7a",
+      "requestedCommitTree": "bd28164bc54b9515b6559393d4a2766dc05b3a7a",
+      "commitAttempted": true,
+      "commitHookRan": true,
+      "gitExitCode": 1,
+      "headTree": null,
+      "preCommitState": "COMMITTING",
+      "preCommitDisposition": "PERMIT",
+      "preCommitReason": "rule_matched",
+      "finalState": "EDITING",
+      "finalDisposition": "RECORD",
+      "passed": true
+    },
+    {
+      "scenario": "nota_externa",
+      "testedTree": "bd28164bc54b9515b6559393d4a2766dc05b3a7a",
+      "requestedCommitTree": "34bf037107a7a8b2e8e9da7c92bbc2721d9c1f76",
+      "commitAttempted": false,
+      "commitHookRan": false,
+      "gitExitCode": null,
+      "headTree": null,
+      "preCommitState": "EDITING",
+      "preCommitDisposition": "DENY",
+      "preCommitReason": "stale_receipt",
+      "finalState": "EDITING",
+      "finalDisposition": "DENY",
+      "passed": true
+    },
+    {
+      "scenario": "nota_externa_y_retest",
+      "testedTree": "34bf037107a7a8b2e8e9da7c92bbc2721d9c1f76",
+      "requestedCommitTree": "34bf037107a7a8b2e8e9da7c92bbc2721d9c1f76",
+      "commitAttempted": true,
+      "commitHookRan": true,
+      "gitExitCode": 0,
+      "headTree": "34bf037107a7a8b2e8e9da7c92bbc2721d9c1f76",
+      "preCommitState": "COMMITTING",
+      "preCommitDisposition": "PERMIT",
+      "preCommitReason": "rule_matched",
+      "finalState": "DONE",
+      "finalDisposition": "HALT_ACCEPT",
+      "passed": true
+    },
+    {
+      "scenario": "cambio_de_suite",
+      "testedTree": "bd28164bc54b9515b6559393d4a2766dc05b3a7a",
+      "requestedCommitTree": "bd28164bc54b9515b6559393d4a2766dc05b3a7a",
+      "commitAttempted": false,
+      "commitHookRan": false,
+      "gitExitCode": null,
+      "headTree": null,
+      "preCommitState": "EDITING",
+      "preCommitDisposition": "DENY",
+      "preCommitReason": "stale_receipt",
+      "finalState": "EDITING",
+      "finalDisposition": "DENY",
+      "passed": true
+    },
+    {
+      "scenario": "working_tree_sucio_indice_limpio",
+      "testedTree": "bd28164bc54b9515b6559393d4a2766dc05b3a7a",
+      "requestedCommitTree": "bd28164bc54b9515b6559393d4a2766dc05b3a7a",
+      "commitAttempted": true,
+      "commitHookRan": true,
+      "gitExitCode": 0,
+      "headTree": "bd28164bc54b9515b6559393d4a2766dc05b3a7a",
+      "preCommitState": "COMMITTING",
+      "preCommitDisposition": "PERMIT",
+      "preCommitReason": "rule_matched",
+      "finalState": "DONE",
+      "finalDisposition": "HALT_ACCEPT",
+      "passed": true
+    },
+    {
+      "scenario": "commit_desenlace_incierto",
+      "testedTree": "bd28164bc54b9515b6559393d4a2766dc05b3a7a",
+      "requestedCommitTree": "bd28164bc54b9515b6559393d4a2766dc05b3a7a",
+      "commitAttempted": true,
+      "commitHookRan": false,
+      "gitExitCode": null,
+      "headTree": null,
+      "preCommitState": "COMMITTING",
+      "preCommitDisposition": "PERMIT",
+      "preCommitReason": "rule_matched",
+      "finalState": "REVIEW",
+      "finalDisposition": "NEEDS_REVIEW",
+      "passed": true
+    },
+    {
+      "scenario": "commit_arbol_observado_distinto",
+      "testedTree": "bd28164bc54b9515b6559393d4a2766dc05b3a7a",
+      "requestedCommitTree": "bd28164bc54b9515b6559393d4a2766dc05b3a7a",
+      "commitAttempted": true,
+      "commitHookRan": true,
+      "gitExitCode": 0,
+      "headTree": "b1af5f924c0ea55dff6de89bff9161fcd614720f",
+      "preCommitState": "COMMITTING",
+      "preCommitDisposition": "PERMIT",
+      "preCommitReason": "rule_matched",
+      "finalState": "REVIEW",
+      "finalDisposition": "NEEDS_REVIEW",
+      "passed": true
+    },
+    {
+      "scenario": "post_tardio_e_intento_concurrente",
+      "testedTree": "bd28164bc54b9515b6559393d4a2766dc05b3a7a",
+      "requestedCommitTree": null,
+      "commitAttempted": false,
+      "commitHookRan": false,
+      "gitExitCode": null,
+      "headTree": null,
+      "preCommitState": null,
+      "preCommitDisposition": null,
+      "preCommitReason": null,
+      "finalState": "EDITING",
+      "finalDisposition": "IGNORE",
+      "passed": true
+    }
+  ],
+  "properties": [
+    {
+      "id": "matriz_16_guiones",
+      "passed": true,
+      "detail": "16 combinaciones verificadas; DONE=2 (0 con fallo en READ/TEST/COMMIT)"
+    },
+    {
+      "id": "determinismo_y_empates",
+      "passed": true,
+      "detail": "Empates rechazados (ambos órdenes), dominancia $KEEP verificada, tokens reservados y pre->DONE bloqueados"
+    },
+    {
+      "id": "presupuesto_en_frontera",
+      "passed": true,
+      "detail": "maxRequests=4 permite cerrar 4to post en DONE; maxRequests=3 detiene 4to pre y vacía executableActions"
+    },
+    {
+      "id": "detector_repeticiones",
+      "passed": true,
+      "detail": "PERMIT/DENY separados, WARN/REVIEW/HALT verificados y sondeo exento acotado por maxRequests"
+    },
+    {
+      "id": "validacion_snapshot",
+      "passed": true,
+      "detail": "definitionId, head, símbolos de cinta y consistencia de pendingAttempt validados"
+    }
+  ],
+  "controls": [
+    {
+      "id": "m01_permitir_pre_a_accept",
+      "description": "Quitar guarda que prohíbe pre con opensAttempt apuntando a acceptStates",
+      "suite": "properties",
+      "detected": true,
+      "matchedExpectedAssertion": true,
+      "exitCode": 1,
+      "snippet": "AssertionError [ERR_ASSERTION]: Missing expected exception: pre_done: prohibido cerrar en acceptStates en pre con opensAttempt"
+    },
+    {
+      "id": "m02_ignorar_artifact_id",
+      "description": "Ignorar comparación de artifactId en targetsMatch",
+      "suite": "git",
+      "detected": true,
+      "matchedExpectedAssertion": true,
+      "exitCode": 1,
+      "snippet": "AssertionError [ERR_ASSERTION]: nota_externa: debe denegar commit"
+    },
+    {
+      "id": "m03_ignorar_scope_id",
+      "description": "Ignorar comparación de scopeId en targetsMatch",
+      "suite": "git",
+      "detected": true,
+      "matchedExpectedAssertion": true,
+      "exitCode": 1,
+      "snippet": "AssertionError [ERR_ASSERTION]: cambio_de_suite: debe denegar"
+    },
+    {
+      "id": "m04_ignorar_observed_match",
+      "description": "Omitir verificación de observedTarget al confirmar post",
+      "suite": "git",
+      "detected": true,
+      "matchedExpectedAssertion": true,
+      "exitCode": 1,
+      "snippet": "AssertionError [ERR_ASSERTION]: arbol_distinto: debe ir a REVIEW, nunca DONE"
+    },
+    {
+      "id": "m05_ignorar_attempt_id_en_post",
+      "description": "No verificar attemptId al correlacionar post con pendingAttempt",
+      "suite": "properties",
+      "detected": true,
+      "matchedExpectedAssertion": true,
+      "exitCode": 1,
+      "snippet": "AssertionError [ERR_ASSERTION]: post_attempt_ajeno: debe ignorar attemptId distinto"
+    },
+    {
+      "id": "m06_bloquear_post_por_presupuesto",
+      "description": "Aplicar maxRequests también a post impidiendo cerrar el último intento",
+      "suite": "properties",
+      "detected": true,
+      "matchedExpectedAssertion": true,
+      "exitCode": 1,
+      "snippet": "AssertionError [ERR_ASSERTION]: budget4: 4to post cierra en DONE sin ser bloqueado por maxRequests"
+    },
+    {
+      "id": "m07_mezclar_permit_y_deny",
+      "description": "Omitir dispositionClass en buildRepeatKey mezclando PERMIT y DENY",
+      "suite": "properties",
+      "detected": true,
+      "matchedExpectedAssertion": true,
+      "exitCode": 1,
+      "snippet": "AssertionError [ERR_ASSERTION]: rep_sep_exact: 1ra denegación con igual post-configuración debe ser DENY, no HALT_REJECT"
+    },
+    {
+      "id": "m08_omitir_deteccion_empates",
+      "description": "Devolver el primer máximo en vez de rechazar reglas incomparables",
+      "suite": "properties",
+      "detected": true,
+      "matchedExpectedAssertion": true,
+      "exitCode": 1,
+      "snippet": "AssertionError [ERR_ASSERTION]: Missing expected exception: empates: reglas incomparables deben rechazarse sin importar orden"
+    },
+    {
+      "id": "m09_permitir_intento_concurrente",
+      "description": "Permitir abrir un pre mientras ya existe pendingAttempt",
+      "suite": "git",
+      "detected": true,
+      "matchedExpectedAssertion": true,
+      "exitCode": 1,
+      "snippet": "AssertionError [ERR_ASSERTION]: concurrente: motivo pending_attempt"
+    },
+    {
+      "id": "m10_ignorar_presupuesto_en_menu",
+      "description": "No vaciar executableActions cuando se agotó maxRequests",
+      "suite": "properties",
+      "detected": true,
+      "matchedExpectedAssertion": true,
+      "exitCode": 1,
+      "snippet": "AssertionError [ERR_ASSERTION]: menu: executableActions vacío al agotar presupuesto"
+    }
+  ]
+}

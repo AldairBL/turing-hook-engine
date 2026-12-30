@@ -1,0 +1,60 @@
+A1|contexto|Planeación verificada previa a la ejecución. Contraste conceptual sin medición de la regla de entrega.
+A2|analisis|Reglas que relacionan eventos, argumentos y resultados de herramientas en una traza finita.
+A3|analisis|Traduce restricciones temporales a comprobaciones aplicadas al generar la acción.
+A4|analisis|Reglas y respuestas de ejecución en agentes, con evaluación en código y otros dominios.
+A5|analisis|Distingue intervención local de completar correctamente el trabajo después del bloqueo.
+A6|contexto|Algoritmo temporal de primer orden. Interesa si se amplía el lenguaje de reglas.
+A7|contexto|Estudia flujos de información y procedencia del mensaje en otro dominio de autorización.
+A8|contexto|Control de consumo ante uso adversario. No evalúa repetición ordinaria en programadores.
+A9|fuera|Objetivo principal de compatibilidad de repositorios.
+A10|contexto|Autorización dinámica de acciones. Los diseños A2 a A4 dan comparadores más directos para el orden.
+A11|analisis|Manipula la realimentación de una denegación bajo políticas erróneas.
+A12|fuera|Automatización de ciencia de datos sin el criterio de entrega de una revisión.
+A13|contexto|Predicción temprana de fallos. B2 evalúa directamente costo de parar y reiniciar.
+A14|fuera|Simulación científica con contexto acotado.
+A15|analisis|Experimento cercano de máquina de estados externa frente a instrucciones y recordatorios.
+B1|analisis|Evalúa parches intermedios y calidad al detenerse antes.
+B2|analisis|Compara detener y reiniciar con dejar continuar bajo presupuesto.
+B3|contexto|Propuesta amplia de organización del ciclo de trabajo.
+B4|analisis|Flujo productivo que liga la aprobación a una versión concreta del trabajo.
+B5|contexto|Detención y recuperación en una interfaz gráfica. Cambia el canal observado.
+B6|contexto|Cuánto se prolonga la ejecución después de la solución. Complementa B1, sin el contraste de la regla local.
+B7|fuera|Bucles en programas compilados, otra unidad de análisis.
+B8|contexto|Supervisión humana y reparto del trabajo. Insumo para una fase con usuarios.
+B9|analisis|Detecta y corrige conductas repetitivas en agentes de programación.
+B10|contexto|Evalúa el diseño de ciclos más largos, sin aislar el permiso estudiado.
+B11|fuera|Estudia propagación de defectos en código.
+B12|contexto|Decisión probabilística sobre reunir más evidencia. El mecanismo elegido no calcula una probabilidad.
+B13|contexto|La cuantización puede cambiar el comportamiento. Informa los límites del ensayo local.
+B14|analisis|Distingue situaciones en las que conviene pedir ayuda externa.
+B15|fuera|Formación de un crítico a partir de valoraciones.
+C1|analisis|Compara contexto de repositorio y costo en tareas de desarrollo.
+C2|analisis|Separa estrategia de inyección, corrección y limitación de la muestra.
+C3|analisis|Estudia obligaciones verificables en instrucciones asociadas a cambios reales.
+C4|analisis|Varía la redacción de una política manteniendo la tarea.
+C5|fuera|Codificación de valores, sin el desenlace operativo de este estudio.
+C6|contexto|Fidelidad de descripciones de arquitectura. Aporta una dimensión distinta de calidad.
+C7|analisis|Contrapeso para costo y tiempo con contexto especificado por el proyecto.
+C8|fuera|El objetivo son incidentes deliberados contra dependencias.
+C9|contexto|Estudia dónde reside información obsoleta. Se distingue de un comprobante de prueba.
+C10|analisis|Límites de extrapolar desde una instrucción verificable a otras conductas.
+C11|contexto|Métodos para convertir experiencias previas en instrucciones futuras.
+C12|fuera|Patrones de consulta de portales.
+C13|contexto|Inventario de errores de configuración. No es un ensayo del mecanismo de autorización.
+C14|contexto|Compara instrucciones obsoletas y corregidas. Interesante para una fase de mantenimiento.
+C15|contexto|La producción de la guía como factor. No se optimiza el texto después de medirlo.
+D1|fuera|Entrena un evaluador de trayectorias completas.
+D2|contexto|Selección de acciones con verificación costosa. Compara otra política de gasto.
+D3|contexto|Diagnóstico de estructura de trazas. D7 detalla específicamente redundancias en recorridos útiles.
+D4|contexto|Revisión de la experiencia del proceso. Interesa para validación con personas.
+D5|fuera|Verificador de programas para entrenamiento sin entorno.
+D6|contexto|Verificación del parche mediante reconstrucción. El prototipo verifica su identidad y prueba.
+D7|analisis|Distingue calidad del recorrido y acierto del resultado final.
+D8|contexto|Comparación general de conductas. No añade un criterio de parada al contraste B1 y B2.
+D9|fuera|Atribución de autoría de trayectorias.
+D10|analisis|Evalúa cumplimiento de obligaciones de contribución y límites de los recordatorios.
+D11|analisis|Analiza eficiencia de pasos y gastos adicionales de intervenciones.
+D12|fuera|Especialización de un modelo sobre repositorios mediante entrenamiento.
+D13|contexto|Transferencia entre incidencias. Aquí interesa conservar el estado de una decisión.
+D14|analisis|Estudia intervención durante la ejecución y la compara con guiar solo por texto.
+D15|fuera|Tarea final en robótica y formación de un controlador.

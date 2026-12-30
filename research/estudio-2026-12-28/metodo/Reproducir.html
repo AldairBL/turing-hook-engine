@@ -1,0 +1,146 @@
+<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline' file:; script-src 'unsafe-inline'; img-src data: file:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Reproducción y auditoría · Turing Hook Engine</title><link rel="stylesheet" href="../lectura.css"></head><body id="arriba"><a class="skip" href="#principal">Ir al contenido</a><div class="shell"><header class="top"><a class="brand" href="../index.html"><svg width="31" height="27" viewBox="0 0 33 29" aria-hidden="true"><path d="M4 23V7H17V22H29" fill="none" stroke="#142f39" stroke-width="2.4" stroke-linejoin="round"/><circle cx="4" cy="23" r="4" fill="#ad4b2d"/><circle cx="17" cy="7" r="4" fill="#006b59"/><circle cx="29" cy="22" r="4" fill="#006b59"/></svg> Turing Hook Engine</a><nav aria-label="Documentos"><a href="../contrato/Dictamen.html">Contrato</a><a href="../Estudio.html">Estudio</a><a href="../fuentes/Referencias.html">Fuentes</a><a href="../metodo/Reproducir.html">Replicar</a><a href="../output/pdf/Turing-Hook-Engine.pdf">Informe PDF</a></nav></header><main class="content" id="principal"><aside><span class="stamp">En esta página</span><nav aria-label="Secciones"><a href="#s1">1. Probar lo esencial sin red</a><a href="#s2">2. Volver a tomar tiempos</a><a href="#s3">3. Volver a obtener las trayectorias públicas</a><a href="#s4">4. Reconstruir el caso industrial</a><a href="#s5">5. Volver a pedir las decisiones a los modelos</a><a href="#s6">6. Búsqueda y trazabilidad</a><a href="#s7">7. Ciclo de decisiones</a><a href="#s8">8. Incidencias, decisiones posteriores y límites de reproducción</a><a href="#s9">9. Mensajes ante una acción sin cambio</a><a href="#s10">10. Segundo corte y comprobación conjunta</a></nav><div class="help"><a href="Reproducir.md">Leer en Markdown</a><br><a href="../index.html">Abrir el panel</a></div></aside><article><h1>Reproducción y auditoría</h1>
+<p><strong>Corte del 28 de diciembre de 2026, UTC.</strong> Ejecuta los comandos desde la carpeta que contiene <code>LEEME.md</code>. Los archivos de la entrega son entradas de referencia. Escribe las nuevas salidas en otra carpeta. El ejemplo asume una terminal de Linux.</p>
+<h2 id="s1">1. Probar lo esencial sin red</h2>
+<p>Requiere Git moderno con <code>git write-tree</code> y <code>git init --initial-branch</code>, Node que admita módulos ES, encadenamiento opcional y <code>node:assert/strict</code>, y para el verificador Python 3.11 o posterior sin el modo optimizado. Se probó con Git 2.56.1, Node 26.13.1 y CPython 3.14.10. Para otras versiones conviene guardar la versión concreta junto a la salida. No hay que ejecutar <code>npm install</code>.</p>
+<pre><code class="language-sh">sha256sum --check --quiet SHA256SUMS
+node laboratorio/demo.mjs --minimo
+node laboratorio/demo.mjs
+node laboratorio/historias.mjs
+node laboratorio/limite.mjs
+python3 -B laboratorio/verificar.py
+</code></pre>
+<p>El último comando verifica las huellas y vuelve a calcular 42 archivos a partir de las entradas guardadas. Comprueba también que se puede regenerar cada texto de clasificación y que la réplica coincide. Crea ejemplos de Git bajo el directorio temporal del sistema, con identidad de prueba, directorio personal temporal, configuración global vacía, sin remotos y con una única compra ficticia como contenido del repositorio. El código ejecutado en el hook pertenece al laboratorio. No se evalúan los comandos incluidos en las trayectorias públicas. Las salidas binarias completas, los propios modelos y las publicaciones de terceros no se distribuyen.</p>
+<h3>Qué significa la prueba</h3>
+<ul>
+<li><code>historias.mjs</code> enumera historias y contrasta una decisión calculada hacia delante con un oráculo que lee hacia atrás. El reinicio se modela mediante serialización. Los escenarios de Git sí cruzan procesos separados.</li>
+<li>El <a href="11-minimo.html">par mínimo</a> se ejecuta con <code>demo.mjs --minimo</code>. <code>--minimo --json</code> agrega los identificadores del contenido y los eventos previos. Produce <a href="../resultados/minimo.json">seis observaciones separadas</a>. La aplicación en ambos casos contiene la misma compra y una nota adicional en el árbol final. La prueba correcta se hizo antes o después de preparar la nota.</li>
+<li><code>demo.mjs --json</code> intenta 70 commits locales. Cada vez parte de una rama sin commit. Git llama de forma síncrona al proceso de <code>pre.mjs</code>. Se comprueba por separado si existe un árbol en el nuevo commit. <code>prueba.mjs</code> lee el contenido del árbol preparado y compara el total de una compra con unidades por precio. Una segunda suite limita además el total a 25.</li>
+<li>En la simulación de un resultado tardío se elige explícitamente el orden de eventos. No se ha hecho una prueba de carga concurrente. El modo <code>receipt</code> usa evidencia previa. <code>retest</code> puede crear evidencia nueva en el intento, siempre que no haya una prueba pendiente.</li>
+<li><code>limite.mjs</code> repite el comportamiento de alerta y el de parada ante la segunda coincidencia. Cuenta las solicitudes, aun si la acción se rechaza. La última respuesta puede completar el trabajo dentro del cupo.</li>
+<li><code>contrapruebas.py</code> ejecuta el caso original, modifica un único punto en otra copia, exige el motivo de fallo previsto y vuelve a correr el original. Los 19 detalles quedan en <a href="../resultados/controles.csv">controles.csv</a>.</li>
+<li>El verificador no recalcula tiempos absolutos ni infiere nuevas letras con los modelos. Recalcula sus tablas a partir de las observaciones crudas. Los archivos de texto pueden contener una marca inicial UTF-8 para hojas de cálculo. En Python se leen con <code>encoding=&quot;utf-8-sig&quot;</code>.</li>
+</ul>
+<h2 id="s2">2. Volver a tomar tiempos</h2>
+<pre><code class="language-sh">OUT=$(mktemp -d)
+printf '%s\n' &quot;$OUT&quot;
+node laboratorio/tiempo.mjs 1 &gt; &quot;$OUT/tiempo-1.jsonl&quot;
+node laboratorio/tiempo.mjs 2 &gt; &quot;$OUT/tiempo-2.jsonl&quot;
+PYTHONPATH=laboratorio python3 -B - &quot;$OUT&quot; &lt;&lt;'PY'
+from pathlib import Path
+import sys
+import tiempos
+d = Path(sys.argv[1])
+tiempos.recompute(d, d)
+PY
+</code></pre>
+<p>En cada ronda se realizan también dos ensayos inválidos, dos bloques de calentamiento y 30 bloques medidos de cuatro condiciones. El momento inicial y el final se toman con <code>process.hrtime.bigint()</code> en el proceso que lanza Git. Las diferencias se emparejan dentro de cada bloque antes de calcular medianas. Para el percentil p se interpola entre las dos posiciones que delimitan (n − 1) p en la serie ordenada desde cero. Se incluyen en el costo de las dos comprobaciones el arranque de Node y el registro de la decisión. No se contabiliza al tomar tiempos la prueba previa que produce el recibo. Guardar el estado de energía del equipo y la carga de otros trabajos si se desea comparar equipos.</p>
+<h2 id="s3">3. Volver a obtener las trayectorias públicas</h2>
+<p>Esta sección sí descarga archivos. Se utilizó <code>requests</code> 2.34.2 como única dependencia adicional para la adquisición. El caché contendrá material público externo. No publiques ese directorio con tus resultados. Extraemos igualdad de campos y no el contenido de las conversaciones.</p>
+<pre><code class="language-sh">OUT=$(mktemp -d)
+printf '%s\n' &quot;$OUT&quot;
+python3 -B laboratorio/obtener.py &quot;$OUT/archivos&quot; &quot;$OUT/externo&quot; --workers 3
+cmp resultados/externo/igualdades.jsonl &quot;$OUT/externo/igualdades.jsonl&quot;
+cmp resultados/externo/series.json &quot;$OUT/externo/series.json&quot;
+node laboratorio/cruzar.mjs &quot;$OUT/archivos&quot;
+PYTHONPATH=laboratorio python3 -B - &quot;$OUT&quot; &lt;&lt;'PY'
+from pathlib import Path
+import sys, trayectorias, sensibilidad
+p = Path(sys.argv[1])
+trayectorias.analyze(p / &quot;externo&quot;, p / &quot;calculo&quot;)
+sensibilidad.analyze(p / &quot;calculo&quot;, p / &quot;calculo&quot;)
+PY
+</code></pre>
+<p><code>series.json</code> conserva la revisión de las cuatro inscripciones, direcciones de origen, huellas de los metadatos y de las listas de resolución, e identificadores resueltos. Cada fila en <code>igualdades.jsonl</code> identifica el intento, número de bytes, huella del original y una secuencia de ternas. Los enteros positivos se asignan en orden de aparición. Un 2 en la columna acción y un 2 en observación no significan lo mismo. La igualdad solo vale en la misma columna y trayectoria. Cero indica un campo ausente o vacío. El cruce independiente en Node vuelve a abrir los archivos originales y compara sus campos por pares, sin usar los códigos reducidos como entrada del detector.</p>
+<p>Las claves O, G, S y F son respectivamente las entregas de Claude 3 Opus y GPT-4 de abril, Claude 3.5 Sonnet de junio y GPT-4o de julio de 2024 con SWE-agent. La fecha describe la inscripción. Los archivos pudieron trasladarse después. Se conservó la ausencia de 33 combinaciones. Una diferencia futura de huella exige revisar el objeto o usar una nueva edición del estudio.</p>
+<h2 id="s4">4. Reconstruir el caso industrial</h2>
+<pre><code class="language-sh">OUT=$(mktemp -d)
+curl --fail --location 'https://arxiv.org/src/2611.18571v1' --output &quot;$OUT/C.tar.gz&quot;
+python3 -B laboratorio/caso.py &quot;$OUT/prueba&quot; --archive &quot;$OUT/C.tar.gz&quot;
+cmp resultados/caso/eventos.csv &quot;$OUT/prueba/eventos.csv&quot;
+cmp resultados/caso/vigencia.csv &quot;$OUT/prueba/vigencia.csv&quot;
+</code></pre>
+<p>El lector comprueba la huella de la fuente antes de leer las dos tablas del archivo sin descomprimir el resto. Los tres intervalos se obtienen restando marcas UTC. Las decisiones derivadas no usan la frase interpretativa de la publicación. Esta reconstrucción no permite certificar la integridad del sistema privado de origen.</p>
+<h2 id="s5">5. Volver a pedir las decisiones a los modelos</h2>
+<p>Solo se necesitan los pesos para generar respuestas nuevas. Sus repositorios, revisiones exactas, nombres y huellas están en <a href="modelos.json">modelos.json</a>. Descarga los tres archivos de los repositorios oficiales de Hugging Face si vas a repetir la inferencia. Los dos fragmentos de 7B deben quedar juntos. El programa verifica las huellas. Los archivos suman aproximadamente 5.8 GB. Para ver los textos de las preguntas sin descargar pesos, ejecuta</p>
+<pre><code class="language-sh">PYTHONPATH=laboratorio python3 -B - &lt;&lt;'PY'
+from casos import make
+from respuesta import make_followup
+from parafrasis import make_para
+for rows in (make(), make_followup(), make_para()):
+    print(rows[0][&quot;id&quot;])
+    print(rows[0][&quot;prompt&quot;])
+PY
+</code></pre>
+<p>La máquina de medición usó Linux x86-64, Intel Core i7-14700F y NVIDIA GeForce RTX 4070 SUPER. Se utilizó el ejecutable local <code>llama-server</code> distribuido con Ollama 0.40.19, compilación <code>52f6e0247</code>, con aceleración CUDA. El servidor vivió en un socket Unix temporal, sin herramientas ni llamadas de red. Se usaron tres hilos, cuatro de lote, contexto de 4,096 tokens, una ranura, gramática de letras, temperatura cero y una sola predicción por texto. Los 576 textos del bloque 3 y los 384 de cada bloque 6 y 7 se fijaron antes de observar las salidas de su bloque.</p>
+<pre><code class="language-sh">OUT=$(mktemp -d)
+printf '%s\n' &quot;$OUT&quot;
+# Indica las rutas locales de tu instalación y de los pesos verificados.
+EXE=/ruta/a/llama-server
+PESOS=/ruta/a/pesos
+python3 -B laboratorio/inferencia.py &quot;$EXE&quot; &quot;$PESOS&quot; &quot;$OUT/modelos&quot;
+python3 -B laboratorio/inferencia.py &quot;$EXE&quot; &quot;$PESOS&quot; &quot;$OUT/recuperacion&quot; --followup
+python3 -B laboratorio/inferencia.py &quot;$EXE&quot; &quot;$PESOS&quot; &quot;$OUT/parafrasis&quot; --paraphrase
+PYTHONPATH=laboratorio python3 -B - &quot;$OUT&quot; &lt;&lt;'PY'
+from pathlib import Path
+import sys, decisiones, recuperacion
+p = Path(sys.argv[1])
+decisiones.analyze(p / &quot;modelos&quot;, p / &quot;modelos&quot;)
+for s in (&quot;recuperacion&quot;, &quot;parafrasis&quot;):
+    recuperacion.compute(p / s, p / s, s == &quot;parafrasis&quot;)
+PY
+</code></pre>
+<p>En el equipo de referencia se usaron <code>GGML_BACKEND_PATH=/usr/lib/ollama/cuda_v13/libggml-cuda.so</code> y <code>LD_LIBRARY_PATH=/usr/lib/ollama:/usr/lib/ollama/cuda_v13</code> solo para esos procesos. Los arreglos de tokens se enviaron ya tokenizados con los delimitadores ChatML. Se comprobó que cada entrada tuviera tres inicios y dos cierres de mensaje y que no se truncara. La opción <code>--layers 0</code> permite otro contexto de cómputo con CPU. Hardware, plantilla y versión del servidor pueden afectar los resultados. Se debe comparar tanto el identificador y la huella del texto como la respuesta emitida.</p>
+<h2 id="s6">6. Búsqueda y trazabilidad</h2>
+<p>La <a href="04-busqueda.html">búsqueda</a> combina un carril dirigido y una muestra acotada de la API de arXiv. Para repetir la segunda se puede ejecutar <code>python3 -B laboratorio/arxiv.py &quot;$OUT/indice&quot;</code> en una carpeta nueva. Usa <code>requests</code>, respeta el intervalo entre consultas y se detiene ante un error. <code>indice.py</code> conserva las cuatro expresiones y el intento inicial con OpenAlex. Los títulos y el orden devueltos pueden cambiar. Se guardaron cuatro respuestas reducidas y las <a href="../fuentes/cribado.csv">60 decisiones de selección</a>. Las fichas identifican localizadores, tipo, contribución y limitación de cada referencia.</p>
+<p>Las familias de búsqueda dirigida incluyeron <code>execution monitoring enforceable policies</code>, <code>finite-memory register automata</code>, <code>temporal constraints LLM agents</code>, <code>coding agents state-bound evidence</code>, <code>stuck repeated action observation</code>, <code>coding agents early stopping SWE-bench</code>, <code>AGENTS.md context files cost</code>, <code>instruction adherence position</code>, <code>tool hooks before after</code> y el nombre de cada cliente. Se contrastó la propuesta profesional de Doctrine-Driven Development con la evidencia académica por separado. Se acudió a artículos originales, fuentes de datos, documentación del proveedor y repositorios de versiones concretas. Los títulos que varían entre congreso y manuscrito se identifican por autor y DOI. No se evaluó la literatura por el número de menciones.</p>
+<p>Los registros con hora comprueban el orden local declarado y permiten identificar los insumos que se fijaron. No son un prerregistro público ni un sello temporal independiente. Las versiones iniciales de los protocolos que luego crecieron se preservan en <code>historial</code> y sus huellas se comprueban. El archivo raíz <code>SHA256SUMS</code> detecta cambios accidentales. La lista no sirve como firma de autoría.</p>
+<h2 id="s7">7. Ciclo de decisiones</h2>
+<p><a href="09-ciclo.html">El protocolo 9</a> usa las mismas dos instalaciones de modelo únicamente para clasificar 1,248 entradas por modelo. <code>ciclo.py</code> genera todos los textos antes de pedir letras. El identificador de una consulta en <code>recorridos.csv</code> permite volver a representar el texto a partir del generador. Por ejemplo, desde la raíz del paquete</p>
+<pre><code class="language-sh">PRIMERA=$(head -n 1 metodo/ciclo.tsv | cut -f1)
+python3 -B laboratorio/ciclo.py --show &quot;$PRIMERA&quot;
+OUT=$(mktemp -d)
+PYTHONPATH=laboratorio python3 -B - &quot;$OUT&quot; &lt;&lt;'PY'
+from pathlib import Path
+import serie, horizonte, sys
+src, dst = Path('resultados/ciclo'), Path(sys.argv[1])
+serie.compute(src, dst)
+horizonte.analyze(src, dst)
+PY
+</code></pre>
+<p>Este comando sí realiza el contraste de las secuencias en Git. Para obtener nuevas letras locales en los mismos dos modelos con las variables <code>EXE</code> y <code>PESOS</code> de la sección 5, en otra carpeta vacía</p>
+<pre><code class="language-sh">OUT=$(mktemp -d)
+python3 -B laboratorio/ciclo.py --infer &quot;$EXE&quot; &quot;$PESOS&quot; &quot;$OUT&quot;
+python3 -B laboratorio/ciclo.py --infer &quot;$EXE&quot; &quot;$PESOS&quot; &quot;$OUT/replica&quot;
+python3 -B laboratorio/serie.py &quot;$OUT&quot; &quot;$OUT&quot;
+</code></pre>
+<p>Se genera una sola letra por texto y modelo en cada pasada. El simulador recorre la tabla y reproduce el orden de las acciones. V verifica, C corrige, E solicita una entrega y H solicita ayuda. El giro 0 presenta las opciones V, C, E y H. Cada giro posterior desplaza la primera al final. La numeración de compra inicia en 0. Las condiciones de texto con las mismas acciones y política se comprueban una sola vez por compra y estado inicial en Git. La repetición en Git conserva dos identificadores de política distintos para la guía y el recibo aunque ambos usen el mismo comprobante. La regla convencional de 24 casos participa en esta deduplicación. Los costos de tokens de la simulación cuentan de nuevo el texto cada vez que lo necesitaría una llamada sin caché. La generación real de la tabla se hizo una sola vez más su réplica.</p>
+<h2 id="s8">8. Incidencias, decisiones posteriores y límites de reproducción</h2>
+<ul>
+<li>La búsqueda dirigida precedió al muestreo acotado. El primer intento con OpenAlex encontró un límite de solicitudes. Se conservó el cambio de índice y se usó la muestra de arXiv para el recuento. La segunda lectura de trayectorias en Node y las extensiones por ventana y tarea sirven como comprobaciones. Las comparaciones exploratorias no se presentan como ensayos confirmatorios.</li>
+<li>En Git se corrigió el resultado esperado de una prueba interrumpida para la alternativa que <strong>vuelve a comprobar</strong>. Con una prueba nueva válida y ninguna pendiente puede admitir. Las políticas con requisito de vigencia rechazan mientras quede una prueba pendiente. El caso de fallo inducido para una revisión distinta activó primero una edición visible. Se separaron dos controles para distinguir la falta de comparación de la detección de un cambio externo.</li>
+<li>La primera implementación de tiempos no probaba que el proceso de solo arranque hubiera corrido. Se exigió una señal escrita por ese proceso y evidencia de la decisión en las otras dos condiciones. Las dos rondas conservadas se volvieron a tomar completas.</li>
+<li>Hubo un intento inicial de inferencia que no produjo respuestas por un conflicto de nombres. Se interrumpió un arranque en CPU tras 13 respuestas antes de examinar su contenido. Se excluyeron. Se compararon series completas nuevas con CUDA. Tras ampliar el generador a cuatro letras se comprobó que la clasificación binaria se mantenía. Las repeticiones exactas permiten verificar estabilidad dentro de un entorno y no amplían la muestra.</li>
+<li>Los estudios de respuesta tras rechazo, de paráfrasis y del ciclo se diseñaron después de resultados anteriores. La paráfrasis repite deliberadamente dos condiciones idénticas de control. En el bloque 9 se fijaron los textos y la función de transición antes de inferir. El código de tabulación y una sensibilidad de horizonte quedaron identificados después del inicio y antes de leer los resultados agregados. Se preserva la distinción entre análisis y medición.</li>
+<li>La adquisición de datos corresponde a los artefactos y revisiones identificados. Repetir el procesamiento local valida el análisis condicionado a las entradas distribuidas. Repetir la adquisición o ejecutar modelos distintos constituye una comprobación separada.</li>
+</ul>
+<h2 id="s9">9. Mensajes ante una acción sin cambio</h2>
+<p>El <a href="10-progreso.html">protocolo 10</a> se diseñó a partir de los resultados del bloque 9 y antes de generar las nuevas tablas de letras. Codifica los mensajes posteriores a una corrección o verificación que no cambia ni la compra ni su resultado. Cada lote mantiene los seis estados, cuatro compras y cuatro órdenes de menú. El primer lote recupera los controles del bloque 9.</p>
+<p>Para comprobar las rutas y repetir en Git la parte distinta de cada una</p>
+<pre><code class="language-sh">OUT=$(mktemp -d)
+python3 -B laboratorio/comparar.py resultados/progreso &quot;$OUT&quot;
+cmp resultados/progreso/resumen.csv &quot;$OUT/resumen.csv&quot;
+</code></pre>
+<p>Para pedir nuevamente las dos series de letras, con las mismas variables de la sección 5</p>
+<pre><code class="language-sh">OUT=$(mktemp -d)
+python3 -B laboratorio/progreso.py --infer &quot;$EXE&quot; &quot;$PESOS&quot; &quot;$OUT&quot;
+python3 -B laboratorio/progreso.py --infer &quot;$EXE&quot; &quot;$PESOS&quot; &quot;$OUT/replica&quot;
+python3 -B laboratorio/comparar.py &quot;$OUT&quot; &quot;$OUT&quot;
+</code></pre>
+<p>La comparación comprueba las coincidencias con las tablas originales del ciclo. Si se cambia el modelo, hay que conservar el resultado como un estudio distinto y emparejarlo con su propio control. Los textos se obtienen con <code>progreso.py --show IDENTIFICADOR</code>. Para repetir las secuencias en Git, <code>comparar.py</code> crea una copia temporal del lector anterior y extiende exclusivamente la lista literal de compras con los cuatro tríos de números fijados. El verificador comprueba los datos de ambos lotes. El control <code>misread-repair</code> confirma que una corrección que sí modifica el candidato no se toma por ausencia de cambios.</p>
+<h2 id="s10">10. Segundo corte y comprobación conjunta</h2>
+<p>Se incorporó el <a href="../fuentes/contrato-5-tupla.html">contrato de la 5-tupla</a> en un anexo independiente. Se conservan dos cálculos con cobertura diferente. El verificador del primer laboratorio anterior reconstruye 42 archivos y comprueba 19 controles. El de la segunda etapa agrega cuatro archivos y 13 controles. Desde la carpeta principal, el comando siguiente incluye ambos.</p>
+<pre><code class="language-sh">python3 -B verificar.py
+</code></pre>
+<p>La <a href="../contrato/Dictamen.html">revisión del contrato</a> indica qué se reprodujo en el extracto y qué decisiones nuevas forman parte de la alternativa. <a href="../contrato/ensayo.mjs">El ensayo en Node</a> usa JavaScript ya compilado, con Node 18 o posterior para los módulos y comprobaciones principales. Se verificó con las versiones del equipo declaradas arriba. El compilador solo hace falta para <code>python3 -B contrato/verificar.py --compilar</code>, que vuelve a generar los tres archivos en una carpeta temporal y exige igualdad de bytes con los entregados. La versión usada fue TypeScript 6.0.3. No se requiere instalar un paquete npm para ejecutar el ensayo.</p>
+<p><a href="12-contrato.html">Plan de contraste</a> · <a href="13-proyeccion.html">Extensión de memoria</a> · <a href="../contrato/src/core/types.ts">Tipos extraídos</a> · <a href="../resultados/contrato/ensayo.json">Resultados completos</a></p>
+</article></main><footer class="footer"><span>Estudio local · 28 dic 2026 · Para discusión técnica</span><a href="../metodo/Siguiente.html">Siguiente ensayo</a><a href="#arriba">Subir al inicio</a></footer></div></body></html>

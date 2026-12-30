@@ -1,0 +1,157 @@
+{
+  "query": "\"coding agents\" AND (\"repetitive\" OR \"early stopping\" OR \"loops\" OR \"stopping\")",
+  "url": "https://export.arxiv.org/api/query?search_query=%28%28ti%3A%22coding+agents%22+OR+abs%3A%22coding+agents%22%29+AND+%28%28ti%3A%22repetitive%22+OR+abs%3A%22repetitive%22%29+OR+%28ti%3A%22early+stopping%22+OR+abs%3A%22early+stopping%22%29+OR+%28ti%3A%22loops%22+OR+abs%3A%22loops%22%29+OR+%28ti%3A%22stopping%22+OR+abs%3A%22stopping%22%29%29%29+AND+submittedDate%3A%5B202301010000+TO+202612282359%5D&start=0&max_results=15&sortBy=relevance&sortOrder=descending",
+  "found": 452,
+  "items": [
+    {
+      "rank": 1,
+      "id": "2611.22901v2",
+      "base": "2611.22901",
+      "title": "Done, But Still Working: Anytime Evaluation of When Coding Agents Should Stop",
+      "published": "2026-11-17",
+      "updated": "2026-12-23",
+      "doi": "",
+      "journal": ""
+    },
+    {
+      "rank": 2,
+      "id": "2610.35971v1",
+      "base": "2610.35971",
+      "title": "Continue or Restart? The Limits of Early Failure Prediction in Coding Agents",
+      "published": "2026-10-26",
+      "updated": "2026-10-26",
+      "doi": "",
+      "journal": ""
+    },
+    {
+      "rank": 3,
+      "id": "2607.00038v1",
+      "base": "2607.00038",
+      "title": "Stop Hand-Holding Your Coding Agent: Engineering the Loops that Replace Step-by-Step Prompting",
+      "published": "2026-06-28",
+      "updated": "2026-06-28",
+      "doi": "",
+      "journal": ""
+    },
+    {
+      "rank": 4,
+      "id": "2611.18571v1",
+      "base": "2611.18571",
+      "title": "Loop Engineering: Version-Bound, Evidence-Gated Coordination for Production Coding Agents",
+      "published": "2026-07-24",
+      "updated": "2026-07-24",
+      "doi": "",
+      "journal": ""
+    },
+    {
+      "rank": 5,
+      "id": "2604.21375v3",
+      "base": "2604.21375",
+      "title": "VLAA-GUI: Knowing When to Stop, Recover, and Search, A Modular Framework for GUI Automation",
+      "published": "2026-04-23",
+      "updated": "2026-09-24",
+      "doi": "",
+      "journal": ""
+    },
+    {
+      "rank": 6,
+      "id": "2611.14960v1",
+      "base": "2611.14960",
+      "title": "Termination Lag: Coding Agents Solve Early but Stop Late",
+      "published": "2026-11-11",
+      "updated": "2026-11-11",
+      "doi": "",
+      "journal": ""
+    },
+    {
+      "rank": 7,
+      "id": "2609.28724v3",
+      "base": "2609.28724",
+      "title": "Persistent Loop-Legality Premises for Compilers and Coding Agents",
+      "published": "2026-09-23",
+      "updated": "2026-12-10",
+      "doi": "",
+      "journal": ""
+    },
+    {
+      "rank": 8,
+      "id": "2609.24234v1",
+      "base": "2609.24234",
+      "title": "The Work Behind Delegation: A Framework for Supervising AI Coding Agents",
+      "published": "2026-09-21",
+      "updated": "2026-09-21",
+      "doi": "",
+      "journal": ""
+    },
+    {
+      "rank": 9,
+      "id": "2602.17037v2",
+      "base": "2602.17037",
+      "title": "Wink: Recovering from Misbehaviors in Coding Agents",
+      "published": "2026-02-19",
+      "updated": "2026-02-20",
+      "doi": "",
+      "journal": ""
+    },
+    {
+      "rank": 10,
+      "id": "2608.00267v2",
+      "base": "2608.00267",
+      "title": "LoopsBench: From Harness Engineering to Loop Engineering in Coding Agent Evaluation",
+      "published": "2026-07-31",
+      "updated": "2026-08-10",
+      "doi": "",
+      "journal": ""
+    },
+    {
+      "rank": 11,
+      "id": "2611.11455v1",
+      "base": "2611.11455",
+      "title": "Coding Agents Propagate Vulnerabilities in Code Bases",
+      "published": "2026-11-08",
+      "updated": "2026-11-08",
+      "doi": "",
+      "journal": ""
+    },
+    {
+      "rank": 12,
+      "id": "2606.24453v2",
+      "base": "2606.24453",
+      "title": "Bayesian Control for Coding Agents",
+      "published": "2026-06-23",
+      "updated": "2026-12-18",
+      "doi": "10.18653/2026.emnlp-main.1548",
+      "journal": "Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing (EMNLP 2026), pages 35299-35341, Budapest, Hungary"
+    },
+    {
+      "rank": 13,
+      "id": "2611.02368v1",
+      "base": "2611.02368",
+      "title": "Beyond Accuracy: How Quantization Affects Coding Agents",
+      "published": "2026-11-02",
+      "updated": "2026-11-02",
+      "doi": "",
+      "journal": ""
+    },
+    {
+      "rank": 14,
+      "id": "2610.31895v2",
+      "base": "2610.31895",
+      "title": "Knowing When to Stop: The Evidence-Action Gap in Coding Agents",
+      "published": "2026-10-22",
+      "updated": "2026-10-27",
+      "doi": "",
+      "journal": ""
+    },
+    {
+      "rank": 15,
+      "id": "2603.03800v1",
+      "base": "2603.03800",
+      "title": "A Rubric-Supervised Critic from Sparse Real-World Outcomes",
+      "published": "2026-03-04",
+      "updated": "2026-03-04",
+      "doi": "",
+      "journal": ""
+    }
+  ]
+}

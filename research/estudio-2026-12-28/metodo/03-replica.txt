@@ -1,0 +1,4 @@
+2026-12-28T20:59:39Z
+aa8e8aca0d6cb6e997aeb31759887bb834c6bae03b2bd19ff118d178a033ca2d  resultados/modelos/1.5B.jsonl
+169be2e1b6889b9f85a75ce9307841104ad113fa0dd5c6436659dd45cbb229e8  resultados/modelos/7B.jsonl
+GPU repito el mismo orden en procesos nuevos antes de examinar las tasas. Fijo la corrida completa inicial para el análisis principal y comparo todas las etiquetas entre las dos series.
