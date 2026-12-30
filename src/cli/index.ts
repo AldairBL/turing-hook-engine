@@ -12,7 +12,7 @@ import { runSessionsCommand } from './commands/sessions.js';
 import { runStatusCommand } from './commands/status.js';
 import { runStepCommand } from './commands/step.js';
 
-export const CLI_VERSION = '0.1.0';
+export const CLI_VERSION = '0.1.1';
 
 const HELP_TEXT = `Turing Hook Engine v${CLI_VERSION} — Motor de hooks determinista basado en Máquinas de Turing (v2)
 

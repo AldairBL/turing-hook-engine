@@ -1,6 +1,6 @@
 {
   "name": "turing-hook-engine",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Deterministic Turing Machine hook engine for AI coding agents (pre-tool-use / post-tool-use state enforcement, persistent tape memory, and loop detection).",
   "type": "module",
   "license": "MIT",
